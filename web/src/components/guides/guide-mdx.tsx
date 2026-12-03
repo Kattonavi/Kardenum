@@ -58,7 +58,7 @@ export function guideComponents({ sections, texts }: GuideComponentsOptions): MD
         aria-labelledby={id}
         className="flex scroll-mt-6 flex-col gap-5 [&>ol]:flex [&>ol]:list-decimal [&>ol]:flex-col [&>ol]:gap-2 [&>ol]:pl-5 [&>ol]:text-[1.0625rem] [&>ol]:leading-[1.7] [&>p+p]:text-(--muted-text) [&>ul]:flex [&>ul]:list-[square] [&>ul]:flex-col [&>ul]:gap-2 [&>ul]:pl-5 [&>ul]:text-[1.0625rem] [&>ul]:leading-[1.7] [&>ul]:marker:text-bronze"
       >
-        <h2 id={id} className="text-[clamp(1.25rem,2.2vw,1.625rem)] leading-[1.25] tracking-[0.02em] type-display">
+        <h2 id={id} className="title-step">
           <span className="font-mono text-[0.75em] tracking-[0.1em] text-(--muted-text)">{sectionNumber(n)} · </span>
           {title}
         </h2>
@@ -101,7 +101,7 @@ export function guideComponents({ sections, texts }: GuideComponentsOptions): MD
     Note,
     p: (props: ComponentPropsWithoutRef<"p">) => <p className="text-[1.0625rem] leading-[1.7]" {...props} />,
     h3: ({ children, ...props }: ComponentPropsWithoutRef<"h3">) => (
-      <h3 className="text-lg leading-[1.3] type-wide" {...props}>
+      <h3 className="title-row" {...props}>
         {children}
       </h3>
     ),

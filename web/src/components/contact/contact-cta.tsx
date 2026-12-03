@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import { faqAnchor } from "@/content/faq";
 import { serviceLines } from "@/content/service-lines";
 import type { ServiceLineId } from "@/content/types";
@@ -106,7 +106,7 @@ export function ContactCta({ first = "whatsapp", community = false, line, lines 
               {/* The last word never leaves the arrow alone on a line of its own. */}
               <span>
                 {faqText.slice(lastWord)}
-                <ArrowRightIcon size={14} />
+                <ArrowIcon size={14} />
               </span>
             </a>
           ) : null}
@@ -116,12 +116,12 @@ export function ContactCta({ first = "whatsapp", community = false, line, lines 
             <p className="leading-[1.6] text-(--muted-text)">{sections("communityText")}</p>
             <ChannelLink
               channel="discord"
-              className={`inline-flex min-h-11 items-center gap-2.5 text-xs tracking-[0.14em] type-display ${
+              className={`inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-medium ${
                 getChannelHref("discord") === null ? "" : "transition-colors duration-150 hover:text-(--accent-text)"
               }`}
             >
               {sections("communityAction")}
-              <ArrowRightIcon size={16} />
+              <ArrowIcon size={16} />
             </ChannelLink>
           </section>
         ) : null}

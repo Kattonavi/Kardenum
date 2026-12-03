@@ -11,7 +11,7 @@ type HeroProps = {
 /**
  * Home hero (docs/handoff/fase-2/maquetas): centred, type only, so the largest paint is text.
  * The picture of the first screen is the carousel right under it.
- * The title runs as one sentence and wraps by itself; its second half is in the accent.
+ * The title is one sentence; its second half is in the accent, on a line of its own.
  */
 export function Hero({ contactId, servicesId }: HeroProps) {
   const t = useTranslations("Home");
@@ -21,7 +21,7 @@ export function Hero({ contactId, servicesId }: HeroProps) {
       <Container className="centred-stack py-11 md:pt-18 md:pb-16">
         <p className="eyebrow">{t("heroLabel")}</p>
         <h1 className="title-hero">
-          {t("heroTitle")} <span className="text-(--accent-text)">{t("heroTitleAccent")}</span>
+          {t("heroTitle")} <span className="block text-(--accent-text)">{t("heroTitleAccent")}</span>
         </h1>
         <p className="max-w-[52ch] lede">{t("heroText")}</p>
         <div className="flex flex-wrap justify-center gap-3.5">

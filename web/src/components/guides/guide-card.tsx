@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import { serviceLines } from "@/content/service-lines";
 import type { GuideMeta } from "@/content/types";
 import type { AppLocale } from "@/i18n/locales";
@@ -32,11 +32,11 @@ export function GuideCard({ guide, locale, texts, heading: Heading, withSummary 
             {formatGuideDate(guide.publishedAt, locale)}
           </time>
         </span>
-        <Heading className="text-lg leading-[1.35] tracking-[0.04em] type-wide">{guide.title[locale]}</Heading>
+        <Heading className="title-row">{guide.title[locale]}</Heading>
         {withSummary ? <span className="text-[0.9375rem] leading-normal text-(--muted-text)">{guide.summary[locale]}</span> : null}
-        <span className="mt-auto inline-flex items-center gap-2 text-xs tracking-[0.14em] type-display">
+        <span className="mt-auto inline-flex items-center gap-2 text-[0.9375rem] font-medium">
           {texts.read}
-          <ArrowRightIcon size={16} />
+          <ArrowIcon size={16} />
         </span>
       </Link>
     </li>

@@ -20,7 +20,8 @@ test("the brand fonts load under the names the CSS stacks use", async ({ page })
     heading: getComputedStyle(document.querySelector("h1") as Element).fontFamily,
   }));
   expect(families.body).toMatch(/^"?Archivo"?, "Kardenum Sans Fallback"/);
-  expect(families.heading).toMatch(/^"?Archivo"?, "Kardenum Display Fallback"/);
+  // The titles have a fallback of their own, measured for their width and weight (spec 014, RF-18).
+  expect(families.heading).toMatch(/^"?Archivo"?, "Kardenum Title Fallback"/);
 });
 
 test("fonts are served from the site itself", async ({ page }) => {

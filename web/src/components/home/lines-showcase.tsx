@@ -4,7 +4,7 @@ import { LineCard } from "@/components/scenes/line-card";
 import { Scene } from "@/components/scenes/scene";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import { featuredLineServices } from "@/content/home";
 import { serviceLines } from "@/content/service-lines";
 import type { AppLocale } from "@/i18n/locales";
@@ -25,7 +25,7 @@ export function LinesShowcase({ id, locale }: { id: string; locale: AppLocale })
       <Container className="flex flex-col gap-12 pb-18 md:gap-20 md:pb-28">
         <div className="flex flex-col gap-4.5">
           <p className="eyebrow">{t("linesLabel")}</p>
-          <h2 id="services-title" className="title-band">
+          <h2 id="services-title" className="title-section">
             {t("servicesTitle")}
           </h2>
         </div>
@@ -39,7 +39,7 @@ export function LinesShowcase({ id, locale }: { id: string; locale: AppLocale })
               <span aria-hidden="true" className="numeral">
                 {line.numeral}
               </span>
-              <h3 className="title-block">{line.name[locale]}</h3>
+              <h3 className="title-feature">{line.name[locale]}</h3>
               <p className="text-[1.0625rem] leading-[1.55] text-(--muted-text)">{line.summary[locale]}</p>
               <ul className="flex flex-wrap gap-2">
                 {featuredLineServices[line.id]?.map((service) => (
@@ -50,7 +50,7 @@ export function LinesShowcase({ id, locale }: { id: string; locale: AppLocale })
               </ul>
               <AppLink href={line.pathname} className={`${buttonClass.line} mt-2 self-start`}>
                 {t("viewLine", { name: line.name[locale] })}
-                <ArrowRightIcon size={14} />
+                <ArrowIcon size={14} />
               </AppLink>
             </div>
           </article>

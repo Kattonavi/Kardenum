@@ -128,8 +128,8 @@ test("RF-23: on a phone the title keeps the size of every page title, and the sc
   for (const pathname of ["/servicios/desarrollo", "/en/services/minecraft"]) {
     await page.goto(pathname);
     const title = page.getByRole("heading", { level: 1 });
-    // clamp(1.8125rem, 4.6vw, 3.625rem) at 390 px: its smallest size, 29 px.
-    expect(await title.evaluate((h1) => getComputedStyle(h1).fontSize), pathname).toBe("29px");
+    // The title of every page (title-page, spec 014, RF-45): 44 px on a 390 px screen.
+    expect(await title.evaluate((h1) => parseFloat(getComputedStyle(h1).fontSize)), pathname).toBeCloseTo(44, 0);
     const titleBox = await title.boundingBox();
     const sceneBox = await page.locator("[data-scene]").boundingBox();
     expect(sceneBox?.y ?? 0, `${pathname}: the scene is under the title`).toBeGreaterThan((titleBox?.y ?? 0) + (titleBox?.height ?? 0));

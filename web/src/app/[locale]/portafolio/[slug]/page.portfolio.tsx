@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Container } from "@/components/layout/container";
 import { CaseHeroVisual, CasePieceView } from "@/components/portfolio/case-visuals";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import { getPageName } from "@/content/pages";
 import { type AppLocale, isAppLocale } from "@/i18n/locales";
 import { builtEntries, type Entry, generatedEntries, pathsOfEntry } from "@/lib/entries";
@@ -89,7 +89,7 @@ export default async function Page({ params }: EntryPageProps) {
           {/* Home › Portfolio › case: the way back to the portfolio (maqueta B-Caso), as on every inner page. */}
           <Breadcrumbs pathname={INDEX} locale={locale} label={sections("breadcrumb")} entry={{ name: item.name }} />
           <div className="flex flex-col gap-6 pt-10 pb-14">
-            <h1 className="text-[clamp(2.25rem,6vw,4.75rem)] leading-[1.05] font-extrabold tracking-[0.01em] type-display">{item.name}</h1>
+            <h1 className="title-page">{item.name}</h1>
             <p className="max-w-[36rem] text-lg leading-[1.6] text-(--muted-text)">{item.summary[locale]}</p>
             <dl className="flex flex-wrap gap-x-16 gap-y-5 border-t border-line pt-6">
               {facts.map((fact) => (
@@ -156,9 +156,9 @@ export default async function Page({ params }: EntryPageProps) {
               className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-ink py-10 transition-colors duration-150 hover:text-(--accent-text)"
             >
               <span className="type-label text-(--muted-text)">{t("next")}</span>
-              <span className="inline-flex items-center gap-4 text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.1] tracking-[0.04em] type-display">
+              <span className="inline-flex items-center gap-4 title-feature">
                 {next.name}
-                <ArrowRightIcon size={28} className="shrink-0" />
+                <ArrowIcon size={28} className="shrink-0" />
               </span>
             </Link>
           ) : null}

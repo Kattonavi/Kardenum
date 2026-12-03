@@ -48,7 +48,8 @@ test("each line has its scene, its sentence and a button that names where it lea
     const button = block.getByRole("link", { name: `Ver ${line.name}`, exact: true });
     await expect(button).toHaveAttribute("href", line.href);
     expect((await button.boundingBox())?.height ?? 0, `${line.name}: a 44 px target`).toBeGreaterThanOrEqual(44);
-    expect(await button.evaluate((link) => getComputedStyle(link).borderTopWidth)).toBe("1px");
+    // The action link of round 5 (spec 014, RF-16): text over a 1 px line.
+    expect(await button.evaluate((link) => getComputedStyle(link).borderBottomWidth)).toBe("1px");
   }
   // Desarrollo and Diseño are the large blocks, with their services named.
   await expect(lines.locator("article")).toHaveCount(2);

@@ -3,7 +3,6 @@
 import { type FormEvent, useId, useState, useSyncExternalStore } from "react";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
 import {
   QUOTE_LIMITS,
   type QuoteLabels,
@@ -51,7 +50,7 @@ type QuoteFormProps = {
 
 // Fields are off for an instant while the script loads: they keep their look instead of flashing grey.
 const fieldClass = "w-full min-h-12 rounded-none border border-graphite bg-white px-3.5 text-base text-ink disabled:opacity-100";
-const labelClass = "text-[0.8125rem] leading-[1.4] tracking-[0.1em] type-display";
+const labelClass = "text-sm leading-[1.4] font-semibold";
 
 // The address never changes while the form is on screen: nothing to subscribe to.
 const subscribeToNothing = () => () => {};
@@ -204,10 +203,9 @@ export function QuoteForm({ lines, deadlines, defaultDeadline, unsure, whatsappN
             disabled={!scriptRunning}
             aria-disabled={scriptRunning && whatsappNumber === null ? "true" : undefined}
             aria-describedby={ids.note}
-            className={`${buttonClass.dark} gap-2.5 ${whatsappNumber === null ? "cursor-not-allowed" : "cursor-pointer"}`}
+            className={`${buttonClass.dark} ${whatsappNumber === null ? "cursor-not-allowed" : "cursor-pointer"}`}
           >
             {labels.submit}
-            <ArrowRightIcon size={16} />
           </button>
           <div className="flex max-w-[22rem] flex-col">
             <p id={ids.note} className="text-sm leading-normal text-(--muted-text)">

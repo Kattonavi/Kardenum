@@ -7,7 +7,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 
 | # | Rebanada | Estado | Commit | Puerta de clon limpio | `verify-deploy` |
 |---|---|---|---|---|---|
-| 1 | Spec 014, plan y bitácora | hecha | (este commit) | — (solo documentos; línea base: `pnpm build` de `365c79b` con 155 unitarias, 0 fallos) | — (un push sin `web/**` no despliega) |
+| 1 | Spec 014, plan y bitácora | hecha | `65b2c8a` | — (solo documentos; línea base: `pnpm build` de `365c79b` con 155 unitarias, 0 fallos) | — (un push sin `web/**` no despliega) |
 | 2 | Títulos, etiquetas, botones y enlaces | pendiente | | | |
 | 3 | Línea Excel y renumeración | pendiente | | | |
 | 4 | Las seis escenas, versión 2 | pendiente | | | |
@@ -48,4 +48,21 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 
 ## Evidencia
 
-Se llena por rebanada: pruebas, capturas, Lighthouse y corridas de `verify-deploy`.
+### Rebanada 2: títulos, etiquetas, botones y enlaces
+
+- **Qué cambió:** los títulos de todo el sitio en Archivo ancho 108, peso 500 y caja normal (`type-title`), con sus
+  tamaños entre 390 y 1440 px (página 44 a 76 px, sección 36 a 56, cierre 40 a 84, tarjeta 24 a 28 o 38, paso 21 a
+  26, fila 19 a 23); encabezados pequeños en caja normal (`type-heading`); botón principal a 15 px, peso 600, 50 px
+  de alto y con flecha diagonal; enlace de acción con línea de 1 px; fichas de 44 px; etiquetas a 0,14 em con su
+  cuadro; pie y menús en caja normal. `type-display` queda solo para el nombre KARDENUM.
+- **Títulos sin punto:** se recorrieron 36 páginas en los dos idiomas (`h1` y `h2`). Solo "Cómo trabajamos" del inicio
+  era un título de sección sin punto; lo demás son nombres, etiquetas o títulos legales (decisión 15).
+- **Fuentes de respaldo:** medidas en el navegador sobre los 112 títulos del sitio y sobre 124 botones, enlaces,
+  fichas y encabezados pequeños (decisión 17). Salto por fuentes tardías, medido en 26 páginas a 390 y 1280 px: 51
+  de 52 por debajo de 0,01; la excepción es `/en/services/development` a 390 px (0,19), anotada como límite conocido.
+- **Hoja de estilos de todas las páginas:** 10.890 bytes transferidos (antes 11.805). Documento del inicio: 13.357
+  de 13.560 bytes.
+- **Pruebas en el árbol de trabajo:** build con 155 unitarias; humo `OK: all 1287 checks passed (noindex)`;
+  navegador 1166 passed, 48 skipped. Primera corrida: 8 fallos, todos explicados (3 de contraste por el fundido de
+  la entrada al bajar, decisión 13; 2 por el salto de los botones, decisión 17; 3 pruebas que comparaban el estilo
+  viejo: borde del enlace de línea y peso 700 de "Cotizar").

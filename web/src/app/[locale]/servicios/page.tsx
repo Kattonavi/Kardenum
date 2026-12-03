@@ -81,7 +81,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
                       <ul className="relative z-10 flex flex-wrap gap-2">
                         {subpages.map((subpage) => (
                           <li key={subpage.pathname}>
-                            <AppLink href={subpage.pathname} className={buttonClass.line}>
+                            <AppLink href={subpage.pathname} className="chip">
                               {subpage.label[locale]}
                             </AppLink>
                           </li>
@@ -100,7 +100,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         <Container>
           <section aria-labelledby="guidance-title" className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-22">
             <div className="flex flex-[1_1_26rem] flex-col gap-3">
-              <h2 id="guidance-title" className="text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15] tracking-[0.01em] type-display">
+              <h2 id="guidance-title" className="title-section">
                 {t("guidanceTitle")}
               </h2>
               <p className="max-w-[36rem] text-[1.0625rem] leading-[1.6] text-(--muted-text)">{t("guidanceText")}</p>

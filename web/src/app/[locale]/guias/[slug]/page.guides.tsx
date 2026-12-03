@@ -106,7 +106,7 @@ export default async function Page({ params }: EntryPageProps) {
               <span aria-hidden="true" className="size-2 shrink-0 bg-bronze" />
               {`${t("guide")} · ${lineName}`}
             </p>
-            <h1 className="max-w-[52rem] text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.1] font-extrabold tracking-[0.01em] type-display">{meta.title[locale]}</h1>
+            <h1 className="max-w-[52rem] title-page">{meta.title[locale]}</h1>
             <p className="max-w-[40rem] text-lg leading-[1.6] text-(--muted-text)">{meta.summary[locale]}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-xs tracking-[0.1em] text-(--muted-text) uppercase">
               {byline.map((item) => (
@@ -148,7 +148,7 @@ export default async function Page({ params }: EntryPageProps) {
           <section aria-labelledby="related-service-title" className={`flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-18 ${related.length === 0 ? "border-b border-line" : ""}`}>
             <div className="flex flex-[1_1_24rem] flex-col gap-4">
               <p className="type-label text-(--muted-text)">{`${t("relatedService")} · ${getPageName(meta.service)[locale]}`}</p>
-              <h2 id="related-service-title" className="text-[clamp(1.5rem,3.4vw,2.5rem)] leading-[1.1] tracking-[0.01em] type-display">
+              <h2 id="related-service-title" className="title-section">
                 {t("serviceTitle")}
               </h2>
               <p className="max-w-[34rem] text-lg leading-[1.6] text-(--muted-text)">{t("serviceText")}</p>
@@ -173,7 +173,7 @@ export default async function Page({ params }: EntryPageProps) {
             <section aria-labelledby="related-guides-title" className="flex flex-col gap-8 pt-22 pb-24">
               <div className="flex flex-col gap-4">
                 <p className="type-label text-(--muted-text)">{t("relatedLabel")}</p>
-                <h2 id="related-guides-title" className="max-w-[40rem] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15] tracking-[0.01em] type-display">
+                <h2 id="related-guides-title" className="max-w-[40rem] title-section">
                   {t("relatedTitle")}
                 </h2>
               </div>

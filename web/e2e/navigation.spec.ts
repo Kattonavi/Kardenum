@@ -176,12 +176,12 @@ test.describe("where you are", () => {
 
     for (const pathname of ["/", "/servicios/minecraft", "/nosotros", "/preguntas-frecuentes", "/no-existe"]) {
       await page.goto(pathname);
-      expect(await look("Cotizar"), pathname).toEqual({ fill: BRONZE, text: INK, border: BRONZE, weight: "700" });
+      expect(await look("Cotizar"), pathname).toEqual({ fill: BRONZE, text: INK, border: BRONZE, weight: "600" });
     }
 
     // On the Contact page the fill stays and a stone border says "you are here".
     await page.goto("/contacto");
-    expect(await look("Cotizar")).toEqual({ fill: BRONZE, text: INK, border: STONE, weight: "700" });
+    expect(await look("Cotizar")).toEqual({ fill: BRONZE, text: INK, border: STONE, weight: "600" });
     await expect(page.getByRole("banner").getByRole("link", { name: "Cotizar", exact: true })).toHaveAttribute("aria-current", "page");
   });
 

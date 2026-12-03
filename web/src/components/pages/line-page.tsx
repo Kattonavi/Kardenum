@@ -75,7 +75,6 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
         titleAccent={page.hero.titleAccent[locale]}
         titleBeside={page.hero.titleBeside[locale].split(" / ")}
         text={page.hero.text[locale]}
-        tight
         before={<Breadcrumbs pathname={line.pathname} locale={locale} label={sections("breadcrumb")} />}
         // The scene of the line (spec 012, RF-51). The reel of the video line replaces it once the studio has one.
         visual={<HeroScene line={id} />}
@@ -129,11 +128,11 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
             <SplitSection label={sections("scope")} title={page.scope.title[locale]} titleId="scope-title">
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-8">
                 <div className="flex flex-col gap-3.5">
-                  <h3 className="leading-[1.4] tracking-[0.1em] type-display">{sections("does")}</h3>
+                  <h3 className="title-row">{sections("does")}</h3>
                   <MarkedList items={page.scope.does.map((item) => item[locale])} />
                 </div>
                 <div className="flex flex-col gap-3.5">
-                  <h3 className="leading-[1.4] tracking-[0.1em] type-display">{sections("doesNot")}</h3>
+                  <h3 className="title-row">{sections("doesNot")}</h3>
                   <MarkedList mark="excluded" items={page.scope.doesNot.map((item) => item[locale])} />
                 </div>
               </div>

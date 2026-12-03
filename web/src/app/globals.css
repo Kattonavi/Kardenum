@@ -69,7 +69,7 @@
 @font-face {
   font-family: "Kardenum Sans Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
-  font-weight: 100 900;
+  font-weight: 100 449;
   size-adjust: 98.33%;
   ascent-override: 89.29%;
   descent-override: 21.36%;
@@ -79,18 +79,66 @@
 @font-face {
   font-family: "Kardenum Sans Fallback Android";
   src: local("Roboto"), local("Roboto-Regular");
-  font-weight: 100 900;
+  font-weight: 100 449;
   size-adjust: 98.84%;
   ascent-override: 88.83%;
   descent-override: 21.25%;
   line-gap-override: 0%;
 }
 
-/* Archivo at width 125 and weight 600 (uppercase) is far wider than any system font. */
+/*
+ * The text face at its heavier weights (spec 014, RF-18): the buttons and the small headings are
+ * set at weight 600 and the links at 500 since round 5, and Archivo gets wider as it gets heavier.
+ * Measured in the browser on 2026-12-03 over 124 buttons, links, chips and small headings of the
+ * site: against Arial it is 1.0138 times as wide at weight 500 and 1.0341 at 600. With one face
+ * for every weight, the two buttons under a title shared a line in the fallback font and took two
+ * once the brand font arrived (0.06 of layout shift on a phone).
+ */
+@font-face {
+  font-family: "Kardenum Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 450 549;
+  size-adjust: 101.38%;
+  ascent-override: 86.6%;
+  descent-override: 20.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kardenum Sans Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 450 549;
+  size-adjust: 101.91%;
+  ascent-override: 86.15%;
+  descent-override: 20.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kardenum Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 550 900;
+  size-adjust: 103.41%;
+  ascent-override: 84.9%;
+  descent-override: 20.31%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kardenum Sans Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 550 900;
+  size-adjust: 103.95%;
+  ascent-override: 84.46%;
+  descent-override: 20.21%;
+  line-gap-override: 0%;
+}
+
+/* Archivo at width 125 and weight 600 (uppercase), the name of the brand, is far wider than any system font. */
 @font-face {
   font-family: "Kardenum Display Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
-  font-weight: 100 650;
+  font-weight: 100 900;
   size-adjust: 127.9%;
   ascent-override: 68.65%;
   descent-override: 16.42%;
@@ -100,7 +148,7 @@
 @font-face {
   font-family: "Kardenum Display Fallback Android";
   src: local("Roboto Bold"), local("Roboto-Bold");
-  font-weight: 100 650;
+  font-weight: 100 900;
   size-adjust: 139.19%;
   ascent-override: 63.08%;
   descent-override: 15.09%;
@@ -108,29 +156,29 @@
 }
 
 /*
- * The titles of the phase 2 mockups are set at weight 800 and the buttons at 700, a little wider
- * than weight 600. Measured in the browser on 2026-11-16 over the headings of the site, in
- * capitals: Archivo at width 125 is 1.2805 times as wide as Arial Bold at weight 600 (the value
- * above, found again), 1.2883 at 700 and 1.3000 at 800. These faces take the heavy weights with
- * the ratio of 800; the vertical measures are the same ones, divided by the new ratio.
+ * The titles since round 5 (spec 014, RF-10 and RF-18): Archivo at width 108 and weight 500, in
+ * sentence case. Measured in the browser on 2026-12-03 over the 112 titles of the site, in both
+ * languages: it is 1.0926 times as wide as Arial. The vertical measures are Archivo's (ascent
+ * 0.878, descent 0.210), divided by that ratio. Roboto takes the ratio between it and Arial that
+ * the text faces above use (calculated, not measured on a device).
  */
 @font-face {
-  font-family: "Kardenum Display Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
-  font-weight: 651 900;
-  size-adjust: 130%;
-  ascent-override: 67.54%;
-  descent-override: 16.15%;
+  font-family: "Kardenum Title Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 900;
+  size-adjust: 109.26%;
+  ascent-override: 80.36%;
+  descent-override: 19.22%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Kardenum Display Fallback Android";
-  src: local("Roboto Bold"), local("Roboto-Bold");
-  font-weight: 651 900;
-  size-adjust: 141.31%;
-  ascent-override: 62.13%;
-  descent-override: 14.86%;
+  font-family: "Kardenum Title Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 900;
+  size-adjust: 109.83%;
+  ascent-override: 79.94%;
+  descent-override: 19.12%;
   line-gap-override: 0%;
 }
 
@@ -144,7 +192,9 @@
   --font-sans: "Archivo", "Kardenum Sans Fallback", "Kardenum Sans Fallback Android", ui-sans-serif, system-ui, sans-serif;
   /* JetBrains Mono, Courier New and Liberation Mono (Linux) share the same advance (0.6 em): identical wrapping without adjustments. */
   --font-mono: "JetBrains Mono", "Courier New", "Liberation Mono", monospace;
+  /* Only the name of the brand next to the symbol is set in this one since round 5 (spec 014, RF-13). */
   --font-display: "Archivo", "Kardenum Display Fallback", "Kardenum Display Fallback Android", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Archivo", "Kardenum Title Fallback", "Kardenum Title Fallback Android", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Shown only when the inline script in the layout decides to offer the other language. */
@@ -180,7 +230,7 @@
   --button-rule: var(--color-ink);
 }
 
-/* Headings and buttons: Archivo at width 125, weight 600, uppercase. */
+/* The name of the brand (the logo and the brand samples of a case): Archivo at width 125, weight 600, uppercase. */
 @utility type-display {
   font-family: var(--font-display);
   font-stretch: 125%;
@@ -188,24 +238,35 @@
   text-transform: uppercase;
 }
 
-/* The same wide face in sentence case (questions of the FAQ). */
-@utility type-wide {
-  font-family: var(--font-display);
-  font-stretch: 125%;
+/*
+ * Titles since round 5 (spec 014, RF-10): Archivo at width 108 and weight 500, in sentence case and
+ * set tight. Every h1 and h2 of the site, and the name of a card.
+ */
+@utility type-title {
+  font-family: var(--font-title);
+  font-stretch: 108%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Small headings (a step, a row of a list, an option): the text face, a little heavier and tighter. */
+@utility type-heading {
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 /*
- * Entrance while scrolling (spec 012, RF-34): a block comes in with a short move and a fade as it
+ * Entrance while scrolling (spec 012, RF-34): a block of text comes in with a short move as it
  * enters the screen. The animation follows the scroll (animation-timeline: view()), so nothing
  * runs by itself. It is an improvement: a browser without the feature, or a visitor who asked for
  * reduced motion, gets the block in place from the start.
  *
- * The entrance ends once the first 8rem of the block are on screen, whatever its height, and the
- * fade is over in the first third of that (2.5rem). The mockup faded along 80 % of the block: a
- * tall block (a list of questions) then stayed half transparent, below AA contrast, for most of a
- * screen while the page was at rest. Now only a strip the height of one line, at the very bottom
- * of the screen, can be caught mid-fade.
+ * It moves and does not fade (spec 014, decision 13). With a fade, a block that stopped just at
+ * the bottom edge of the screen stayed half transparent, below AA contrast, while the page was at
+ * rest; which block that was changed with every change of layout (the questions page and the two
+ * legal pages in English, after the titles of round 5). The pictures of a scene do fade: they are
+ * drawings, not text to read.
  */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
@@ -219,14 +280,9 @@
 
 @keyframes reveal {
   from {
-    opacity: 0;
     transform: translateY(1.75rem);
   }
-  30% {
-    opacity: 1;
-  }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -264,30 +320,44 @@
   @apply mx-auto w-full max-w-[1320px] px-5 lg:px-12;
 }
 
+/*
+ * The diagonal arrow of a button or of an action link (spec 014, RF-15 and RF-16), drawn here and
+ * not written in the page: as an icon in the document it would travel twice in every button. Its
+ * drawing is the arrow of the round 5 mockups (a 2 px stroke in a 24 px box), as one shape.
+ */
+@utility arrow-after {
+  &::after {
+    content: "";
+    @apply size-4 shrink-0 bg-current;
+    clip-path: polygon(29.2% 25%, 75% 25%, 75% 70.8%, 66.7% 70.8%, 66.7% 39.2%, 32.1% 73.8%, 26.2% 67.9%, 60.8% 33.3%, 29.2% 33.3%);
+  }
+}
+
 /* Buttons (src/components/ui/button.ts). */
 @utility btn {
-  @apply inline-flex min-h-13 items-center justify-center px-7 text-[0.8125rem] font-bold tracking-[0.12em] type-display transition-colors duration-150;
+  @apply inline-flex min-h-12.5 items-center justify-center gap-3 px-5.5 text-[0.9375rem] font-semibold transition-colors duration-150;
 }
 
 @utility btn-primary {
-  @apply btn bg-bronze text-ink hover:bg-(--primary-hover) hover:text-(--primary-hover-text);
+  @apply btn arrow-after bg-bronze text-ink hover:bg-(--primary-hover) hover:text-(--primary-hover-text);
 }
 
 @utility btn-dark {
-  @apply btn bg-ink text-stone hover:bg-bronze-deep;
+  @apply btn arrow-after bg-ink text-stone hover:bg-bronze-deep;
 }
 
 @utility btn-secondary {
   @apply btn border border-(--button-rule) hover:border-(--accent-text) hover:text-(--accent-text);
 }
 
+/* The action link ("Ver desarrollo", "Ver proyecto"): text over a 1 px line, with the arrow, 44 px tall. */
 @utility btn-line {
-  @apply inline-flex min-h-11 items-center gap-2 border border-(--button-rule) px-4 font-mono text-xs tracking-[0.12em] uppercase transition-colors duration-150 hover:border-(--accent-text) hover:text-(--accent-text);
+  @apply inline-flex min-h-11 items-center gap-2.5 border-b border-current text-[0.9375rem] font-medium text-(--accent-text) transition-colors duration-150 hover:text-(--primary-hover);
 }
 
 /* The small label over a title, with its bronze square. */
 @utility eyebrow {
-  @apply flex items-center gap-3 type-label tracking-[0.14em] text-(--muted-text);
+  @apply flex items-center gap-3 type-label text-(--muted-text);
 
   &::before {
     content: "";
@@ -295,29 +365,56 @@
   }
 }
 
-/* Titles of the phase 2 mockups: Archivo at width 125 and weight 800, sized between a phone and a wide window. */
+/*
+ * Titles of the round 5 mockups (spec 014, RF-10 and RF-11), sized between a phone (390 px) and a
+ * wide window (1440 px): a page 44 to 76 px, a section 36 to 56, the closing band 40 to 84, a card
+ * 24 to 38, a step 21 to 26 and a row 19 to 23.
+ */
+@utility title-page {
+  @apply type-title;
+  /* On the narrowest screens (320 px) it follows the width, so the longest word of a title still fits. */
+  font-size: clamp(2.25rem, min(11.28vw, 2.007rem + 3.048vw), 4.75rem);
+  line-height: 1;
+}
+
 @utility title-hero {
-  @apply max-w-[68.75rem] text-[clamp(2.125rem,1.084rem+4.27vw,4.5rem)] leading-[1.02] font-extrabold type-display;
+  @apply max-w-[68.75rem] title-page;
 }
 
 @utility title-closing {
-  @apply max-w-[56.25rem] text-[clamp(2rem,1.124rem+3.596vw,4rem)] leading-[1.02] font-extrabold type-display;
+  @apply max-w-[56.25rem] type-title;
+  font-size: clamp(2.25rem, 1.479rem + 4.19vw, 5.25rem);
+  line-height: 0.98;
 }
 
-@utility title-band {
-  @apply text-[clamp(1.75rem,1.312rem+1.8vw,2.75rem)] leading-[1.05] font-extrabold type-display;
-}
-
-@utility title-block {
-  @apply text-[clamp(1.625rem,1.296rem+1.348vw,2.375rem)] leading-[1.05] font-extrabold type-display;
-}
-
-@utility title-step {
-  @apply text-[1.375rem] leading-[1.1] font-extrabold type-display;
+@utility title-section {
+  @apply type-title;
+  font-size: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem);
+  line-height: 1.02;
 }
 
 @utility title-card {
-  @apply text-xl leading-[1.1] font-bold type-display;
+  @apply type-title;
+  font-size: clamp(1.5rem, 1.407rem + 0.381vw, 1.75rem);
+  line-height: 1.05;
+}
+
+/* The name of a card that takes the whole width (a featured case, a line with its scene beside). */
+@utility title-feature {
+  @apply type-title;
+  font-size: clamp(1.5rem, 1.175rem + 1.333vw, 2.375rem);
+  line-height: 1.05;
+}
+
+@utility title-step {
+  @apply type-heading;
+  font-size: clamp(1.3125rem, 1.196rem + 0.476vw, 1.625rem);
+  line-height: 1.15;
+}
+
+@utility title-row {
+  @apply type-heading font-medium;
+  font-size: clamp(1.1875rem, 1.095rem + 0.381vw, 1.4375rem);
 }
 
 /* The paragraph under a centred title. */
@@ -335,9 +432,13 @@
   @apply font-mono text-xs tracking-[0.14em] text-(--accent-text);
 }
 
-/* A service named next to its scene: text, not a link. */
+/* A chip (spec 014, RF-17): the name of a service in a 1 px border, 44 px tall. A link when its page is public. */
 @utility chip {
-  @apply border border-line px-3 py-2 font-mono text-xs tracking-[0.08em];
+  @apply inline-flex min-h-11 items-center border border-(--button-rule) px-3.5 text-sm transition-colors duration-150;
+
+  &:is(a):hover {
+    @apply border-(--accent-text) text-(--accent-text);
+  }
 }
 
 /* A line as a card: the scene on top and the text under it. */
@@ -355,7 +456,7 @@
 }
 
 @utility label-row {
-  @apply flex flex-wrap items-center gap-x-5.5 font-mono text-xs tracking-[0.1em] text-(--muted-text) uppercase;
+  @apply flex flex-wrap items-center gap-x-5.5 text-sm text-(--muted-text);
 }
 
 /* The link that takes the keyboard straight to the content: out of sight until it has focus. */
@@ -383,7 +484,7 @@
 /* "Cotizar": filled in bronze on every page, as in the phase 2 mockups (spec 013, RF-10). The fill
    can no longer say "you are here", so on the Contact page it takes a stone border. */
 @utility nav-quote {
-  @apply inline-flex min-h-11 items-center border border-bronze bg-bronze px-5 text-[0.8125rem] font-bold tracking-[0.12em] text-ink type-display transition-colors duration-150 hover:border-stone hover:bg-stone;
+  @apply inline-flex min-h-11.5 items-center gap-3 border border-bronze bg-bronze px-5.5 text-sm font-semibold text-ink arrow-after transition-colors duration-150 hover:border-stone hover:bg-stone;
 
   &[aria-current="page"] {
     @apply border-stone;
@@ -399,7 +500,7 @@
 }
 
 @utility lang-offer-link {
-  @apply inline-flex min-h-11 items-center gap-2 border border-ink px-4 text-xs tracking-[0.12em] type-display transition-colors duration-150 hover:bg-ink hover:text-stone;
+  @apply inline-flex min-h-11 items-center gap-2 border border-ink px-4 text-sm font-semibold transition-colors duration-150 hover:bg-ink hover:text-stone;
 }
 
 /* A square control with only an icon: 44 px, the minimum touch target. */
@@ -417,14 +518,14 @@
 
 /* Footer: the links shown when the phone menu cannot open. */
 @utility fallback-link {
-  @apply inline-flex min-h-11 min-w-11 items-center text-lg tracking-[0.08em] type-display transition-colors duration-150 hover:text-(--accent-text);
+  @apply inline-flex min-h-11 min-w-11 items-center text-lg font-medium transition-colors duration-150 hover:text-(--accent-text);
 }
 
-/* A link in the label face, underlined (the way to the questions from the closing band). */
+/* An underlined link that may take two lines (the way to the questions from the closing band). */
 @utility text-link {
   /* A block of running text, not a row: when it takes two lines on a phone, the last word and
-     the arrow go down together. One line is 18 px tall; with the padding the target is 46 px. */
-  @apply inline-block py-3.5 font-mono text-xs leading-normal tracking-[0.12em] text-(--muted-text) uppercase underline underline-offset-4 transition-colors duration-150 hover:text-(--accent-text);
+     the arrow go down together. One line is 22 px tall; with the padding the target is 46 px. */
+  @apply inline-block py-3 text-[0.9375rem] leading-normal font-medium text-(--accent-text) underline decoration-1 underline-offset-[0.4em] transition-colors duration-150 hover:text-(--primary-hover);
 
   & > span {
     @apply whitespace-nowrap;
@@ -458,7 +559,7 @@
 }
 
 @utility title-beside {
-  @apply text-[clamp(1.8125rem,4.6vw,3.625rem)];
+  @apply title-page;
 
   @media (min-width: 76rem) {
     font-size: clamp(2rem, 6.5cqi, 2.625rem);
@@ -492,7 +593,8 @@
 }
 
 @utility faq-title {
-  @apply leading-[1.4] tracking-[0.02em] type-wide;
+  @apply leading-[1.35] font-medium;
+  font-size: clamp(1.0625rem, 1.016rem + 0.19vw, 1.1875rem);
 }
 
 @utility faq-answer {
@@ -516,6 +618,11 @@
   @apply flex flex-col gap-3.5 border-t-2 border-ink pt-6.5;
 }
 
+/* Small label of a card or an option, in the label face, without the square. */
+@utility kicker {
+  @apply font-mono text-xs tracking-[0.14em] text-(--muted-text) uppercase;
+}
+
 /* Guessed heights of the two bands of the home page that are drawn later (band-later), by width. */
 @utility band-lines {
   @apply [--band-size:171rem] sm:[--band-size:205rem] md:[--band-size:145rem] lg:[--band-size:97rem] xl:[--band-size:107.5rem] min-[88rem]:[--band-size:110rem];
@@ -530,7 +637,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 

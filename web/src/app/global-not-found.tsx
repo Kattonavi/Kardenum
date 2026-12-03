@@ -6,7 +6,7 @@ import { KardenumSymbol } from "@/components/brand/kardenum-symbol";
 import { Container } from "@/components/layout/container";
 import { AnalyticsScript } from "@/components/seo/analytics-script";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import { TitleLines } from "@/components/ui/title-lines";
 import { getPageName } from "@/content/pages";
 import { serviceLines } from "@/content/service-lines";
@@ -121,7 +121,7 @@ export default function GlobalNotFound() {
               <span aria-hidden="true" className="size-2 shrink-0 bg-bronze" />
               {es.NotFound.label}
             </p>
-            <h1 className="text-[clamp(2.125rem,5.4vw,4.25rem)] leading-[1.05] font-extrabold tracking-[0.01em] type-display">
+            <h1 className="title-page">
               <TitleLines lines={[es.NotFound.titleLine]} accent={es.NotFound.titleAccent} />
             </h1>
             <p className="max-w-[36rem] text-lg leading-[1.6] text-(--muted-text)">{es.NotFound.body}</p>
@@ -141,10 +141,10 @@ export default function GlobalNotFound() {
                   <li key={destination.pathname}>
                     <Link
                       href={href(destination.pathname)}
-                      className="flex min-h-16 items-center justify-between gap-4 border border-line px-5 text-[0.8125rem] tracking-[0.12em] type-display transition-colors duration-150 hover:border-stone"
+                      className="flex min-h-16 items-center justify-between gap-4 border border-line px-5 font-medium transition-colors duration-150 hover:border-stone"
                     >
                       {destination.name}
-                      <ArrowRightIcon size={16} />
+                      <ArrowIcon size={16} />
                     </Link>
                   </li>
                 ))}

@@ -16,7 +16,7 @@ export function HomeProcess({ locale }: { locale: AppLocale }) {
       <Container className="flex flex-col gap-11 py-16 md:py-26">
         <div className="flex flex-col gap-4.5">
           <p className="eyebrow">{t("processLabel")}</p>
-          <h2 id="process-title" className="title-band">
+          <h2 id="process-title" className="title-section">
             {t("processTitle")}
           </h2>
         </div>

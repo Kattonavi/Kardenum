@@ -94,7 +94,7 @@ export async function SubPage({ id, params }: { id: SubpageId; params: LocalePar
               <MarkedList roomy items={page.deliverables.items.map((item) => item[locale])} />
               {page.deliverables.chips ? (
                 <div className="flex flex-col gap-3.5">
-                  <h3 className="leading-[1.4] tracking-[0.1em] type-display">{page.deliverables.chips.label[locale]}</h3>
+                  <h3 className="title-row">{page.deliverables.chips.label[locale]}</h3>
                   <ul className="flex flex-wrap gap-2">
                     {page.deliverables.chips.items.map((chip) => (
                       <li key={chip} className="inline-flex min-h-9 items-center border border-ink px-3.5 font-mono text-xs tracking-[0.1em] uppercase">

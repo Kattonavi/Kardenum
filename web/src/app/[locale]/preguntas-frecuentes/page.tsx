@@ -10,7 +10,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import { faqAnchor, faqGroups } from "@/content/faq";
 import { linePages } from "@/content/lines";
 import { getPageName } from "@/content/pages";
@@ -68,7 +68,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/preguntas
             <ul className="flex flex-wrap gap-2">
               {groups.map((group) => (
                 <li key={group.id}>
-                  <a href={`#${group.id}`} className={buttonClass.line}>
+                  <a href={`#${group.id}`} className="chip">
                     {group.name}
                   </a>
                 </li>
@@ -92,7 +92,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/preguntas
                 {group.line ? (
                   <AppLink href={group.line.pathname} className={`${buttonClass.line} self-start`}>
                     {home("viewLine", { name: group.name })}
-                    <ArrowRightIcon size={14} />
+                    <ArrowIcon size={14} />
                   </AppLink>
                 ) : null}
               </div>

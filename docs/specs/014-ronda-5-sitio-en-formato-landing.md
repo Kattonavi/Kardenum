@@ -158,6 +158,26 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     que el commit desplegado es el subido y se corren desde este computador las comprobaciones del workflow corto
     contra producción (humo, Lighthouse de sus tres páginas y el subconjunto de navegador), como decidió el fundador
     en la tercera ronda de la spec 013. La corrida completa en GitHub sigue pendiente (backlog 81).
+13. **La entrada al bajar de los bloques de texto es solo movimiento, sin fundido** (rebanada 2). Con fundido, un
+    bloque que quedaba justo en el borde inferior de la pantalla se veía semitransparente, por debajo del contraste
+    AA, con la página en reposo; cuál bloque era cambiaba con cada cambio de composición (tras los títulos nuevos:
+    la página de preguntas y las dos legales en inglés). Era el "límite conocido" de la decisión 18 de la spec 012.
+    Las piezas de las escenas sí funden: son dibujos, no texto.
+14. **El botón con borde se conserva** para la acción secundaria donde ya existía (canales de Contacto, 404, cierre),
+    con la tipografía nueva y sin flecha. El brief define el principal, el enlace de acción y las fichas; no retira
+    el secundario.
+15. **"Terminan en punto" aplica a los títulos de sección, no a los nombres** (una línea, un caso, un canal), ni a
+    los títulos numerados de las páginas legales (el brief pide no tocarlas), ni a los encabezados que van en la
+    tipografía de etiqueta. El único título de sección que no lo llevaba era "Cómo trabajamos." del inicio.
+16. **La flecha del botón principal la dibuja la hoja de estilos**, no va escrita en cada botón: como icono en el
+    documento viajaría dos veces por botón (decisión 20 de la spec 012). Los enlaces de acción sí llevan el icono,
+    porque en las tarjetas su `::after` ya se usa para que toda la tarjeta sea el enlace.
+17. **Fuentes de respaldo medidas de nuevo** (RF-18): una para los títulos (Archivo 108/500 mide 1,0926 veces Arial)
+    y dos pesos más para el texto (500 y 600: 1,0138 y 1,0341). Sin ellas el par de botones bajo un título pasaba de
+    una fila a dos al llegar la fuente (0,06 de salto en celular). **Límite conocido:** en celular los títulos de
+    página parten donde el navegador decide, y un renglón que queda a menos de 1 % del ancho puede partir distinto
+    con la fuente de respaldo: pasa en `/en/services/development` a 390 px (0,19 si la fuente llega tarde). Se
+    resuelve en la rebanada 5, al escribir los cortes de celular de cada título junto con la pantalla de línea.
 
 ## Fuera de alcance
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowRightIcon, CloseIcon } from "@/components/ui/icons";
+import { ArrowIcon, CloseIcon } from "@/components/ui/icons";
 import { usePathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/locales";
 import { hideLanguageOffer, rememberLanguage } from "@/lib/language-choice";
@@ -50,7 +50,7 @@ export function LanguageBar({ locale, offered, regionLabel, text, action, dismis
             className="lang-offer-link"
           >
             {action}
-            <ArrowRightIcon size={16} />
+            <ArrowIcon size={16} />
           </Link>
           <button
             type="button"

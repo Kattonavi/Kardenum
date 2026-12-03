@@ -60,7 +60,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text)">
                 01
               </span>
-              <h2 className="text-xl leading-[1.3] tracking-[0.08em] type-display">{channels("whatsapp")}</h2>
+              <h2 className="title-step">{channels("whatsapp")}</h2>
               <p className="leading-[1.55] text-(--muted-text)">{t("whatsappText")}</p>
               <div className="mt-auto pt-2">
                 <a href={`#${t("quoteId")}`} className={buttonClass.primary}>
@@ -72,7 +72,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text)">
                 02
               </span>
-              <h2 className="text-xl leading-[1.3] tracking-[0.08em] type-display">{channels("discord")}</h2>
+              <h2 className="title-step">{channels("discord")}</h2>
               <p className="leading-[1.55] text-(--muted-text)">{t("discordText")}</p>
               <div className="mt-auto pt-2">
                 <ChannelLink channel="discord" className={buttonClass.secondary}>
@@ -84,7 +84,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               <span aria-hidden="true" className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text)">
                 03
               </span>
-              <h2 className="text-xl leading-[1.3] tracking-[0.08em] type-display">{channels("email")}</h2>
+              <h2 className="title-step">{channels("email")}</h2>
               <p className="leading-[1.55] text-(--muted-text)">{t("emailText")}</p>
               {/* The address, or its bracketed placeholder while it is not defined (site.config.ts). */}
               <span className="font-mono text-[0.8125rem] tracking-[0.04em] break-all">{email.status === "ready" ? email.value : email.placeholder}</span>
@@ -153,7 +153,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                     {step.number}
                   </span>
                   <span aria-hidden="true" className="h-0.5 w-8 bg-bronze" />
-                  <h3 className="leading-[1.4] tracking-[0.1em] type-display">{step.title}</h3>
+                  <h3 className="title-row">{step.title}</h3>
                   <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{step.text}</p>
                 </li>
               ))}

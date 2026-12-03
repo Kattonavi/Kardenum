@@ -46,7 +46,7 @@ type MobileMenuProps = {
 const channelClass = "inline-flex min-h-11 items-center font-mono text-xs tracking-[0.1em] text-(--muted-text) uppercase";
 
 const itemClass =
-  "flex min-h-14 w-full items-center justify-between border-b border-line text-lg tracking-[0.08em] type-display transition-colors duration-150 hover:text-(--accent-text)";
+  "flex min-h-14 w-full items-center justify-between border-b border-line text-lg font-medium transition-colors duration-150 hover:text-(--accent-text)";
 
 /**
  * Full-screen menu for phones (maqueta B-Movil-menu). A native modal <dialog> gives the

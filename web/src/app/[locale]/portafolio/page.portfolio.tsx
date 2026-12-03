@@ -62,7 +62,7 @@ export default async function Page({ params }: LocalePageProps) {
                         <span className="tracking-[0.14em]">{lineNames(item.lines, locale)}</span>
                         <span className="tracking-[0.1em]">{year.status === "ready" ? year.value : year.note}</span>
                       </div>
-                      <h2 className="text-xl leading-[1.2] tracking-[0.06em] type-display group-hover:underline">{item.name}</h2>
+                      <h2 className="title-card group-hover:underline">{item.name}</h2>
                       <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{`${item.cardText[locale]}. ${clientLabel(item, texts)}.`}</p>
                     </Link>
                   </li>

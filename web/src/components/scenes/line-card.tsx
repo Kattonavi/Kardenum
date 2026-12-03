@@ -4,7 +4,7 @@ import { MotionToggle } from "@/components/scenes/motion-toggle";
 import { Scene } from "@/components/scenes/scene";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import type { ServiceLine, ServiceLineId } from "@/content/types";
 import type { AppLocale } from "@/i18n/locales";
 
@@ -41,7 +41,7 @@ export function LineCard({ line, locale, headingLevel, children, className = "" 
         {children}
         <AppLink href={line.pathname} className={`${buttonClass.line} mt-auto self-start after:absolute after:inset-0`}>
           {t("viewLine", { name: line.name[locale] })}
-          <ArrowRightIcon size={14} />
+          <ArrowIcon size={14} />
         </AppLink>
       </div>
     </li>

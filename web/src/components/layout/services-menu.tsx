@@ -2,7 +2,7 @@
 
 import { type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, useEffect, useId, useRef, useState } from "react";
 import { AppLink } from "@/components/ui/app-link";
-import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
+import { ArrowIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { usePathname } from "@/i18n/navigation";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { NavLine } from "./nav-data";
@@ -103,7 +103,7 @@ export function ServicesMenu({ label, lines, allServicesLabel, unsureLabel }: Se
               <AppLink
                 href={line.href}
                 onClick={close}
-                className="flex min-h-11 items-center text-sm leading-[1.3] tracking-[0.1em] type-display transition-colors duration-150 hover:text-(--accent-text)"
+                className="flex min-h-11 items-center text-[0.9375rem] leading-[1.3] font-medium transition-colors duration-150 hover:text-(--accent-text)"
               >
                 {line.name}
               </AppLink>
@@ -130,10 +130,10 @@ export function ServicesMenu({ label, lines, allServicesLabel, unsureLabel }: Se
           <AppLink
             href="/servicios"
             onClick={close}
-            className="inline-flex min-h-11 items-center gap-2.5 text-xs tracking-[0.14em] type-display transition-colors duration-150 hover:text-(--accent-text)"
+            className="inline-flex min-h-11 items-center gap-2.5 text-sm font-medium transition-colors duration-150 hover:text-(--accent-text)"
           >
             {allServicesLabel}
-            <ArrowRightIcon size={16} />
+            <ArrowIcon size={16} />
           </AppLink>
           <AppLink
             href="/contacto"

@@ -22,11 +22,12 @@ function Icon({ size = 16, className, children }: IconProps & { children: ReactN
   );
 }
 
-export function ArrowRightIcon(props: IconProps) {
+/** The diagonal arrow of the round 5 mockups: an action that leads somewhere. Buttons draw the same one in the stylesheet (arrow-after). */
+export function ArrowIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M5 12h14" />
-      <path d="M13 6l6 6-6 6" />
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
     </Icon>
   );
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
 import type { AppPathname } from "@/routes";
 
 // Building blocks of the stone band of a page (maquetas B-Linea-*). After the first one, each
@@ -18,8 +18,8 @@ type SectionHeaderProps = {
 export function SectionHeader({ label, title, titleId }: SectionHeaderProps) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="type-label text-(--muted-text)">{label}</p>
-      <h2 id={titleId} className="max-w-[40rem] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15] font-extrabold tracking-[0.01em] type-display">
+      <p className="eyebrow">{label}</p>
+      <h2 id={titleId} className="max-w-[44rem] title-section">
         {title}
       </h2>
     </div>
@@ -99,12 +99,12 @@ export function NumberedList({ items, linkLabel }: { items: readonly NumberedIte
           <span aria-hidden="true" className="w-10 shrink-0 font-mono text-xs tracking-[0.1em] text-(--muted-text)">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <h3 className="flex-[1_1_14rem] text-lg leading-[1.3] tracking-[0.08em] type-display">{item.title}</h3>
+          <h3 className="flex-[1_1_14rem] title-row">{item.title}</h3>
           <p className="flex-[2_1_22rem] leading-[1.55] text-(--muted-text) max-md:col-start-2">{item.text}</p>
           {item.href ? (
             <AppLink href={item.href} className={`${buttonClass.line} min-w-38 max-md:col-start-2 max-md:justify-self-start`}>
               {linkLabel}
-              <ArrowRightIcon size={14} />
+              <ArrowIcon size={14} />
             </AppLink>
           ) : hasLinks ? (
             <span aria-hidden="true" className="min-w-38 max-md:hidden" />
@@ -124,7 +124,7 @@ export function ChooserGrid({ options }: { options: readonly ChooserCard[] }) {
       {options.map((option) => (
         <li key={option.need} className="flex flex-col gap-3 border-r border-b border-mist p-7">
           <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text) uppercase">{option.condition}</span>
-          <h3 className="leading-[1.4] tracking-[0.1em] type-display">{option.need}</h3>
+          <h3 className="title-row">{option.need}</h3>
           <span aria-hidden="true" className="h-0.5 w-8 bg-bronze" />
           <p className="text-lg leading-[1.4] font-semibold">{option.answer}</p>
           <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{option.text}</p>
@@ -158,7 +158,7 @@ export function NumberedCards({ items }: { items: readonly { title: string; text
             {String(index + 1).padStart(2, "0")}
           </span>
           <span aria-hidden="true" className="h-0.5 w-8 bg-bronze" />
-          <h3 className="leading-[1.4] tracking-[0.1em] type-display">{item.title}</h3>
+          <h3 className="title-step">{item.title}</h3>
           <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{item.text}</p>
         </li>
       ))}
@@ -180,8 +180,8 @@ export function RelatedGrid({ items }: { items: readonly RelatedLink[] }) {
         <li key={`${item.label} ${item.name}`} className="flex min-w-0 border-r border-b border-mist">
           <AppLink href={item.href} className="flex min-h-35 min-w-0 flex-1 flex-col gap-2.5 p-6 transition-colors duration-150 hover:bg-[#e4e3dd]">
             <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text) uppercase">{item.label}</span>
-            <span className="leading-[1.4] tracking-[0.08em] type-display">{item.name}</span>
-            <ArrowRightIcon size={18} className="mt-auto" />
+            <span className="title-row">{item.name}</span>
+            <ArrowIcon size={18} className="mt-auto" />
           </AppLink>
         </li>
       ))}
@@ -220,7 +220,7 @@ export function StepsSection({ label, titleId, steps, variant }: StepsSectionPro
               {step.number}
             </span>
             <span aria-hidden="true" className="h-0.5 w-8 bg-bronze" />
-            <h3 className="leading-[1.4] tracking-[0.1em] type-display">{step.title}</h3>
+            <h3 className="title-step">{step.title}</h3>
             <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{step.text}</p>
           </li>
         ))}

@@ -29,7 +29,7 @@ export function filteredItemClass(lines: readonly ServiceLineId[]): string {
 
 const OPTION_CLASS = {
   /** Portfolio (maqueta B-Portafolio): the display face. */
-  display: "px-5 text-xs tracking-[0.14em] type-display",
+  display: "px-4 text-sm font-medium",
   /** Guides (maqueta B-Guias): the mono face. */
   mono: "px-4 font-mono text-xs tracking-[0.1em] uppercase",
 } as const;
