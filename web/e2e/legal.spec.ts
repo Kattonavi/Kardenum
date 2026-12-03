@@ -1,5 +1,5 @@
 import { siteConfig } from "../src/site.config";
-import { expect, test } from "./helpers";
+import { expect, scrollSettled, test } from "./helpers";
 
 // Legal pages (docs/specs/003-paginas-legales.md, maquetas B-Legal-privacidad and B-Legal-terminos).
 
@@ -52,6 +52,8 @@ for (const legal of PAGES) {
       await contents.nth(index).click();
       await expect(page).toHaveURL(new RegExp(`#s${index + 1}$`));
       await expect(sections.nth(index)).toBeInViewport();
+      // At the pace of a visitor: the page arrives before the next link is followed (helpers.ts).
+      await scrollSettled(page);
     }
     // With the keyboard too: the link is a real link to the section.
     await contents.nth(1).focus();

@@ -301,3 +301,14 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   soluciones en Excel y servicios para Minecraft y Discord. Cotiza tu proyecto." (150 caracteres; en inglés, 147).
   El título se conserva. Sigue siendo provisional.
 - **Pruebas en el árbol de trabajo:** build con 175 unitarias; el inicio, 13.225 de 13.560 bytes.
+- **Puerta de clon limpio de `cf3b222`: roja por una prueba,** la misma que falló una vez en la rebanada 6:
+  `legal.spec.ts` "the contents of /legal/terminos lead to each section" (el título de la sección 8 fuera de
+  pantalla). Dos veces ya no es casualidad, así que no se reintentó: se buscó la causa. Reproducida con carga (2 de
+  50) y luego instrumentada: tras el tercer clic la dirección cambia a `#s8` y la página se queda donde la
+  automatización la dejó al buscar el enlace. La prueba hacía clic en el siguiente enlace del índice mientras el
+  desplazamiento suave del anterior seguía en curso, volviendo a la lista de un salto, cosa que un visitante no
+  puede hacer, y Chromium descartaba el desplazamiento siguiente. Con el procesador frenado: 4 pérdidas en 280
+  corridas con prisa, ninguna en 280 esperando a que la página deje de moverse. Arreglo: la prueba espera a que la
+  página llegue antes de seguir el siguiente enlace (`scrollSettled`, en `e2e/helpers.ts`); el sitio no cambia.
+  Después: 120 de 120 con 12 trabajadores. El push de la rebanada no había salido (se confirmó con `git status`:
+  `main` un commit por delante de `origin/main`).

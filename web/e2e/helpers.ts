@@ -48,3 +48,23 @@ export async function doubleTextSize(page: Page): Promise<void> {
     document.documentElement.style.fontSize = "200%";
   });
 }
+
+/**
+ * Waits until the page has stopped moving: the same scroll position in three looks, 100 ms apart.
+ *
+ * Links to an anchor scroll smoothly on most pages. A test that clicks the next link of a list
+ * while the page is still on its way gets there by scrolling back in an instant, which no visitor
+ * can do (the list is off screen by then), and Chromium then drops the smooth scroll of that next
+ * click: the address changes and the page stays where it was. Measured on /legal/terminos with the
+ * processor slowed down: 4 losses in 280 runs without this wait, none in 280 with it.
+ */
+export async function scrollSettled(page: Page): Promise<void> {
+  let last = Number.NaN;
+  let same = 0;
+  while (same < 3) {
+    const now = await page.evaluate(() => Math.round(window.scrollY));
+    same = now === last ? same + 1 : 0;
+    last = now;
+    await page.waitForTimeout(100);
+  }
+}
