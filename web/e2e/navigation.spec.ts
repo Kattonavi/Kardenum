@@ -23,6 +23,9 @@ test.describe("desktop menu", () => {
       await expect(nav.getByRole("link", { name: line, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole("link", { name: "Ver todos los servicios" })).toBeVisible();
+    // The six lines share one row (spec 014, RF-22): with five columns the sixth line fell under the first.
+    const tops = await Promise.all(["Desarrollo", "Excel", "Diseño", "Video y animación", "Minecraft", "Discord"].map(async (line) => Math.round((await nav.getByRole("link", { name: line, exact: true }).boundingBox())?.y ?? -1)));
+    expect(new Set(tops).size, `the lines of the menu, by row: ${tops.join(", ")}`).toBe(1);
 
     // Tab walks the panel in reading order.
     await page.keyboard.press("Tab");

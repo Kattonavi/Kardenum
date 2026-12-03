@@ -106,7 +106,8 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
                   channels={contactChannels.map((channel) => ({
                     channel,
                     label: channels(channel),
-                    href: channel === "whatsapp" ? quoteFormHref(locale, contact("quoteId")) : undefined,
+                    // Only where there is one: a value that is not there still travels in every page as "undefined".
+                    ...(channel === "whatsapp" ? { href: quoteFormHref(locale, contact("quoteId")) } : {}),
                   }))}
                   labels={{
                     open: nav("openMenu"),

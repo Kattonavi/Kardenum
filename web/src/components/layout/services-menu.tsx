@@ -96,9 +96,9 @@ export function ServicesMenu({ label, lines, allServicesLabel, unsureLabel }: Se
       <div id={panelId} hidden={!open} className="nav-panel">
         {open ? (
         <>
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-6">
           {lines.map((line) => (
-            <li key={line.href} className="flex flex-col gap-2.5 border-r border-mist p-6 last:border-r-0">
+            <li key={line.href} className="flex flex-col gap-2.5 border-r border-mist p-5 last:border-r-0">
               <span className="font-mono text-[0.6875rem] tracking-[0.1em] text-(--muted-text)">{line.numeral}</span>
               <AppLink
                 href={line.href}
@@ -108,7 +108,7 @@ export function ServicesMenu({ label, lines, allServicesLabel, unsureLabel }: Se
                 {line.name}
               </AppLink>
               <p className="text-sm leading-normal text-(--muted-text)">{line.summary}</p>
-              {line.subpages.length > 0 ? (
+              {line.subpages ? (
                 <ul className="flex flex-col">
                   {line.subpages.map((subpage) => (
                     <li key={subpage.href}>

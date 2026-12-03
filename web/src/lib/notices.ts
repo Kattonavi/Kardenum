@@ -48,7 +48,9 @@ export function entryNoticesOf(entries: readonly EntryWithLines[], locales: read
     entries
       .map((entry) => ({ entry, notices: noticesOf(entry.lines) }))
       .filter(({ notices }) => notices.length > 0)
-      .flatMap(({ entry, notices }) => locales.map((locale) => [entryLinkKey(locale, entry.slug[locale]), notices])),
+      // A list of its own for each address: React writes a list it meets twice as a reference to
+      // the first one, by its whole path in the page (75 characters, in every page of the site).
+      .flatMap(({ entry, notices }) => locales.map((locale) => [entryLinkKey(locale, entry.slug[locale]), [...notices]])),
   );
 }
 

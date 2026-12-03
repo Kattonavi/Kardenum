@@ -96,3 +96,16 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Pruebas en el árbol de trabajo:** build con 163 unitarias; humo `OK: all 1394 checks passed (noindex)`;
   navegador 1234 passed y, tras actualizar tres pruebas que enumeraban cinco líneas (pestaña del carrusel, opciones
   del cotizador y temas de preguntas), esas tres en verde.
+- **Puerta de clon limpio de `da6aade`:** build con 163 unitarias; humo `OK: all 1394 checks passed (noindex)`;
+  navegador 1240 passed, 50 skipped. Lighthouse local antes del push: 0,97 en las tres páginas del chequeo corto.
+- **`verify-deploy` de `da6aade`: rojo (corrida 47171798919), primer intento de arreglo.** El humo contra producción
+  dio `the document of the home page fits in the first TCP flight (13569 of 13560 bytes, gzip)`: 9 bytes de más. En
+  la puerta local el mismo documento medía 13.483. **Causa:** Railway compila con `SITE_URL` igual a la dirección del
+  servicio, 26 veces más larga que `kardenum.com` en cada documento, y la puerta compilaba con la dirección por
+  defecto; la rebanada sumó a todas las páginas unos 126 bytes (Excel en los datos del menú y el texto de su aviso).
+  **Arreglo:** (1) la puerta de clon limpio compila, arranca y corre el humo con el `SITE_URL` de Railway, así pesa el
+  mismo documento que producción; (2) tres recortes de datos que viajaban sin usarse en todas las páginas: una
+  lista repetida que React escribía como una referencia de 75 caracteres, las listas vacías de subpáginas del menú y
+  los enlaces ausentes de los canales. El inicio queda en 13.519 de 13.560 compilado como producción. (3) Al
+  revisar el menú apareció un fallo de la rebanada que ninguna prueba veía: el desplegable de Servicios tenía cinco
+  columnas fijas y Excel caía a una segunda fila; ahora son seis, con una prueba de navegador que lo vigila.

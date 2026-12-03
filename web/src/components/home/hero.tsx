@@ -21,7 +21,8 @@ export function Hero({ contactId, servicesId }: HeroProps) {
       <Container className="centred-stack py-11 md:pt-18 md:pb-16">
         <p className="eyebrow">{t("heroLabel")}</p>
         <h1 className="title-hero">
-          {t("heroTitle")} <span className="block text-(--accent-text)">{t("heroTitleAccent")}</span>
+          {`${t("heroTitle")} `}
+          <span className="block text-(--accent-text)">{t("heroTitleAccent")}</span>
         </h1>
         <p className="max-w-[52ch] lede">{t("heroText")}</p>
         <div className="flex flex-wrap justify-center gap-3.5">
