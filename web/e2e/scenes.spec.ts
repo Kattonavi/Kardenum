@@ -267,20 +267,61 @@ for (const path of ["/", "/en", "/servicios"]) {
     // Named after its content: the browser may keep it for good.
     const response = await page.request.get(links.name);
     expect(response.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
-    const landed = await page.evaluate(() => document.documentElement.scrollHeight);
 
-    // The same page when the sheet never arrives: every scene has its box, with nothing drawn in it, and the page is as tall.
+    /**
+     * Each scene brought to the screen (a band far from it is not laid out until then) and measured:
+     * the place its drawing takes (its frame on a card, the drawing itself on a line screen) and the
+     * block it sits in, a line screen or a card.
+     */
+    const measure = () =>
+      page.evaluate(async () => {
+        const sizes: { line: string | null; drawing: number; block: number; shown: string }[] = [];
+        for (const scene of document.querySelectorAll<HTMLElement>("[data-scene]")) {
+          scene.scrollIntoView({ block: "center", behavior: "instant" });
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const drawing = scene.querySelector(".sv");
+          const block = scene.closest("section, li");
+          if (!drawing || !block) throw new Error("a scene without its drawing or its block");
+          sizes.push({
+            line: scene.dataset.scene ?? null,
+            drawing: Math.round((scene.querySelector(".scene-frame") ?? drawing).getBoundingClientRect().height),
+            block: Math.round(block.getBoundingClientRect().height),
+            shown: getComputedStyle(drawing).contentVisibility,
+          });
+        }
+        return sizes;
+      });
+    const landed = await measure();
+    expect(landed).toHaveLength(6);
+    for (const scene of landed) expect(scene.shown, `${scene.line}: its sheet turns the drawing on`).toBe("visible");
+
+    // The same page when the sheet never arrives: every scene keeps the same box, with nothing drawn in it.
     await page.route("**/scenes/all.*.css", (route) => route.abort());
     await page.goto(path);
-    const boxes = await page.locator("[data-scene] .sv").evaluateAll((all) =>
-      all.map((drawing) => ({ height: Math.round(drawing.getBoundingClientRect().height), hidden: getComputedStyle(drawing).contentVisibility })),
-    );
-    expect(boxes).toHaveLength(6);
-    for (const box of boxes) {
-      expect(box.height).toBeGreaterThan(100);
-      expect(box.hidden).toBe("hidden");
+    const waiting = await measure();
+    for (const scene of waiting) {
+      expect(scene.drawing, `${scene.line}: the box of the drawing`).toBeGreaterThan(100);
+      expect(scene.shown).toBe("hidden");
     }
-    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(landed);
+    expect(waiting.map(({ line, drawing, block }) => ({ line, drawing, block }))).toEqual(landed.map(({ line, drawing, block }) => ({ line, drawing, block })));
+  });
+
+  test(`on ${path} the first screen is painted while the sheet of the scenes is still on its way`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "the paint timing entries read here are the ones of Chromium");
+    const DELAY = 1500;
+    await page.route("**/scenes/all.*.css", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, DELAY));
+      await route.continue();
+    });
+    await page.goto(path);
+    const timing = await page.evaluate(() => ({
+      painted: performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? Number.POSITIVE_INFINITY,
+      sheet: (performance.getEntriesByType("resource") as PerformanceResourceTiming[]).find((entry) => new URL(entry.name).pathname.startsWith("/scenes/"))?.responseEnd ?? 0,
+    }));
+    // The sheet took its 1.5 s, and the page was on screen long before it arrived.
+    expect(timing.sheet).toBeGreaterThanOrEqual(DELAY);
+    expect(timing.painted).toBeLessThan(DELAY);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 }
 

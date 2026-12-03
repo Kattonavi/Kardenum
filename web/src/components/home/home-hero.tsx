@@ -33,7 +33,8 @@ export function HomeHero({ locale }: { locale: AppLocale }) {
             {serviceLines.map((line) => (
               <li key={line.id}>
                 <a href={`#${lineAnchor(line, locale)}`}>
-                  <span>{line.numeral}</span>
+                  {/* The numeral is the order, which the list already gives: the name of the link is the line. */}
+                  <span aria-hidden="true">{line.numeral}</span>
                   {line.name[locale]}
                 </a>
               </li>

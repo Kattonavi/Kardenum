@@ -56,8 +56,9 @@ export function ContactCta({ first = "whatsapp", community = false, line, faqLin
   const lastWord = faqText.lastIndexOf(" ") + 1;
 
   return (
-    // Never on the first screen: laid out when the visitor comes near (band-later, globals.css).
-    <div className="band-later surface-ink">
+    // Never on the first screen: laid out when the visitor comes near (band-later, globals.css),
+    // with its height guessed until then: one column on a phone, two on a wide window.
+    <div className="band-later surface-ink [--band-size:58rem] lg:[--band-size:41rem]">
       <Container>
         <section id={t("id")} aria-labelledby="contact-cta-title" className="closing">
           <div>

@@ -184,12 +184,25 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   agreguen las rebanadas 7 a 9 se mide (pendiente 87).
 - **Pruebas:** `e2e/home.spec.ts` reescrita (RF-51 a RF-58, por requisito; la página que rehace el navegador es la
   que escribió el servidor; sin JavaScript está entera); `e2e/scenes.spec.ts` (el inicio con sus seis dibujos; la
-  hoja después de la primera pantalla y nada se mueve cuando llega, en `/`, `/en` y `/servicios`); pie y cabecera
+  hoja después de la primera pantalla; cada escena y su bloque miden lo mismo con la hoja y sin ella; con la hoja
+  demorada 1,5 s la primera pantalla ya está pintada; en `/`, `/en` y `/servicios`); pie y cabecera
   en `faq.spec.ts`, `navigation.spec.ts` y `notices.spec.ts`; unitarias del compilador (copia pequeña, cajas) y del
   contenido del inicio. `carousel.spec.ts` salió, también del chequeo corto.
 - **Pruebas en el árbol de trabajo:** build con 171 unitarias; humo `OK: all 1396 checks passed (noindex)`;
   navegador: primera corrida 1227 passed y 9 fallos (los del pie y la cabecera viejos), corregidos.
 - **Lighthouse local (chequeo corto):** inicio 0,96 de rendimiento (LCP 2,80 s, CLS 0, TBT 36 ms), accesibilidad
   1,00, buenas prácticas 1,00 (texto legible 86,6 %); `/servicios/minecraft` y `/preguntas-frecuentes` 0,97.
-  El inicio queda a un punto del mínimo: es lo primero que mira `verify-deploy`.
+  El inicio queda a un punto del mínimo en local. **Calibración antes del push:** el mismo Lighthouse, desde este
+  equipo, contra lo que hoy sirve Railway (rebanada 5, que en local daba 0,97 en las tres páginas): inicio 0,99 a
+  1,00 (LCP 1,75 s), `/servicios/minecraft` 0,99, `/preguntas-frecuentes` 1,00. Producción lee mejor que local
+  (en local todo llega en 40 ms y el modelo cuenta el JavaScript como si frenara el título), así que 0,96 en
+  local no anuncia un rojo.
+- **Revisión a ojo del build final** (inicio a 390 y 1280 px, `/servicios`, `/servicios/minecraft`, 404): los seis
+  dibujos completos en celular y escritorio, las tarjetas de `/servicios` con su escena por la hoja tardía, el
+  control de pausa vestido, la portada con su índice en la primera pantalla.
+- **Puerta de clon limpio de `82ba54e` (primer commit de la rebanada): roja por una prueba,**
+  `legal.spec.ts` "the contents of /legal/terminos lead to each section" en escritorio (el título de la sección
+  no quedó en pantalla tras el salto). No se repite: 12 de 12 en local, y pasó en la corrida completa anterior.
+  El cierre de cada página pasó de 400 a 656 px (930 en celular) y su alto estimado seguía en 640: ahora lleva
+  el suyo por ancho. Se vuelve a pasar la puerta sobre el commit final.
 - **Salto por fuentes tardías en el inicio:** 0 a 390 y 412 px; 0,002 a 1280 px, en los dos idiomas.

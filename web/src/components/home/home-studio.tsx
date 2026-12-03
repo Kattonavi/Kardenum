@@ -39,10 +39,10 @@ export function HomeStudio({ locale }: { locale: AppLocale }) {
                   <span aria-hidden="true" className="numeral">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span>
+                  <div>
                     <h3 className="title-row">{service.title[locale]}</h3>
                     <p>{service.text[locale]}</p>
-                  </span>
+                  </div>
                 </AppLink>
               </li>
             );

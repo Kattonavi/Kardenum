@@ -264,7 +264,8 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     comentarios ni espacios en `public/scenes/all.<hash>.css` (el nombre sale del contenido, así que se sirve con
     caché permanente) y deja en `boxes.generated.css`, dentro de la hoja de todas las páginas, el lugar de cada
     dibujo: su proporción en cada composición y `content-visibility: hidden` hasta que llega su hoja. Así nada
-    se mueve cuando llega (hay prueba: la página mide lo mismo con la hoja y sin ella). El aspecto del control
+    se mueve cuando llega (hay prueba: cada escena y su bloque miden lo mismo con la hoja y sin ella, y con la hoja
+    demorada 1,5 s la primera pantalla ya está pintada antes de que llegue). El aspecto del control
     de pausa pasó a la hoja de todas las páginas, para que nunca se vea sin vestir. Límite conocido: el
     Lighthouse simulado trata igual una hoja del cuerpo que una de la cabecera, así que su número no cambia
     (0,96 en local antes y después); la mejora es para el navegador real. Las páginas con una sola escena

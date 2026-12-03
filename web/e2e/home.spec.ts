@@ -54,7 +54,9 @@ test("RF-51: \"Desliza para explorar\" leads to the first line screen, and the i
   const hero = page.getByRole("region", { name: "Software, diseño y video. Un solo estudio." });
   const index = hero.getByRole("navigation", { name: "Líneas de servicio" });
   if (isWide(page.viewportSize()?.width)) {
+    // Numeral and name on screen; the name of each link is the line alone.
     await expect(index.getByRole("link")).toHaveText(["IDesarrollo", "IIExcel", "IIIDiseño", "IVVideo y animación", "VMinecraft", "VIDiscord"]);
+    for (const name of ["Desarrollo", "Excel", "Diseño", "Video y animación", "Minecraft", "Discord"]) await expect(index.getByRole("link", { name, exact: true })).toHaveCount(1);
     expect(await index.getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(LINES.map((line) => `#${line.anchor}`));
     await index.getByRole("link", { name: "Minecraft" }).click();
     await expect(page.locator("#minecraft")).toBeInViewport();
