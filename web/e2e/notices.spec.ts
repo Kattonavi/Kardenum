@@ -12,6 +12,8 @@ import { expect, test } from "./helpers";
 const MESSAGES = { es, en } as const;
 const MINECRAFT_PAGES = ["/servicios/minecraft", "/servicios/minecraft/plugins", "/servicios/minecraft/servidores", "/servicios/minecraft/tebex"] as const;
 const DISCORD_PAGES = ["/servicios/discord", "/servicios/discord/bots"] as const;
+// The Excel line carries the notice about Microsoft (spec 014, RF-23). It has no sub-pages.
+const EXCEL_PAGES = ["/servicios/excel"] as const;
 const OTHER_PAGES = ["/", "/servicios", "/servicios/desarrollo", "/servicios/desarrollo/tiendas-online", "/nosotros", "/contacto", "/portafolio", "/guias", "/legal/privacidad"] as const;
 const CASES = "/portafolio/[slug]";
 const kaelion = { es: "kaelion", en: "kaelion" };
@@ -57,6 +59,25 @@ for (const locale of locales) {
     test(`${path} is about Discord: the Discord notice in its footer (RF-6)`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole("contentinfo")).toContainText(discordNotice);
+    });
+  }
+}
+
+for (const locale of locales) {
+  const { excelNotice } = MESSAGES[locale].Footer;
+  for (const path of EXCEL_PAGES.map((pathname) => localizedPath(pathname, locale))) {
+    test(`${path} is about Excel: the notice about Microsoft in its footer, and no other (spec 014, RF-23)`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("contentinfo")).toContainText(excelNotice);
+      await expect(page.getByRole("contentinfo")).not.toContainText(MESSAGES[locale].Footer.minecraftNotice);
+      await expect(page.getByRole("contentinfo")).not.toContainText(MESSAGES[locale].Footer.discordNotice);
+    });
+  }
+  for (const path of ["/", "/servicios", "/servicios/desarrollo", "/servicios/minecraft", "/contacto"].map((pathname) => localizedPath(pathname as "/", locale))) {
+    test(`${path} is not about Excel: no notice about Microsoft's Excel on it (spec 014, RF-23)`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("contentinfo")).toBeVisible();
+      await expect(page.getByRole("contentinfo")).not.toContainText(excelNotice);
     });
   }
 }

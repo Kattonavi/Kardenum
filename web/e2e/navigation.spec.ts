@@ -19,7 +19,7 @@ test.describe("desktop menu", () => {
     await trigger.focus();
     await page.keyboard.press("Enter");
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    for (const line of ["Desarrollo", "Diseño", "Video y animación", "Minecraft", "Discord"]) {
+    for (const line of ["Desarrollo", "Excel", "Diseño", "Video y animación", "Minecraft", "Discord"]) {
       await expect(nav.getByRole("link", { name: line, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole("link", { name: "Ver todos los servicios" })).toBeVisible();
@@ -94,7 +94,7 @@ test.describe("phone menu", () => {
     await expect(openButton).toBeFocused();
   });
 
-  test("lists the five lines, the language choice and the quote button", async ({ page }) => {
+  test("lists the six lines, the language choice and the quote button", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Abrir menú" }).click();
     const dialog = page.getByRole("dialog", { name: "Menú" });
@@ -102,7 +102,7 @@ test.describe("phone menu", () => {
     const services = dialog.getByRole("button", { name: "Servicios" });
     await expect(services).toHaveAttribute("aria-expanded", "true");
     const menu = dialog.getByRole("navigation", { name: "Principal" });
-    for (const line of ["Desarrollo", "Diseño", "Video y animación", "Minecraft", "Discord"]) {
+    for (const line of ["Desarrollo", "Excel", "Diseño", "Video y animación", "Minecraft", "Discord"]) {
       await expect(menu.getByRole("link", { name: new RegExp(`^${line}`) })).toBeVisible();
     }
     await services.click();
@@ -192,7 +192,7 @@ test.describe("where you are", () => {
     await expect(trail.getByText("Desarrollo")).toHaveAttribute("aria-current", "page");
     await trail.getByRole("link", { name: "Servicios" }).click();
     await expect(page).toHaveURL(/\/servicios$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cinco líneas, un mismo criterio.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seis líneas, un mismo criterio.");
 
     await page.goto("/en/services/minecraft");
     const english = page.getByRole("navigation", { name: "Breadcrumb" });
@@ -242,11 +242,11 @@ test("before its script runs the header already leads somewhere; then it becomes
   }
 });
 
-test("the footer is a navigation too: the five lines are links", async ({ page }) => {
+test("the footer is a navigation too: the six lines are links", async ({ page }) => {
   await page.goto("/nosotros");
   const lines = page.getByRole("contentinfo").getByRole("navigation", { name: "Líneas de servicio" }).getByRole("link");
-  await expect(lines).toHaveText(["Desarrollo", "Diseño", "Video", "Minecraft", "Discord"]);
-  await expect(lines.nth(3)).toHaveAttribute("href", "/servicios/minecraft");
+  await expect(lines).toHaveText(["Desarrollo", "Excel", "Diseño", "Video", "Minecraft", "Discord"]);
+  await expect(lines.nth(4)).toHaveAttribute("href", "/servicios/minecraft");
   // The navigation for when the menu cannot open stays out of the way otherwise.
   await expect(page.getByRole("contentinfo").getByRole("navigation", { name: "Principal" })).toBeHidden();
 
@@ -269,7 +269,7 @@ test.describe("without JavaScript", () => {
     } else {
       await header.getByRole("link", { name: "Servicios", exact: true }).click();
       await expect(page).toHaveURL(/\/servicios$/);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cinco líneas, un mismo criterio.");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seis líneas, un mismo criterio.");
     }
   });
 });

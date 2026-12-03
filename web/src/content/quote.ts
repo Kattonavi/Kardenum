@@ -17,6 +17,15 @@ export const quoteProjectTypes: Record<ServiceLineId, readonly Localized<string>
     { es: "Software a la medida", en: "Custom software" },
     { es: "Mejora o rediseño", en: "Improvement or redesign" },
   ],
+  // Round 5 (docs/handoff/ronda-5/contenido/linea-excel.ts): the founder's list for the new line.
+  excel: [
+    { es: "Inventario y cierre diario", en: "Inventory and daily closing" },
+    { es: "Cierre de mes", en: "Month-end closing" },
+    { es: "Conciliación de pagos", en: "Payment reconciliation" },
+    { es: "Auditoría de inventario", en: "Inventory audit" },
+    { es: "Mejorar mi Excel actual", en: "Improve my current Excel" },
+    { es: "Otro", en: "Other" },
+  ],
   diseno: serviceNames("diseno"),
   video: serviceNames("video"),
   minecraft: serviceNames("minecraft"),

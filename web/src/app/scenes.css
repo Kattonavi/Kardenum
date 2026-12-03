@@ -43,6 +43,20 @@
   }
 
   /*
+   * A compiled scene (scripts/build-scenes.mjs; its rules are in scenes.generated.css) is made of
+   * bare <i> boxes, each one a block unless its own rule says otherwise.
+   */
+  .scene-frame :where(i) {
+    display: block;
+    font-style: normal;
+  }
+
+  /* II · Excel sits on mist, the colour of its line (spec 014, RF-40). */
+  .scene-frame--mist {
+    background: var(--color-mist);
+  }
+
+  /*
    * The words of the scenes. They are drawn here, not written in the page: they belong to the
    * picture (scene.tsx explains why). Three groups, and src/lib/motion-rules.test.ts checks that
    * every word of the second one has its pair in the third:
@@ -1091,6 +1105,18 @@
  * base rule that shortens every animation would leave each piece at its last keyframe, and
  * several of them end hidden. Without these rules a scene is its finished composition.
  */
+/* Keyframes of the compiled scenes, by the names their sources use (web/scenes). */
+@keyframes k-pulse {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+
 @keyframes scene-pop {
   0% {
     opacity: 0;

@@ -40,12 +40,12 @@ export const pageMeta: Partial<Record<AppPathname, PageMeta>> = {
       en: "Software, design and video services — Kardenum",
     },
     description: {
-      es: "Cinco líneas de servicio: desarrollo, diseño, video y animación, Minecraft y Discord, todas cotizadas a la medida. Elige la tuya y cotiza tu proyecto.",
-      en: "Five service lines: development, design, video and animation, Minecraft and Discord, each quoted to fit. Choose yours and get a quote for your project.",
+      es: "Seis líneas de servicio: desarrollo, Excel, diseño, video y animación, Minecraft y Discord, cotizadas a la medida. Elige la tuya y cotiza tu proyecto.",
+      en: "Six service lines: development, Excel, design, video and animation, Minecraft and Discord, each quoted to fit. Choose yours and get a quote.",
     },
     og: {
-      es: { label: "Servicios", lines: ["Cinco líneas,"], accent: "un mismo criterio." },
-      en: { label: "Services", lines: ["Five lines,"], accent: "one standard." },
+      es: { label: "Servicios", lines: ["Seis líneas,"], accent: "un mismo criterio." },
+      en: { label: "Services", lines: ["Six lines,"], accent: "one standard." },
     },
   },
   "/nosotros": {

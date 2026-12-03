@@ -55,7 +55,7 @@ function publishedCase(id: string, lines: readonly ServiceLineId[]): PortfolioCa
   };
 }
 
-const pagesWith = (notice: "minecraft" | "discord") => appPathnames.filter((pathname) => noticesOf(linesOfPage(pathname)).includes(notice)).sort();
+const pagesWith = (notice: "excel" | "minecraft" | "discord") => appPathnames.filter((pathname) => noticesOf(linesOfPage(pathname)).includes(notice)).sort();
 
 test("RF-1, RF-2: of the fixed pages, the Minecraft notice goes on the Minecraft line and its three sub-pages, and on no other", () => {
   assert.deepEqual(pagesWith("minecraft"), ["/servicios/minecraft", "/servicios/minecraft/plugins", "/servicios/minecraft/servidores", "/servicios/minecraft/tebex"]);
@@ -67,6 +67,13 @@ test("RF-1, RF-2: of the fixed pages, the Minecraft notice goes on the Minecraft
 
 test("RF-6: the Discord notice goes on the Discord line and its sub-page, and on no other", () => {
   assert.deepEqual(pagesWith("discord"), ["/servicios/discord", "/servicios/discord/bots"]);
+});
+
+test("spec 014, RF-23: the Microsoft notice goes on the page of the Excel line, and on no other", () => {
+  assert.deepEqual(pagesWith("excel"), ["/servicios/excel"]);
+  // A page about Minecraft names Microsoft in its own notice; it is not a page about Excel.
+  assert.deepEqual(noticesOf(linesOfPage("/servicios/minecraft")), ["minecraft"]);
+  assert.deepEqual(noticesOf(["excel", "discord"]), ["excel", "discord"]);
 });
 
 test("RF-3: the line of a sub-page is the same in the two places that name it", () => {

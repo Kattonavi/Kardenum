@@ -47,6 +47,7 @@ export const routeTable = {
   "/servicios/desarrollo": { en: "/services/development", built: true, listed: true },
   "/servicios/desarrollo/tiendas-online": { en: "/services/development/ecommerce", ...behind("serviceSubpages") },
   "/servicios/desarrollo/software-a-la-medida": { en: "/services/development/custom-software", ...behind("serviceSubpages") },
+  "/servicios/excel": { en: "/services/excel", built: true, listed: true },
   "/servicios/diseno": { en: "/services/design", built: true, listed: true },
   "/servicios/video": { en: "/services/video", built: true, listed: true },
   "/servicios/minecraft": { en: "/services/minecraft", built: true, listed: true },

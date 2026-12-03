@@ -133,8 +133,9 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
 3. **Entre la rebanada 3 y la 6 el inicio sigue con su carrusel y sus cinco líneas.** El carrusel está hecho para
    cinco escenas (duraciones, pestañas y pruebas) y sale en la rebanada 6: rehacerlo para seis sería trabajo que se
    tira. Excel aparece desde la rebanada 3 en todo lo demás (menús, índice, pie, cotizador, preguntas).
-4. **La escena de Excel de la rebanada 3 es su pieza principal** (la hoja de inventario); las flotantes y el
-   movimiento llegan con las otras cinco en la rebanada 4.
+4. **La escena de Excel de la rebanada 3 es su pieza principal** (la hoja de inventario), dentro del marco 16:10
+   que hoy tienen todas las escenas; las flotantes, la composición de celular y el marco nuevo llegan con las
+   otras cinco en la rebanada 4.
 5. **El título de las pantallas de línea del inicio no lleva punto** ("Desarrollo web", "Soluciones en Excel"): así
    está en la tabla de textos y en las maquetas. Los títulos de sección sí.
 6. **Sobre la pantalla Bronce (Diseño) la parte acentuada del `h1` va en Tinta**, igual que el resto del título: no
@@ -178,6 +179,25 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     página parten donde el navegador decide, y un renglón que queda a menos de 1 % del ancho puede partir distinto
     con la fuente de respaldo: pasa en `/en/services/development` a 390 px (0,19 si la fuente llega tarde). Se
     resuelve en la rebanada 5, al escribir los cortes de celular de cada título junto con la pantalla de línea.
+18. **Las escenas de la versión 2 se compilan desde una fuente** (rebanadas 3 y 4). Cada escena se escribe en
+    `web/scenes/<línea>.<composición>.html` con sus estilos en línea y sus palabras adentro, tal como viene en la
+    maqueta aprobada, y `web/scripts/build-scenes.mjs` la convierte en lo que el sitio usa: un esqueleto de etiquetas
+    sin atributos (`scene-bodies.generated.ts`) y una hoja generada que encuentra cada caja por su lugar
+    (`scenes.generated.css`), con las palabras dibujadas por idioma y el movimiento solo para quien no pidió
+    movimiento reducido. Es la misma técnica de `scene.tsx` (decisiones 11 y 20 de la spec 012), hecha por un
+    programa. Lo que se publica no lleva estilos en línea y los archivos generados no se editan a mano: una prueba
+    falla si no son los que dan las fuentes. Por qué: las escenas nuevas tienen entre 75 y 177 cajas cada una; como
+    esqueleto, las seis en sus dos composiciones suman 1.664 bytes al documento (medido), y escritas a mano serían
+    unas 2.400 líneas de hoja de estilos que nadie podría comparar con la maqueta.
+19. **El inglés de Excel dice "month-end closing"** donde el paquete decía "monthly closing": una prueba del sitio
+    impide la palabra "monthly" en inglés (regla de no hablar de mensualidades) y se prefirió cambiar la palabra antes
+    que aflojar la prueba. Es además el término contable usual.
+20. **El inicio sigue con cinco líneas hasta la rebanada 6, también en "Lo que hacemos"** (precisa la decisión 3): con
+    una tarjeta más, su documento pasaba el presupuesto de la primera ráfaga por 427 bytes. Excel sí está en los
+    menús, el pie, el índice de servicios, el cotizador y la página de preguntas.
+21. **La frase del índice de servicios nombra a Excel** ("Desarrollo, soluciones en Excel, diseño, video…"): enumera
+    lo que hace el estudio y sin Excel quedaba incompleta. Es el único texto existente que se tocó además de
+    "cinco" por "seis".
 
 ## Fuera de alcance
 

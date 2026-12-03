@@ -8,7 +8,7 @@ import type { MDXModule } from "mdx/types";
  * English texts are written for how people search in English, not translated word for word.
  */
 
-export type ServiceLineId = "desarrollo" | "diseno" | "video" | "minecraft" | "discord";
+export type ServiceLineId = "desarrollo" | "excel" | "diseno" | "video" | "minecraft" | "discord";
 
 export type ServiceSubpage = {
   readonly pathname: AppPathname;
@@ -17,7 +17,7 @@ export type ServiceSubpage = {
 
 export type ServiceLine = {
   readonly id: ServiceLineId;
-  readonly numeral: "I" | "II" | "III" | "IV" | "V";
+  readonly numeral: "I" | "II" | "III" | "IV" | "V" | "VI";
   readonly pathname: AppPathname;
   readonly name: Localized<string>;
   /** One word, for the footer strip. */

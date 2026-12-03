@@ -8,7 +8,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | # | Rebanada | Estado | Commit | Puerta de clon limpio | `verify-deploy` |
 |---|---|---|---|---|---|
 | 1 | Spec 014, plan y bitácora | hecha | `65b2c8a` | — (solo documentos; línea base: `pnpm build` de `365c79b` con 155 unitarias, 0 fallos) | — (un push sin `web/**` no despliega) |
-| 2 | Títulos, etiquetas, botones y enlaces | pendiente | | | |
+| 2 | Títulos, etiquetas, botones y enlaces | **en producción** | `d08cda3` | 155 unitarias · humo 1287 · navegador 1166 passed | 47166159503 (corto, automático tras el despliegue): en verde, 4 min 56 s |
 | 3 | Línea Excel y renumeración | pendiente | | | |
 | 4 | Las seis escenas, versión 2 | pendiente | | | |
 | 5 | Pantalla de línea y las seis páginas de línea | pendiente | | | |
@@ -24,9 +24,9 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
   `node_modules`: se instaló con `pnpm install --frozen-lockfile`.
 - **Node:** el sistema trae Node 26.13.0 y el proyecto pide 22.x. Todo corre con Node 22.23.5 de fnm, puesto delante
   en el `PATH` de cada comando (`fnm exec` no encuentra `pnpm` en este equipo).
-- **GitHub Actions:** las últimas corridas de `verify-deploy` (2026-11-17) no arrancaron por el aviso de facturación de
-  la cuenta. Se comprueba en el primer despliegue de la ronda (rebanada 2); si sigue igual aplica la decisión 12 de la
-  spec.
+- **GitHub Actions:** las corridas del 2026-11-17 no arrancaron por el aviso de facturación de la cuenta. **Ya
+  corre:** el despliegue de la rebanada 2 lanzó solo el `verify-deploy` corto y pasó (corrida 47166159503). Fue la
+  primera vez que corrieron en GitHub el calentamiento, la caché y la versión corta (backlog 81).
 - Punto de restauración del Workspace antes de empezar: `20261203-120506-kardenum-ronda-5-rediseno-landing-en-die`
   (foto `409e9f936f`, `HEAD` `365c79b`).
 
@@ -66,3 +66,33 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   navegador 1166 passed, 48 skipped. Primera corrida: 8 fallos, todos explicados (3 de contraste por el fundido de
   la entrada al bajar, decisión 13; 2 por el salto de los botones, decisión 17; 3 pruebas que comparaban el estilo
   viejo: borde del enlace de línea y peso 700 de "Cotizar").
+
+- **Puerta de clon limpio de `d08cda3`:** build con 155 unitarias; humo `OK: all 1287 checks passed (noindex)`;
+  navegador 1166 passed, 48 skipped.
+- **Lighthouse en local antes del push** (las tres páginas del chequeo corto, tres pasadas): inicio 0,97 (0,95 a
+  0,97; LCP 2,65 s; CLS 0); `/servicios/minecraft` 0,96; `/preguntas-frecuentes` 0,97. Accesibilidad y buenas
+  prácticas en 1,00.
+- **Producción:** Railway desplegó `d08cda3` (éxito a las 17:46 UTC) y `verify-deploy` corto pasó en GitHub
+  (47166159503).
+
+### Rebanada 3: línea Excel y renumeración
+
+- **Qué cambió:** `ServiceLineId` gana `"excel"` y las líneas quedan I Desarrollo, II Excel, III Diseño, IV Video y
+  animación, V Minecraft, VI Discord (también en las etiquetas de las imágenes OG). Página `/servicios/excel` y
+  `/en/services/excel` con el contenido del paquete, desde la plantilla de línea: metadatos, migas, hreflang, OG,
+  `Service`, sitemap y humo entran solos por el registro de rutas. Excel en el desplegable, el menú de celular, el
+  índice de servicios (seis tarjetas, 3 + 3), el pie, el cotizador (sus seis tipos de proyecto) y como grupo de la
+  página de preguntas. Aviso sobre Microsoft en el pie de la página de Excel, con la mecánica de los otros dos.
+- **Escena de Excel:** la hoja de inventario, compilada desde `web/scenes/excel.wide.html` (decisión 18). Medido
+  antes de adoptar el compilador, con las seis escenas completas de las dos maquetas: 1.664 bytes de documento
+  (HTML más su copia en los datos de Next) y unos 14 KB de hoja de estilos entre todas, que en la rebanada 4 se
+  reparten por línea.
+- **Lo que mostraron las pruebas:** "Monthly closing" chocaba con la regla de textos (decisión 19); el inicio con
+  una tarjeta más se pasaba del presupuesto por 427 bytes (decisión 20; ahora 13.483 de 13.560).
+- **Pruebas nuevas:** `src/lib/scenes.test.ts` (los generados son los que dan las fuentes; las palabras van por
+  idioma y fuera del documento; el movimiento solo sin la preferencia de movimiento reducido), la numeración y las
+  etiquetas OG en `content.test.ts`, el aviso de Microsoft en `notices.test.ts` y `e2e/notices.spec.ts`, y los tipos
+  de proyecto en `quote.test.ts`.
+- **Pruebas en el árbol de trabajo:** build con 163 unitarias; humo `OK: all 1394 checks passed (noindex)`;
+  navegador 1234 passed y, tras actualizar tres pruebas que enumeraban cinco líneas (pestaña del carrusel, opciones
+  del cotizador y temas de preguntas), esas tres en verde.

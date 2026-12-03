@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { quoteProjectTypes } from "@/content/quote";
+import { serviceLines } from "@/content/service-lines";
 import { QUOTE_LIMITS, buildQuoteMessage, buildWhatsAppUrl, cleanDescription, cleanName, introduce, parseLineParam } from "@/lib/quote";
 
 const labels = { greeting: "Hola, Kardenum.", introduction: "Soy {name}.", line: "Línea", project: "Proyecto", deadline: "Plazo" };
@@ -71,4 +73,12 @@ test("RF-8: only the five known lines are accepted from the address", () => {
   for (const value of [null, undefined, "", "Minecraft", "minecraft ", "otra", "<script>", "__proto__"]) {
     assert.equal(parseLineParam(value, ids), null, String(value));
   }
+});
+
+test("spec 014, RF-22: the quote form offers the six lines, and Excel has the project types of its handoff", () => {
+  assert.deepEqual(Object.keys(quoteProjectTypes), serviceLines.map((line) => line.id));
+  assert.deepEqual(quoteProjectTypes.excel.map((type) => type.es), ["Inventario y cierre diario", "Cierre de mes", "Conciliación de pagos", "Auditoría de inventario", "Mejorar mi Excel actual", "Otro"]);
+  assert.equal(parseLineParam("excel", serviceLines.map((line) => line.id)), "excel");
+  // Within a line no type is offered twice.
+  for (const line of serviceLines) assert.equal(new Set(quoteProjectTypes[line.id].map((type) => type.es)).size, quoteProjectTypes[line.id].length, line.id);
 });

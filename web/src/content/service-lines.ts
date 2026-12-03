@@ -1,6 +1,9 @@
 import type { ServiceLine } from "./types";
 
-/** The five service lines, in menu order. Texts from the approved mockups (docs/handoff). */
+/**
+ * The six service lines, in menu order. Texts from the approved mockups (docs/handoff). Excel
+ * joined as the second one in round 5 (spec 014, RF-21), and the ones after it were numbered again.
+ */
 export const serviceLines: readonly ServiceLine[] = [
   {
     id: "desarrollo",
@@ -18,8 +21,20 @@ export const serviceLines: readonly ServiceLine[] = [
     ],
   },
   {
-    id: "diseno",
+    id: "excel",
     numeral: "II",
+    pathname: "/servicios/excel",
+    name: { es: "Excel", en: "Excel" },
+    shortName: { es: "Excel", en: "Excel" },
+    summary: {
+      es: "Inventario, cierres, conciliación y auditoría sobre el Excel que ya usas.",
+      en: "Inventory, closings, reconciliation and audits on the Excel you already use.",
+    },
+    subpages: [],
+  },
+  {
+    id: "diseno",
+    numeral: "III",
     pathname: "/servicios/diseno",
     name: { es: "Diseño", en: "Design" },
     shortName: { es: "Diseño", en: "Design" },
@@ -31,7 +46,7 @@ export const serviceLines: readonly ServiceLine[] = [
   },
   {
     id: "video",
-    numeral: "III",
+    numeral: "IV",
     pathname: "/servicios/video",
     name: { es: "Video y animación", en: "Video and animation" },
     shortName: { es: "Video", en: "Video" },
@@ -43,7 +58,7 @@ export const serviceLines: readonly ServiceLine[] = [
   },
   {
     id: "minecraft",
-    numeral: "IV",
+    numeral: "V",
     pathname: "/servicios/minecraft",
     name: { es: "Minecraft", en: "Minecraft" },
     shortName: { es: "Minecraft", en: "Minecraft" },
@@ -59,7 +74,7 @@ export const serviceLines: readonly ServiceLine[] = [
   },
   {
     id: "discord",
-    numeral: "V",
+    numeral: "VI",
     pathname: "/servicios/discord",
     name: { es: "Discord", en: "Discord" },
     shortName: { es: "Discord", en: "Discord" },

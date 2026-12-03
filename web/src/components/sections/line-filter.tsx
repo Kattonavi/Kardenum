@@ -13,6 +13,7 @@ export const FILTER_GROUP = "group/filtered";
 
 const HIDDEN_UNLESS_CHOSEN: Readonly<Record<ServiceLineId, string>> = {
   desarrollo: "group-has-[#filter-desarrollo:checked]/filtered:hidden",
+  excel: "group-has-[#filter-excel:checked]/filtered:hidden",
   diseno: "group-has-[#filter-diseno:checked]/filtered:hidden",
   video: "group-has-[#filter-video:checked]/filtered:hidden",
   minecraft: "group-has-[#filter-minecraft:checked]/filtered:hidden",

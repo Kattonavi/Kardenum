@@ -4,7 +4,7 @@ import { subpages } from "../src/content/subpages";
 import { isGenerated } from "../src/routes";
 import { expect, test } from "./helpers";
 
-// Services index and the pages of the five lines after the phase 2 redesign
+// Services index and the pages of the six lines after the phase 2 redesign
 // (docs/specs/012-fase-2-rediseno-visual.md, RF-50 and RF-51). The scenes themselves are checked
 // in scenes.spec.ts; here is where they sit on the page and that no text was lost.
 
@@ -12,7 +12,7 @@ test("the services index shows each line as a card: its scene, its sentence and 
   await page.goto("/servicios");
   const lines = page.getByRole("region", { name: "Líneas de servicio" });
   const cards = lines.getByRole("listitem");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(serviceLines.length);
   for (const [index, line] of serviceLines.entries()) {
     const card = cards.nth(index);
     await expect(card.getByRole("heading", { level: 2 })).toHaveText(line.name.es);
@@ -23,8 +23,8 @@ test("the services index shows each line as a card: its scene, its sentence and 
     expect((await button.boundingBox())?.height ?? 0, `${line.id}: a 44 px target`).toBeGreaterThanOrEqual(44);
   }
   // The whole card is the link: a click on its scene opens the line.
-  await cards.nth(1).scrollIntoViewIfNeeded();
-  const scene = await cards.nth(1).locator("[data-scene]").boundingBox();
+  await cards.nth(2).scrollIntoViewIfNeeded();
+  const scene = await cards.nth(2).locator("[data-scene]").boundingBox();
   if (!scene) throw new Error("the card has no scene on screen");
   await page.mouse.click(scene.x + 12, scene.y + 12);
   await expect(page).toHaveURL(/\/servicios\/diseno$/);

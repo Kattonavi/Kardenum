@@ -350,6 +350,7 @@ test("in English the carousel has its own names", async ({ page }) => {
   await expect(carousel).toHaveAttribute("aria-label", "What each line delivers");
   await expect(carousel.getByRole("group", { name: "Scenes of the five lines" })).toBeVisible();
   await expect(carousel.locator(".carousel-tab-name").first()).toHaveAttribute("data-short", "Development");
-  await expect(carousel.locator(".carousel-tab-name").nth(2)).toHaveAttribute("data-name", "III · Video and animation");
+  // The lines were numbered again when Excel joined as the second one (spec 014, RF-21).
+  await expect(carousel.locator(".carousel-tab-name").nth(2)).toHaveAttribute("data-name", "IV · Video and animation");
   await expect(page.getByRole("checkbox", { name: "Pause animation" })).toBeVisible();
 });

@@ -108,9 +108,14 @@ test("the interface messages have the same keys in both languages, none empty", 
   }
 });
 
-test("there are five service lines, numbered I to V, each pointing to its own route", () => {
-  assert.deepEqual(serviceLines.map((line) => line.numeral), ["I", "II", "III", "IV", "V"]);
-  assert.equal(new Set(serviceLines.map((line) => line.pathname)).size, 5);
+test("spec 014, RF-21: there are six service lines, numbered I to VI in their order, each pointing to its own route", () => {
+  assert.deepEqual(serviceLines.map((line) => line.id), ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"]);
+  assert.deepEqual(serviceLines.map((line) => line.numeral), ["I", "II", "III", "IV", "V", "VI"]);
+  assert.equal(new Set(serviceLines.map((line) => line.pathname)).size, 6);
+  // The social image of each line names it with its number: a line numbered again must say the new one.
+  for (const line of serviceLines) {
+    for (const locale of locales) assert.ok(linePages[line.id].meta.og[locale].label.startsWith(`${line.numeral} · `), `${line.id} ${locale}: ${linePages[line.id].meta.og[locale].label}`);
+  }
   for (const line of serviceLines) {
     assert.ok(line.pathname in routeTable, line.pathname);
     for (const sub of line.subpages) {
@@ -209,7 +214,7 @@ test("each service sub-page is the one its line announces, with the sections of 
 test("spec 013, RF-21: next to its scene a title keeps its words, the bronze part starts a line and no short word ends it alone", () => {
   const lineHeroes = new Set<object>(Object.values(linePages).map((page) => page.hero));
   const heroes = [...Object.values(linePages), ...Object.values(subpages)].map((page) => page.hero);
-  assert.equal(heroes.length, 11);
+  assert.equal(heroes.length, 12);
   for (const hero of heroes) {
     for (const locale of locales) {
       const accent = hero.titleAccent[locale];

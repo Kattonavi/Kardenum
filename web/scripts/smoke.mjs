@@ -8,7 +8,7 @@ import { gzipSync } from "node:zlib";
 import { portfolioCases } from "@/content/cases";
 import { guides } from "@/content/guides";
 import { faqAnchor, faqGroups } from "@/content/faq";
-import { homeFaqs } from "@/content/home";
+import { homeFaqs, homeLines } from "@/content/home";
 import { getPageMeta, getPageName } from "@/content/pages";
 import { serviceLines } from "@/content/service-lines";
 import { subpages } from "@/content/subpages";
@@ -439,8 +439,9 @@ for (const locale of locales) {
 
   // The content is in the server HTML: nothing a visitor or a crawler reads depends on JavaScript.
   const html = decode(page.body);
-  const missingLines = serviceLines.filter((line) => !html.includes(line.name[locale]) || !html.includes(line.summary[locale]));
-  check(`[${locale}] the five service lines are in the HTML`, missingLines.length === 0, missingLines.map((line) => line.id).join(", "));
+  // Until round 5 replaces the home page it shows the five lines it had (homeLines; spec 014, decision 3).
+  const missingLines = homeLines.filter((line) => !html.includes(line.name[locale]) || !html.includes(line.summary[locale]));
+  check(`[${locale}] the lines of the home page are in the HTML`, missingLines.length === 0, missingLines.map((line) => line.id).join(", "));
   // The document of the home page fits in the first TCP flight (spec 012, decision 20): 14,600
   // bytes with the response headers, which take about 1,040. Over that, Lighthouse counts one more
   // round trip (150 ms of simulated LCP) and the performance of the open build falls under its
@@ -450,9 +451,9 @@ for (const locale of locales) {
   // Since the phase 2 redesign the questions are not on the home page (spec 012, RF-32).
   const strayFaqs = homeFaqs.filter((faq) => html.includes(faq.question[locale]));
   check(`[${locale}] the home page does not carry the questions`, strayFaqs.length === 0, strayFaqs.map((faq) => faq.id).join(", "));
-  // The five scenes of the carousel and the pause control arrive in the server HTML, with no inline style.
+  // The scenes of the lines and the pause control arrive in the server HTML, with no inline style.
   const scenes = new Set([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]));
-  check(`[${locale}] the scenes of the five lines are in the HTML`, serviceLines.every((line) => scenes.has(line.id)), [...scenes].join(", "));
+  check(`[${locale}] the scenes of the lines of the home page are in the HTML`, homeLines.every((line) => scenes.has(line.id)), [...scenes].join(", "));
   check(`[${locale}] the page has its pause control and no inline style`, html.includes('class="motion-toggle') && !/\sstyle="/.test(page.body) && !/<style[\s>]/.test(page.body));
 }
 const logo = await fetch(new URL("/logo.png", base));
@@ -620,12 +621,12 @@ for (const locale of locales) {
     check(`[${locale}] ${path} links to the questions page from its footer`, footer.includes(`href="${faqPath}"`));
     // The content policy blocks inline styles: one that slipped in would simply not apply (spec 012, RF-1).
     check(`[${locale}] ${path} is served without inline styles`, !/\sstyle="/.test(html) && !/<style[\s>]/.test(html));
-    // The page of a line shows the scene of that line, and the services index the five of them (RF-50, RF-51).
+    // The page of a line shows the scene of that line, and the services index all of them (RF-50, RF-51).
     const scenesOnPage = new Set([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]));
     // The same for the page of a service inside a line (RF-52).
     const sceneLine = lineByPathname.get(pathname)?.id ?? subpageByPathname.get(pathname)?.line;
     if (sceneLine) check(`[${locale}] ${path} carries the scene of its line`, scenesOnPage.size === 1 && scenesOnPage.has(sceneLine), [...scenesOnPage].join(", "));
-    if (pathname === "/servicios") check(`[${locale}] ${path} carries the scenes of the five lines`, serviceLines.every((candidate) => scenesOnPage.has(candidate.id)), [...scenesOnPage].join(", "));
+    if (pathname === "/servicios") check(`[${locale}] ${path} carries the scenes of the lines`, serviceLines.every((candidate) => scenesOnPage.has(candidate.id)), [...scenesOnPage].join(", "));
     if (scenesOnPage.size > 0) check(`[${locale}] ${path} has scenes, so it has the control that pauses them`, (html.match(/class="motion-toggle[ "]/g) ?? []).length === 1);
     // The line a page belongs to: its own, or the one of a sub-page (which keeps its own questions).
     const line = lineByPathname.get(pathname) ?? serviceLines.find((candidate) => candidate.id === subpageByPathname.get(pathname)?.line);

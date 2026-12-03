@@ -13,7 +13,7 @@ export type NavLine = {
   subpages: NavSubpage[];
 };
 
-/** The five service lines for the menus, in one language. Plain data, so it can cross to client components. */
+/** The six service lines for the menus, in one language. Plain data, so it can cross to client components. */
 export function getNavLines(locale: AppLocale): NavLine[] {
   return serviceLines.map((line) => ({
     numeral: line.numeral,

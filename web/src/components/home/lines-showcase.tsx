@@ -5,20 +5,19 @@ import { Scene } from "@/components/scenes/scene";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
-import { featuredLineServices } from "@/content/home";
-import { serviceLines } from "@/content/service-lines";
+import { featuredLineServices, homeLines } from "@/content/home";
 import type { AppLocale } from "@/i18n/locales";
 
 /**
- * "Lo que hacemos" of the home page (docs/handoff/fase-2/maquetas): the five lines, seen before
+ * "Lo que hacemos" of the home page (docs/handoff/fase-2/maquetas): its five lines, seen before
  * they are read. The lines with featured services (Desarrollo and Diseño) are large blocks, the
  * scene on one side and the text on the other, alternating; the rest are cards with their scene
  * on top. The sentences of each line are the ones the rest of the site uses (service-lines.ts).
  */
 export function LinesShowcase({ id, locale }: { id: string; locale: AppLocale }) {
   const t = useTranslations("Home");
-  const featured = serviceLines.filter((line) => line.id in featuredLineServices);
-  const cards = serviceLines.filter((line) => !(line.id in featuredLineServices));
+  const featured = homeLines.filter((line) => line.id in featuredLineServices);
+  const cards = homeLines.filter((line) => !(line.id in featuredLineServices));
 
   return (
     <section id={id} aria-labelledby="services-title" className="band-later band-jump band-lines surface-ink">

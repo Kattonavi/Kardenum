@@ -12,13 +12,13 @@ import { FooterNotices } from "./footer-notices";
 // Rendered at build time, so the year is the build year.
 const YEAR = new Date().getFullYear();
 
-/** The main pages, for the navigation shown when the phone menu cannot open. The five lines follow in the footer itself. */
+/** The main pages, for the navigation shown when the phone menu cannot open. The six lines follow in the footer itself. */
 const FALLBACK_LINKS: readonly AppPathname[] = ["/servicios", "/nosotros", "/contacto"];
 
 const footerLinkClass = "quiet-link";
 
 /**
- * Site footer (docs/handoff/fase-2/maquetas; spec 012, RF-40): brand, the five lines, the
+ * Site footer (docs/handoff/fase-2/maquetas; spec 012, RF-40): brand, the six lines, the
  * questions page, legal links and the year. The trademark notices stay, each on the pages of its
  * line only (spec 008).
  * The lines are links: the footer is also where the phone menu control leads before its script runs.
@@ -76,7 +76,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
             </div>
           </div>
           {/* Only the entries this build generates, and only the ones with a notice, reach the browser. */}
-          <FooterNotices entries={entryNotices()} texts={{ minecraft: t("minecraftNotice"), discord: t("discordNotice") }} />
+          <FooterNotices entries={entryNotices()} texts={{ excel: t("excelNotice"), minecraft: t("minecraftNotice"), discord: t("discordNotice") }} />
         </div>
       </Container>
     </footer>

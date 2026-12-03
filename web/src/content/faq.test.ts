@@ -48,6 +48,6 @@ test("RF-30 (spec 013): Minecraft and Discord each ask about their own server", 
 });
 
 test("each group has its own anchor, in the language of the page", () => {
-  assert.deepEqual(serviceLines.map((line) => faqAnchor(line, "es")), ["desarrollo", "diseno", "video", "minecraft", "discord"]);
-  assert.deepEqual(serviceLines.map((line) => faqAnchor(line, "en")), ["development", "design", "video", "minecraft", "discord"]);
+  assert.deepEqual(serviceLines.map((line) => faqAnchor(line, "es")), ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"]);
+  assert.deepEqual(serviceLines.map((line) => faqAnchor(line, "en")), ["development", "excel", "design", "video", "minecraft", "discord"]);
 });

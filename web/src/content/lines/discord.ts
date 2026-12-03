@@ -145,8 +145,8 @@ export const discord: LinePageContent = {
       en: "Custom Discord bot development, server setup, tickets, verification and integrations for your community. Get a quote on Discord.",
     },
     og: {
-      es: { label: "V · Discord", lines: ["Bots y servidores"], accent: "de Discord a la medida." },
-      en: { label: "V · Discord", lines: ["Custom Discord"], accent: "bots and servers." },
+      es: { label: "VI · Discord", lines: ["Bots y servidores"], accent: "de Discord a la medida." },
+      en: { label: "VI · Discord", lines: ["Custom Discord"], accent: "bots and servers." },
     },
   },
 };

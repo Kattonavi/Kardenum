@@ -58,7 +58,7 @@ test("RF-1, RF-9: five labelled fields in order, none required, at least 48 px t
     await expect(control).not.toHaveAttribute("required", /.*/);
     expect((await control.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
   }
-  await expect(form.line.locator("option")).toHaveText(["Desarrollo", "Diseño", "Video y animación", "Minecraft", "Discord"]);
+  await expect(form.line.locator("option")).toHaveText(["Desarrollo", "Excel", "Diseño", "Video y animación", "Minecraft", "Discord"]);
   // Nothing is chosen for the visitor: the message never claims what they did not say.
   await expect(form.type.locator("option:checked")).toHaveText("Todavía no lo tengo claro");
   await expect(form.deadline.locator("option:checked")).toHaveText("Sin fecha definida");

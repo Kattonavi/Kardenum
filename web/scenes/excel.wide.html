@@ -1,0 +1,116 @@
+<!--
+  Scene of the excel line: the inventory sheet, its main piece.
+  From the approved mockup docs/handoff/ronda-5/maquetas/inicio-escritorio.html; compiled by scripts/build-scenes.mjs.
+  The floating pieces and the layout for a phone join it with the other five scenes (spec 014, decision 4):
+  until then it sits in the frame every scene has today, which gives it its size.
+-->
+<scene>
+  <div style="position: absolute; inset: 8% 6% 0 6%">
+    <div style="height: 100%; font-family: var(--font-sans); font-size: 0.85em; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 1px solid #3A3936">
+      <div style="display: flex; align-items: center; gap: 0.5em; padding: 0.7em 1em; background: #E9E8E3; border-bottom: 1px solid #D9D8D2">
+        <span style="display: block; width: 0.6em; height: 0.6em; flex-shrink: 0; background: #111110"></span>
+        <span style="display: block; width: 0.6em; height: 0.6em; flex-shrink: 0; background: #B5B4AE"></span>
+        <span style="display: block; width: 0.6em; height: 0.6em; flex-shrink: 0; background: #B5B4AE"></span>
+        <span style="flex: 1; min-width: 0; margin-left: 0.8em; padding: 0.3em 0.8em; background: #FFFFFF; font-family: var(--font-mono); font-size: 0.72em; color: #55544F" en="Daily_Inventory.xlsx">Inventario_Diario.xlsx</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.7em; padding: 0.5em 1em; background: #FFFFFF; border-bottom: 1px solid #D9D8D2; color: #111110">
+        <span style="padding: 0.2em 0.8em; border: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.7em">E5</span>
+        <span style="font-style: italic; font-size: 0.75em; color: #55544F">fx</span>
+        <span style="font-family: var(--font-mono); font-size: 0.72em" en="=IF(D5&lt;10, &quot;Reorder&quot;, &quot;OK&quot;)">=SI(D5&lt;10; "Pedir"; "OK")</span>
+      </div>
+      <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: 2.4em 2.2fr 1fr 1fr 1.1fr 1.1fr; grid-auto-rows: 1fr; background: #FFFFFF; color: #111110; font-size: 0.78em">
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F"></span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">A</span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">B</span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">C</span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">D</span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">E</span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">1</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; background: #111110; color: #F4F4F1; font-weight: 600" en="Product">Producto</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; background: #111110; color: #F4F4F1; font-weight: 600; justify-content: flex-end" en="In">Entradas</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; background: #111110; color: #F4F4F1; font-weight: 600; justify-content: flex-end" en="Out">Salidas</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; background: #111110; color: #F4F4F1; font-weight: 600; justify-content: flex-end" en="Stock">Existencia</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; background: #111110; color: #F4F4F1; font-weight: 600" en="Status">Estado</span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">2</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Cola 400 ml">Gaseosa 400 ml</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">120</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">86</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700">34</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; border: 1px solid #B5B4AE; color: #55544F">OK</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">3</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Water 600 ml">Agua 600 ml</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">200</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">148</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700">52</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; border: 1px solid #B5B4AE; color: #55544F">OK</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">4</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Juice 1 L">Jugo 1 L</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">60</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">54</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700; color: #7A5C14">6</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; background: #B8923A; color: #111110; font-weight: 600" en="Reorder">Pedir</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">5</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Canned beer">Cerveza lata</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">240</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">233</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700; color: #7A5C14">7</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; box-shadow: inset 0 0 0 0.16em #B8923A">
+          <span style="padding: 0.15em 0.7em; background: #B8923A; color: #111110; font-weight: 600; animation: k-pulse 4s ease-in-out infinite" en="Reorder">Pedir</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">6</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Energy drink">Energizante</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">48</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">20</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700">28</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; border: 1px solid #B5B4AE; color: #55544F">OK</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">7</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Iced tea 500 ml">Té frío 500 ml</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">72</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">41</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700">31</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; border: 1px solid #B5B4AE; color: #55544F">OK</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">8</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500">Soda 1.5 L</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">90</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">82</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700; color: #7A5C14">8</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; background: #B8923A; color: #111110; font-weight: 600" en="Reorder">Pedir</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">9</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Malt drink 330 ml">Malta 330 ml</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">96</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">60</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700">36</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; border: 1px solid #B5B4AE; color: #55544F">OK</span>
+        </span>
+        <span style="display: flex; align-items: center; justify-content: center; background: #E9E8E3; border-right: 1px solid #D9D8D2; border-bottom: 1px solid #D9D8D2; font-family: var(--font-mono); font-size: 0.85em; color: #55544F">10</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; font-weight: 500" en="Sports drink">Hidratante</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">64</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono)">59</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3; justify-content: flex-end; font-family: var(--font-mono); font-weight: 700; color: #7A5C14">5</span>
+        <span style="display: flex; align-items: center; min-width: 0; padding: 0 0.7em; overflow: hidden; white-space: nowrap; border-right: 1px solid #E9E8E3; border-bottom: 1px solid #E9E8E3">
+          <span style="padding: 0.15em 0.7em; background: #B8923A; color: #111110; font-weight: 600" en="Reorder">Pedir</span>
+        </span>
+      </div>
+      <div style="display: flex; align-items: stretch; background: #E9E8E3; border-top: 1px solid #D9D8D2; font-size: 0.7em; color: #55544F">
+        <span style="padding: 0.6em 1.1em; white-space: nowrap" en="Products">Productos</span>
+        <span style="padding: 0.6em 1.1em; white-space: nowrap; background: #FFFFFF; color: #111110; font-weight: 600; box-shadow: inset 0 0.2em 0 #B8923A" en="Inventory">Inventario</span>
+        <span style="padding: 0.6em 1.1em; white-space: nowrap" en="Wholesale">Venta Depósito</span>
+        <span style="padding: 0.6em 1.1em; white-space: nowrap" en="Expenses">Gastos</span>
+        <span style="padding: 0.6em 1.1em; white-space: nowrap" en="Sales report">Informe Venta</span>
+      </div>
+    </div>
+  </div>
+</scene>

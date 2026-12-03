@@ -35,7 +35,7 @@ export async function lineMetadata(id: ServiceLineId, params: LocaleParams): Pro
 }
 
 /**
- * Page of a service line (maquetas B-Linea-*), for the five lines. The content decides which
+ * Page of a service line (maquetas B-Linea-*), for the six lines. The content decides which
  * sections exist: "which one do you need?" and "what you get" on service lines, the scope and
  * the Discord-first closing on community lines. Works and guides join when those sections of
  * the site are public.

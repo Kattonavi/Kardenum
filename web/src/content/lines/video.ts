@@ -114,8 +114,8 @@ export const video: LinePageContent = {
       en: "Video editing, motion graphics and 2D animation for your brand, your channels or your community, in each platform's format. Get a quote for your video.",
     },
     og: {
-      es: { label: "III · Video y animación", lines: ["Edición de video"], accent: "y animación." },
-      en: { label: "III · Video and animation", lines: ["Video editing"], accent: "and animation." },
+      es: { label: "IV · Video y animación", lines: ["Edición de video"], accent: "y animación." },
+      en: { label: "IV · Video and animation", lines: ["Video editing"], accent: "and animation." },
     },
   },
 };

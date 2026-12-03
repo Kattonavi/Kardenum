@@ -9,7 +9,7 @@ import { entryLinkKey, type RouteParams } from "../routes";
  * the page decides, never a list of addresses. This file reaches the browser (the footer reads the
  * page on screen): it only imports the service lines, which are public.
  */
-export const noticeLines = ["minecraft", "discord"] as const satisfies readonly ServiceLineId[];
+export const noticeLines = ["excel", "minecraft", "discord"] as const satisfies readonly ServiceLineId[];
 export type FooterNotice = (typeof noticeLines)[number];
 
 /** Notices of a page about these lines, in the order they are shown. */

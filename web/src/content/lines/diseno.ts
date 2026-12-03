@@ -140,8 +140,8 @@ export const diseno: LinePageContent = {
       en: "Logos, brand identity, presentations, catalogs and campaign pieces, with editable files and a 30-day warranty. Get a quote for your design.",
     },
     og: {
-      es: { label: "II · Diseño", lines: ["Identidad visual"], accent: "y diseño gráfico." },
-      en: { label: "II · Design", lines: ["Brand identity"], accent: "and graphic design." },
+      es: { label: "III · Diseño", lines: ["Identidad visual"], accent: "y diseño gráfico." },
+      en: { label: "III · Design", lines: ["Brand identity"], accent: "and graphic design." },
     },
   },
 };

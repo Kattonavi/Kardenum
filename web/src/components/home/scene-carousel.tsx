@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
 import { MotionToggle } from "@/components/scenes/motion-toggle";
 import { Scene } from "@/components/scenes/scene";
-import { serviceLines } from "@/content/service-lines";
+import { homeLines } from "@/content/home";
 import type { ServiceLine } from "@/content/types";
 import type { AppLocale } from "@/i18n/locales";
 // The styles of the carousel travel with the ones of the scenes, in one sheet (spec 013, RF-40).
@@ -19,12 +19,14 @@ import "@/app/motion.css";
  */
 export function SceneCarousel({ locale }: { locale: AppLocale }) {
   const t = useTranslations("Carousel");
-  const [first, second] = serviceLines;
-  const last = serviceLines.at(-1);
+  // Five scenes, the ones the home page shows until round 5 replaces it (homeLines).
+  const lines = homeLines;
+  const [first, second] = lines;
+  const last = lines.at(-1);
   if (!first || !second || !last) throw new Error("The carousel needs the service lines.");
   const slides: readonly { line: ServiceLine; copy: boolean }[] = [
     { line: last, copy: true },
-    ...serviceLines.map((line) => ({ line, copy: false })),
+    ...lines.map((line) => ({ line, copy: false })),
     { line: first, copy: true },
     { line: second, copy: true },
   ];
@@ -44,7 +46,7 @@ export function SceneCarousel({ locale }: { locale: AppLocale }) {
       <Container>
         <div className="carousel-foot">
           <ol aria-hidden="true" className="carousel-tabs md:flex-1">
-            {serviceLines.map((line) => (
+            {lines.map((line) => (
               <li key={line.id} className="carousel-tab">
                 <span className="carousel-tab-bar" />
                 {/* Drawn by the stylesheet, like the words of a scene: on a phone the five names share

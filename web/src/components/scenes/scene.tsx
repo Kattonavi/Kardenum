@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { ServiceLineId } from "@/content/types";
+import { SCENE_BODIES } from "./scene-bodies.generated";
 // Loaded only by the pages that draw a scene, as a sheet of their own (spec 013, RF-40).
 import "@/app/motion.css";
 
@@ -32,6 +33,7 @@ type SceneProps = {
 
 const FRAME: Record<ServiceLineId, string> = {
   desarrollo: "scene-frame",
+  excel: "scene-frame scene-frame--mist sv-excel-wide",
   diseno: "scene-frame scene-frame--light",
   video: "scene-frame scene-frame--ink",
   minecraft: "scene-frame scene-frame--coal",
@@ -65,7 +67,10 @@ const BODY: Record<ServiceLineId, string> = {
           piece("sc-dev-cart", piece("sc-dev-cart-title") + times(2, piece("sc-dev-line")) + piece("sc-dev-pay")),
       ),
   ),
-  // II · A brand board: symbol, palette, type sample and a piece for social media.
+  // II · An inventory sheet. Compiled from its source (web/scenes/excel.wide.html, scripts/build-scenes.mjs):
+  // bare boxes, styled and worded by their place. The other five scenes follow in slice 4 of spec 014.
+  excel: SCENE_BODIES.excel.wide,
+  // III · A brand board: symbol, palette, type sample and a piece for social media.
   diseno: piece(
     "sc-des",
     piece("sc-des-symbol", SYMBOL) +
@@ -73,7 +78,7 @@ const BODY: Record<ServiceLineId, string> = {
       piece("sc-des-type", piece("sc-des-sample") + piece("sc-des-face")) +
       piece("sc-des-piece", times(2, piece("sc-des-bar")) + piece("sc-des-caption")),
   ),
-  // III · A viewer, the formats a piece is delivered in and a timeline with three tracks (4, 3 and 3 clips).
+  // IV · A viewer, the formats a piece is delivered in and a timeline with three tracks (4, 3 and 3 clips).
   video:
     piece(
       "sc-vid-top",
@@ -81,7 +86,7 @@ const BODY: Record<ServiceLineId, string> = {
         piece("sc-vid-formats", times(4, piece("sc-vid-format"))),
     ) +
     piece("sc-vid-timeline", [4, 3, 3].map((clips) => piece("sc-vid-track", times(clips, piece("sc-vid-clip")))).join("") + piece("sc-vid-head")),
-  // IV · The console of a server and its panel: players, performance and the server store.
+  // V · The console of a server and its panel: players, performance and the server store.
   minecraft: piece(
     "sc-mc",
     piece("sc-mc-console", piece("sc-mc-title") + times(4, piece("sc-mc-line")) + piece("sc-mc-line sc-mc-ready") + piece("sc-mc-prompt", piece("sc-mc-cursor"))) +
@@ -92,7 +97,7 @@ const BODY: Record<ServiceLineId, string> = {
           piece("sc-mc-box", piece("sc-mc-label") + piece("sc-mc-items", piece("sc-mc-item"))),
       ),
   ),
-  // V · A chat with its channels: a member runs a command and a bot answers with a ticket.
+  // VI · A chat with its channels: a member runs a command and a bot answers with a ticket.
   discord: piece(
     "sc-dc",
     piece("sc-dc-channels", piece("sc-dc-server") + times(2, piece("sc-dc-channel")) + piece("sc-dc-channel sc-dc-channel--on") + piece("sc-dc-channel")) +

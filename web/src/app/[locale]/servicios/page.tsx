@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/servicio
   return buildPageMetadata(PATHNAME, locale);
 }
 
-// Index of the five service lines (maqueta B-Servicios; cards with scenes since spec 012).
+// Index of the six service lines (maqueta B-Servicios; cards with scenes since spec 012).
 export default async function ServicesPage({ params }: PageProps<"/[locale]/servicios">) {
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
@@ -59,14 +59,14 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         }
       />
 
-      {/* The five lines as cards, on ink like the cards of the home page (spec 012, RF-50). On a wide
-          window: three in the first row and two, wider, in the second, so no row is left short. */}
+      {/* The six lines as cards, on ink like the cards of the home page (spec 012, RF-50): two rows
+          of three on a wide window, three of two on a tablet. */}
       <div className="surface-ink">
         <Container>
           <section aria-label={t("linesLabel")} className="flex flex-col gap-5 pb-22">
             <MotionToggle className="self-end" />
-            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-              {serviceLines.map((line, index) => {
+            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {serviceLines.map((line) => {
                 const subpages = line.subpages.filter((subpage) => isListed(subpage.pathname));
                 return (
                   <LineCard
@@ -74,7 +74,6 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
                     line={line}
                     locale={locale}
                     headingLevel={2}
-                    className={`${index < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${index === serviceLines.length - 1 ? "md:max-lg:col-span-2" : ""}`}
                   >
                     {subpages.length > 0 ? (
                       // Above the stretched link of the card, so each sub-page keeps its own link.

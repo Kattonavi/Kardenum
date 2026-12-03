@@ -10,11 +10,11 @@ import { expect, test } from "./helpers";
 
 const TOTAL = faqGroups.reduce((count, group) => count + group.items.length, 0);
 
-test("the footer has the brand, the five lines, the questions, the legal pages and the year", async ({ page }) => {
+test("the footer has the brand, the six lines, the questions, the legal pages and the year", async ({ page }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByText("Kardenum", { exact: true })).toBeVisible();
-  await expect(footer.getByRole("navigation", { name: "Líneas de servicio" }).getByRole("link")).toHaveText(["Desarrollo", "Diseño", "Video", "Minecraft", "Discord"]);
+  await expect(footer.getByRole("navigation", { name: "Líneas de servicio" }).getByRole("link")).toHaveText(["Desarrollo", "Excel", "Diseño", "Video", "Minecraft", "Discord"]);
   await expect(footer.getByRole("navigation", { name: "Legal" }).getByRole("link")).toHaveText(["Preguntas frecuentes", "Privacidad", "Términos"]);
   await expect(footer.getByText(`© ${new Date().getFullYear()} Kardenum`)).toBeVisible();
   // The lines are separated by space alone: a wrapped row cannot leave a separator hanging.
@@ -96,7 +96,7 @@ test("the topics at the top lead to each group, in the language of the page", as
   await page.goto("/preguntas-frecuentes");
   const topics = page.getByRole("navigation", { name: "Temas" }).getByRole("link");
   await expect(topics).toHaveText(["General", ...serviceLines.map((line) => line.name.es)]);
-  await topics.nth(4).click();
+  await topics.nth(5).click();
   await expect(page).toHaveURL(/#minecraft$/);
   await expect(page.getByRole("heading", { level: 2, name: linePages.minecraft.faq.title.es })).toBeInViewport();
 

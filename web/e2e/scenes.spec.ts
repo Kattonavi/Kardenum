@@ -6,15 +6,19 @@ import { expect, test } from "./helpers";
 // Scenes (docs/specs/012-fase-2-rediseno-visual.md, RF-10 to RF-15): what each service line
 // delivers, drawn with HTML and CSS. These tests open every page that carries scenes.
 
-const LINES = ["desarrollo", "diseno", "video", "minecraft", "discord"] as const;
+const LINES = ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"] as const;
+// The home page shows the five lines it had until round 5 replaces it (src/content/home.ts, homeLines).
+const HOME_LINES = LINES.filter((line) => line !== "excel");
 
 /** Every kind of page that carries scenes, with the lines whose scene it shows. */
 const PAGES: Record<string, readonly string[]> = {
-  "/": LINES,
-  "/en": LINES,
+  "/": HOME_LINES,
+  "/en": HOME_LINES,
   "/servicios": LINES,
   "/en/services": LINES,
   "/servicios/desarrollo": ["desarrollo"],
+  "/servicios/excel": ["excel"],
+  "/en/services/excel": ["excel"],
   "/servicios/diseno": ["diseno"],
   "/servicios/video": ["video"],
   "/servicios/minecraft": ["minecraft"],
@@ -86,7 +90,7 @@ for (const [path, lines] of Object.entries(PAGES)) {
         await expect(scene.locator("> *")).toHaveCount(1);
         await expect(scene.locator("> *")).toHaveAttribute("aria-hidden", "true");
       }
-      // The lines of the page are all there (the five of them, or the one of a line page), each with its own description.
+      // The lines of the page are all there (the six of them, or the one of a line page), each with its own description.
       for (const line of lines) await expect(page.locator(`[data-scene="${line}"]`).first()).toBeAttached();
       const labels = await scenes.evaluateAll((all) => all.map((scene) => `${scene.getAttribute("data-scene")}|${scene.getAttribute("aria-label")}`));
       expect(new Set(labels).size).toBe(lines.length);

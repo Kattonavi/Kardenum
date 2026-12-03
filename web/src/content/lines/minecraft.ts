@@ -160,8 +160,8 @@ export const minecraft: LinePageContent = {
       en: "Custom Minecraft plugin development, server and network setup, launchers and Tebex stores for your community. Get a quote on Discord.",
     },
     og: {
-      es: { label: "IV · Minecraft", lines: ["Todo para tu servidor"], accent: "de Minecraft." },
-      en: { label: "IV · Minecraft", lines: ["Everything for your"], accent: "Minecraft server." },
+      es: { label: "V · Minecraft", lines: ["Todo para tu servidor"], accent: "de Minecraft." },
+      en: { label: "V · Minecraft", lines: ["Everything for your"], accent: "Minecraft server." },
     },
   },
 };

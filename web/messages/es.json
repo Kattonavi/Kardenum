@@ -39,6 +39,7 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "guides": "Guías",
+    "excelNotice": "Kardenum no está afiliado a Microsoft. Excel es una marca de Microsoft.",
     "minecraftNotice": "No es un servicio oficial de Minecraft. No está aprobado por Mojang ni por Microsoft, ni asociado con ellos.",
     "discordNotice": "Kardenum no está afiliado a Discord ni cuenta con su respaldo.",
     "id": "pie",
@@ -83,6 +84,9 @@
     "desarrollo": {
       "label": "Escena de desarrollo: una tienda online en una ventana de navegador"
     },
+    "excel": {
+      "label": "Escena de Excel: una hoja de inventario con entradas, salidas, existencia y el estado de cada producto"
+    },
     "diseno": {
       "label": "Escena de diseño: tablero de marca con símbolo, paleta, tipografía y una pieza para redes"
     },
@@ -109,9 +113,9 @@
   },
   "ServicesPage": {
     "label": "Servicios",
-    "titleLine": "Cinco líneas,",
+    "titleLine": "Seis líneas,",
     "titleAccent": "un mismo criterio.",
-    "text": "Desarrollo, diseño, video y servicios para comunidades de Minecraft y Discord. Elige la línea que necesitas o cuéntanos tu idea y te orientamos.",
+    "text": "Desarrollo, soluciones en Excel, diseño, video y servicios para comunidades de Minecraft y Discord. Elige la línea que necesitas o cuéntanos tu idea y te orientamos.",
     "quote": "Cotizar proyecto",
     "portfolio": "Ver portafolio",
     "linesLabel": "Líneas de servicio",
