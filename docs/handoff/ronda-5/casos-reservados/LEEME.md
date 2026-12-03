@@ -29,8 +29,8 @@ esos trabajos, que solo el fundador conoce y que no se versionan. Esa guarda no 
 2. El contenido de `cards.ts.txt` vuelve a `web/src/content/cases/cards.ts`, y `recentWork` queda en el orden del
    brief: Almario, Excel, plataforma, menú, Discord y piezas para redes.
 3. Las líneas de `site.config.pending.ts.txt` vuelven a `portfolioPending` en `web/src/site.config.ts`.
-4. Las imágenes: de `../piezas/<carpeta>/` a `web/src/assets/cases/<id>/` en WebP (las del menú, con el nombre
-   `menu-restaurante-N.webp`), más la portada compuesta de cada caso con `compose-case-covers.mjs.txt` (se corre
+4. Las imágenes: de `../piezas/<carpeta>/` a `web/src/assets/cases/<id>/` en WebP (las del menú, en la carpeta
+   `menu-restaurante` y con el nombre `menu-restaurante-N.webp`), más la portada compuesta de cada caso con `compose-case-covers.mjs.txt` (se corre
    desde `web/`, renombrado a `.mjs`), y sus importaciones en `web/src/components/portfolio/case-images.ts`.
 5. `pnpm build` y `CONFIDENTIAL_TERMS="…" pnpm smoke <url> --expect=noindex`.
 

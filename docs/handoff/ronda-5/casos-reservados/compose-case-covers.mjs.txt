@@ -5,6 +5,8 @@
 //
 // Not part of the build: run by hand when a cover changes, and the covers it writes are versioned.
 //   node scripts/compose-case-covers.mjs <dir with the pictures of the cases> <out dir>
+// The pictures are read by the generic id of each case (the folder of the menu is `menu-restaurante`, with files
+// `menu-restaurante-N.webp`): a reserved case never names its client, not even in the name of a folder.
 // It uses the sharp that Next brings (it is not a dependency of the site): found in the pnpm store.
 import { mkdirSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -73,7 +75,7 @@ const picture = (folder, name) => path.join(from, folder, name);
 await mounted(path.join(to, "sistema-excel-portada.webp"), picture("sistema-excel", "sistema-excel-cierre-diario.webp"), picture("sistema-excel", "sistema-excel-cierre-de-mes.webp"), 0.34);
 await mounted(path.join(to, "plataforma-minecraft-portada.webp"), picture("plataforma-minecraft", "plataforma-minecraft-web-servidor.webp"), picture("plataforma-minecraft", "plataforma-minecraft-panel-inicio.webp"), 0.36);
 await mounted(path.join(to, "sistema-discord-portada.webp"), picture("sistema-discord", "sistema-discord-bienvenida.webp"), picture("sistema-discord", "sistema-discord-tickets.webp"), 0.44);
-await row(path.join(to, "menu-restaurante-portada.webp"), [1, 2, 3, 4, 5].map((page) => picture("menu-la-gran-taquiza", `menu-la-gran-taquiza-${page}.webp`)), [0.21, 0.21, 0.21, 0.21, 0.21], 0.02, 0.06);
+await row(path.join(to, "menu-restaurante-portada.webp"), [1, 2, 3, 4, 5].map((page) => picture("menu-restaurante", `menu-restaurante-${page}.webp`)), [0.21, 0.21, 0.21, 0.21, 0.21], 0.02, 0.06);
 await row(
   path.join(to, "piezas-redes-portada.webp"),
   ["feria-pensiones", "dia-del-agua", "vacunacion", "concurso-debate"].map((name) => picture("piezas-redes", `piezas-redes-${name}.webp`)),

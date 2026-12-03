@@ -362,20 +362,27 @@ function sheetOf(shared, drawings) {
  * the space of a selector (".sv :where(i)") and of a calculation.
  */
 export function minify(css) {
-  return css
-    .split(/("(?:[^"\\]|\\.)*")/)
-    .map((part, index) =>
-      index % 2 === 1
-        ? part
-        : part
-            .replace(/\/\*[\s\S]*?\*\//g, "")
-            .replace(/\s+/g, " ")
-            .replace(/ ?([{};,>]) ?/g, "$1")
-            .replace(/: /g, ":")
-            .replace(/;}/g, "}"),
-    )
-    .join("")
-    .trim();
+  // Strings and comments are found in one pass, whichever starts first: a quote inside a comment
+  // does not open a string, and what looks like a comment inside a string is part of the word.
+  const squeeze = (code) =>
+    code
+      .replace(/\s+/g, " ")
+      .replace(/ ?([{};,>]) ?/g, "$1")
+      .replace(/: /g, ":")
+      .replace(/;}/g, "}");
+  const out = [];
+  let code = "";
+  for (const [index, part] of css.split(/("(?:[^"\\]|\\.)*"|\/\*[\s\S]*?\*\/)/).entries()) {
+    if (index % 2 === 0) code += part;
+    // A comment leaves a space where it was; the code around it is squeezed as one piece.
+    else if (part.startsWith("/*")) code += " ";
+    else {
+      out.push(squeeze(code), part);
+      code = "";
+    }
+  }
+  out.push(squeeze(code));
+  return out.join("").trim();
 }
 
 /**

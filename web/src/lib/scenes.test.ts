@@ -72,6 +72,12 @@ test("the small copy drops comments and spaces, and never touches a word or the 
   );
 });
 
+// A quote inside a comment does not open a string (found in the code review of the round: the words after it lost their spaces).
+test("the small copy tells comments from words even when a comment has a quote in it", () => {
+  assert.equal(minify('/* say "open */ .x { content: "Carrito: 2"; }'), '.x{content:"Carrito: 2"}');
+  assert.equal(minify('.a { /* a note */ color: red; }\n.b::before { content: "a /* b */ c"; }'), '.a{color:red}.b::before{content:"a /* b */ c"}');
+});
+
 test("until its sheet lands, each scene keeps the box of its layout and shows nothing", () => {
   const boxes = files["src/app/scenes/boxes.generated.css"] ?? "";
   assert.match(boxes, /\.sv \{ aspect-ratio: 16 \/ 11\.5; content-visibility: hidden; \}/);

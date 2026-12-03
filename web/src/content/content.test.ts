@@ -152,8 +152,10 @@ test("the home page has a screen for each of the six lines, eight services and f
     const screen = homeLines[line.id];
     // Three or four chips, the ones of the brief: a row or two under the sentence.
     assert.ok(screen.chips.length === 3 || screen.chips.length === 4, `${line.id}: ${screen.chips.length} chips`);
-    // The button of the screen says what the main button of the page of the line says.
+    // The button of the screen says what the main button of the page of the line says, and leads where it
+    // leads: a community line is quoted on Discord, not in the quote form.
     assert.deepEqual(screen.quote, linePages[line.id].hero.cta, `${line.id}: the quote button`);
+    assert.equal(screen.community === true, linePages[line.id].kind === "community", `${line.id}: where its quote button leads`);
     // A chip with a page of its own leads to a page of its line.
     for (const chip of screen.chips) if (chip.subpage) assert.ok(chip.subpage.startsWith(`${line.pathname}/`), `${line.id}: ${chip.subpage}`);
     assert.ok(sceneLabels[line.id].es && sceneLabels[line.id].en, `${line.id}: the description of its scene`);
@@ -175,6 +177,8 @@ test("the anchors the home page links to are the ones of the pages", () => {
   const messages = (locale: AppLocale) =>
     JSON.parse(readFileSync(path.join(webDir, "messages", `${locale}.json`), "utf8")) as { Sections: { servicesId: string }; ContactPage: { quoteId: string }; ContactCta: Record<string, string>; Channels: Record<string, string> };
   const [es, en] = [messages("es"), messages("en")];
+  // The closing band writes the end of its title in the accent: the title has to end with that part, in both languages.
+  for (const all of [es, en]) assert.ok(all.ContactCta.title?.endsWith(all.ContactCta.titleAccent ?? " "), `"${all.ContactCta.title}" ends with "${all.ContactCta.titleAccent}"`);
   // The closing band of the home page says what the closing band of every other page says.
   for (const [key, copy] of Object.entries(homeClosing)) {
     const channel = key.match(/^(whatsapp|discord|email)Channel$/)?.[1];

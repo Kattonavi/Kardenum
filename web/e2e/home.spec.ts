@@ -1,5 +1,6 @@
 import { recentWork } from "../src/content/cases/cards";
 import { homeFaqIds, homeFaqs, homeLines, homeServices } from "../src/content/home";
+import { isListed } from "../src/routes";
 import { siteConfig } from "../src/site.config";
 import { expect, test } from "./helpers";
 
@@ -16,6 +17,9 @@ const LINES = [
   { id: "minecraft", title: homeLines.minecraft.title.es, anchor: "minecraft", href: "/servicios/minecraft", view: homeLines.minecraft.view.es, quote: "Cotizar por Discord", english: { title: homeLines.minecraft.title.en, anchor: "minecraft", href: "/en/services/minecraft" } },
   { id: "discord", title: homeLines.discord.title.es, anchor: "discord", href: "/servicios/discord", view: homeLines.discord.view.es, quote: "Cotizar por Discord", english: { title: homeLines.discord.title.en, anchor: "discord", href: "/en/services/discord" } },
 ] as const;
+
+/** The lines that are quoted on Discord, like their pages (their kind is "community"). */
+const COMMUNITY = new Set<string>(["minecraft", "discord"]);
 
 const INK = "rgb(17, 17, 16)";
 const BRONZE = "rgb(184, 146, 58)";
@@ -88,12 +92,17 @@ test("RF-52: six line screens in order, each with its h2, its sentence, its chip
 
     const chips = screen.locator("a.chip");
     await expect(chips).toHaveText(homeLines[line.id].chips.map((chip) => chip.label.es));
-    // While the pages of the services are hidden, every chip leads to the services of the page of its line.
-    if (!siteConfig.features.serviceSubpages) {
-      expect(new Set(await chips.evaluateAll((links) => links.map((link) => link.getAttribute("href"))))).toEqual(new Set([`${line.href}#servicios`]));
-    }
+    // A chip leads to the page of its service when that page is public and, if not (or when the
+    // service has no page), to the services of the page of its line.
+    expect(await chips.evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(
+      homeLines[line.id].chips.map((chip) => (chip.subpage && isListed(chip.subpage) ? chip.subpage : `${line.href}#servicios`)),
+    );
 
-    await expect(screen.getByRole("link", { name: line.quote, exact: true })).toHaveAttribute("href", `/contacto?linea=${line.id}#cotizador`);
+    // The quote button: the quote form with the line chosen; on a community line, Discord (once the
+    // invitation exists) or the channels of the closing band, which is where its own page leads.
+    const invite = siteConfig.contact.discordInvite;
+    const quoteHref = COMMUNITY.has(line.id) ? (invite.status === "ready" ? invite.value : "#contacto") : `/contacto?linea=${line.id}#cotizador`;
+    await expect(screen.getByRole("link", { name: line.quote, exact: true })).toHaveAttribute("href", quoteHref);
     const view = screen.getByRole("link", { name: line.view, exact: true });
     await expect(view).toHaveAttribute("href", line.href);
     await screen.scrollIntoViewIfNeeded();
@@ -107,12 +116,14 @@ test("RF-52: six line screens in order, each with its h2, its sentence, its chip
   for (const line of LINES) {
     const screen = page.locator(`section#${line.english.anchor}`);
     await expect(screen.getByRole("link", { name: homeLines[line.id].view.en, exact: true })).toHaveAttribute("href", line.english.href);
-    await expect(screen.getByRole("link", { name: homeLines[line.id].quote.en, exact: true })).toHaveAttribute("href", `/en/contact?linea=${line.id}#quote`);
+    const invite = siteConfig.contact.discordInvite;
+    const quoteHref = COMMUNITY.has(line.id) ? (invite.status === "ready" ? invite.value : "#contact") : `/en/contact?linea=${line.id}#quote`;
+    await expect(screen.getByRole("link", { name: homeLines[line.id].quote.en, exact: true })).toHaveAttribute("href", quoteHref);
   }
 });
 
-test("RF-52: a chip opens the services of the page of its line", async ({ page }) => {
-  test.skip(siteConfig.features.serviceSubpages, "with the pages of the services public, a chip leads to its page");
+// The Excel line has no pages of its own for its services: its chips always lead to the services of its page.
+test("RF-52: a chip of a line without sub-pages opens the services of the page of its line", async ({ page }) => {
   await page.goto("/");
   await page.locator("section#excel a.chip").first().click();
   await expect(page).toHaveURL(/\/servicios\/excel#servicios$/);
@@ -209,11 +220,17 @@ test("RF-53: what the studio can do, with its definition as text and its eight s
     "Plugins y servidores de Minecraft",
     "Bots y servidores de Discord",
   ]);
-  // The whole row is the link, to the page of the line of the service while the pages of the services are hidden.
+  // The whole row is the link: to the page of its service when that page is public and, if not, to the page of its line.
   const hrefs = await rows.evaluateAll((items) => items.map((item) => item.querySelector("a")?.getAttribute("href")));
-  if (!siteConfig.features.serviceSubpages) {
-    expect(hrefs).toEqual(["/servicios/desarrollo", "/servicios/desarrollo", "/servicios/desarrollo", "/servicios/excel", "/servicios/diseno", "/servicios/video", "/servicios/minecraft", "/servicios/discord"]);
-  }
+  expect(hrefs).toEqual(
+    homeServices.map((service) => {
+      const line = LINES.find((candidate) => candidate.id === service.line);
+      return service.subpage && isListed(service.subpage) ? service.subpage : line?.href;
+    }),
+  );
+  // Whatever is public, the first one is the page of the Development line (websites have no page of their own) and the fourth one the Excel line.
+  expect(hrefs[0]).toBe("/servicios/desarrollo");
+  expect(hrefs[3]).toBe("/servicios/excel");
   await rows.first().scrollIntoViewIfNeeded();
   const row = await rows.first().boundingBox();
   const link = await rows.first().getByRole("link").boundingBox();

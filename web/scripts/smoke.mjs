@@ -86,7 +86,11 @@ const confidentialTerms = (process.env.CONFIDENTIAL_TERMS ?? "")
   .filter(Boolean);
 const confidentialHits = new Set();
 let responsesSearched = 0;
-/** The scripts the pages load: a page drawn in the browser (the home page and its cards) carries its texts in them, and they are searched too. */
+/**
+ * The scripts and the stylesheets the pages load, searched too: a page drawn in the browser (the
+ * home page and its cards) carries its texts in its scripts, and the words inside the scenes are
+ * drawn by their stylesheets (`content: "…"`).
+ */
 const scriptsSeen = new Set();
 // Every picture of every page fetched: srcset, sizes, width, height and alt (src/lib/html-images.ts).
 const pictureProblems = new Set();
@@ -102,6 +106,7 @@ async function get(pathname, headers = {}) {
     picturesSeen += countImages(body);
     for (const problem of imageProblems(body)) pictureProblems.add(`${pathname} ${problem}`);
     for (const [, src] of body.matchAll(/<script[^>]*src="([^"]+)"/g)) if (src.startsWith("/_next/")) scriptsSeen.add(src);
+    for (const [, href] of body.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)) if (href.startsWith("/")) scriptsSeen.add(href);
     if (!optimizerSample) {
       const candidate = body.match(/<img\b[^>]*\bsrcset="([^"]+)"/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? "";
       if (candidate.startsWith("/_next/image?")) optimizerSample = decode(candidate);
@@ -914,7 +919,8 @@ for (const [what, query] of [
 
 // The terms themselves are never printed: this output ends up in logs and evidence files.
 if (confidentialTerms.length > 0) {
-  // What a page draws in the browser arrives in its scripts, not in its HTML: the same search, on each script once.
+  // What a page draws in the browser arrives in its scripts, and the words of its scenes in its stylesheets, not in
+  // its HTML: the same search, on each of those files once.
   for (const src of scriptsSeen) {
     const script = (await (await fetch(new URL(src, base))).text()).toLowerCase();
     responsesSearched += 1;

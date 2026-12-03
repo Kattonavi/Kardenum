@@ -13,8 +13,7 @@ import { expect, test } from "./helpers";
 // and on the right for the even ones. The title keeps the lines written with it at every width,
 // on a phone too, because its size follows the width of its column.
 //
-// The sub-pages keep, until they take the line screen (slice 8 of spec 014), the first screen of
-// spec 013 (RF-20 to RF-23): 55 % and 45 %, and a title that is 6.5 % of its column.
+// The sub-pages open with the screen of their line since slice 8 (spec 014, RF-71): the same rules.
 
 /** The words of the title, grouped by the line each one is drawn on. */
 async function titleLines(page: Page): Promise<string[][]> {
@@ -118,3 +117,21 @@ for (const { pathname, hero, textOnTheRight: onTheRight } of LINE_SCREENS) {
     });
   }
 }
+
+// Spec 014, decision 30: the scene goes beside the text from 1024 px. Between a tablet and that
+// width the text comes first and the scene under it, no wider than 640 px.
+test("between 768 and 1023 px the scene of a line screen goes under its text, no wider than 640 px", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "tablet widths, set by hand on the desktop project");
+  for (const width of [800, 1023]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const pathname of ["/servicios/discord", "/en/services/development", ...(isGenerated("/servicios/minecraft/plugins") ? ["/servicios/minecraft/plugins"] : [])]) {
+      await page.goto(pathname);
+      const title = page.getByRole("heading", { level: 1 });
+      const titleBox = await title.boundingBox();
+      const sceneBox = await page.locator("[data-scene]").boundingBox();
+      expect(sceneBox?.y ?? 0, `${pathname} at ${width} px: the scene is under the title`).toBeGreaterThan((titleBox?.y ?? 0) + (titleBox?.height ?? 0));
+      expect(sceneBox?.width ?? 0, `${pathname} at ${width} px: width of the scene`).toBeLessThanOrEqual(640);
+      expect(await title.evaluate((h1) => h1.scrollWidth - h1.clientWidth), `${pathname} at ${width} px: the title fits`).toBeLessThanOrEqual(0);
+    }
+  }
+});

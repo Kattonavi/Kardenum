@@ -16,3 +16,8 @@ Thumbs.db
 
 # Review captures (ui-qa): evidence stays local, the report is versioned in docs/revisiones
 .impeccable/review/
+
+# Round 5 handoff: the pictures of the cases. Work of third parties whose permission to show it is
+# still the founder's to confirm, and this repository is public. The site has its own copies of the
+# ones that are published (web/src/assets/cases).
+docs/handoff/ronda-5/piezas/

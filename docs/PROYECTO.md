@@ -78,7 +78,8 @@ re-negociar. El lanzamiento (paso 8) depende de datos del fundador, no del códi
 ## Infra y entrega
 - **Railway:** proyecto `kardenum`, entorno `production`, servicio `web` (raíz `/web`, healthcheck `/`, Railpack).
   `pnpm start` → `scripts/start.mjs` → `.next/standalone/server.js` en `0.0.0.0:$PORT`.
-- **GitHub:** `Kattonavi/Kardenum` (privado). Cada push a `main` que toque `web/**` despliega.
+- **GitHub:** `Kattonavi/Kardenum` (**público** según GitHub el 2026-12-03; este documento decía privado: lo que
+  se versiona aquí lo puede leer cualquiera). Cada push a `main` que toque `web/**` despliega.
 - **Dominio:** `kardenum.com` **(pendiente de compra)**, con Cloudflare delante.
 
 ## SEO

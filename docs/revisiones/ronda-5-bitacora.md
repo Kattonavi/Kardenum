@@ -15,7 +15,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 6 | Inicio completo; retiro del carrusel | **en producción** | `82ba54e`, `62c452b` | 171 unitarias · el inicio, 12.720 de 13.560 bytes · humo 1396 · navegador 1248 passed | 47196518170: en verde |
 | 7 | Casos, `features.portfolio` y "Trabajo reciente" | **en producción**, con dos casos de seis (decisión 37) | `2fa7d1c`, `580bda8` | 174 unitarias · el inicio, 13.082 de 13.560 bytes · humo 1489 · navegador 1334 passed | 47208257252: en verde, 5 min 40 s |
 | 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | **en producción** | `a6c13ea` | 174 unitarias · el inicio, 13.218 de 13.560 bytes · humo 1501 · navegador 1342 passed | 47214534198: en verde, 5 min 31 s |
-| 9 | Resto de páginas y `robots.ts` | pendiente | | | |
+| 9 | Resto de páginas y `robots.ts` | **en producción** | `cf3b222`, `12225c6` | 175 unitarias · el inicio, 13.225 de 13.560 bytes · humo 1501 · navegador 1344 passed | 47223052240: en verde, 5 min 31 s |
 | 10 | Revisiones del lote | pendiente | | | |
 
 ## Entorno de este computador
@@ -312,3 +312,19 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   página llegue antes de seguir el siguiente enlace (`scrollSettled`, en `e2e/helpers.ts`); el sitio no cambia.
   Después: 120 de 120 con 12 trabajadores. El push de la rebanada no había salido (se confirmó con `git status`:
   `main` un commit por delante de `origin/main`).
+- **Puerta de clon limpio de `12225c6`: en verde** (175 unitarias; el inicio, 13.225 de 13.560; humo 1501; navegador
+  1344 passed). **`verify-deploy` corto en verde** (corrida 47223052240).
+
+### Rebanada 10: revisiones del lote
+
+- Cinco revisores en paralelo sobre `12225c6`, cada uno con la spec y el código y sin la conclusión de quien
+  construyó: código y seguridad en `opus · high` (piso fijo); navegador, SEO técnico y diseño en `sonnet · medium`.
+  Detalle y disposición de cada hallazgo en `docs/revisiones/ronda-5-revisiones.md`. **0 Críticos, 1 Alto.**
+- **Aplicado:** el Alto de diseño (el proceso del inicio en celular como línea de tiempo vertical); los dos Medios
+  de código (destinos de fichas y filas probados con las subpáginas encendidas; "Cotizar por Discord" del inicio
+  lleva a donde lleva su página); y los Bajos de minutos (la guarda de términos confidenciales lee las hojas de
+  estilo; `minify` distingue comentarios de palabras; tres pruebas nuevas; dos sobrantes fuera).
+- **Hallazgo que cambia de peso:** el repositorio es público (GitHub) aunque `PROYECTO.md` decía privado, y el
+  paquete del fundador nombra al restaurante del caso reservado. Hecho: fuera del guion que agregué, `piezas/` a
+  `.gitignore`, `PROYECTO.md` corregido. Pendiente 97, del fundador.
+- El revisor de código se cortó en su límite de turnos sin informe: se reanudó pidiéndole solo el informe.

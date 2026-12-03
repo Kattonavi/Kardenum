@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { portfolioCases } from "@/content/cases";
 import { recentWork } from "@/content/cases/cards";
 import { serviceLines } from "@/content/service-lines";
@@ -190,4 +193,18 @@ test("the next project goes round the published cases and skips private ones", (
   assert.equal(nextCase(a, cases)?.id, "b");
   assert.equal(nextCase(b, cases)?.id, "a");
   assert.equal(nextCase(a, [cases[0] as PortfolioCase]), undefined);
+});
+
+// The home page has its own short list of covers (it is drawn in the browser and carries only the
+// pictures it shows): each one is a file of the registry of case pictures, imported from the same place.
+test("every cover of the recent work is a picture of the registry of the cases, the same file", () => {
+  const read = (file: string) => readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "components", "portfolio", file), "utf8");
+  const importsOf = (source: string) => new Set([...source.matchAll(/^import \w+ from "(@\/assets\/cases\/[^"]+)";$/gm)].map((match) => match[1]));
+  const covers = importsOf(read("recent-covers.ts"));
+  const registry = importsOf(read("case-images.ts"));
+  assert.equal(covers.size, recentWork.length);
+  for (const file of covers) assert.ok(registry.has(file), `${file} is in case-images.ts`);
+  // And each card names a cover that is in that short list.
+  const listed = read("recent-covers.ts");
+  for (const card of recentWork) assert.ok(listed.includes(`"${card.cover.image}":`), `${card.cover.image} is in recent-covers.ts`);
 });

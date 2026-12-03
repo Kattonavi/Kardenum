@@ -16,7 +16,7 @@ export type HomeChip = { readonly label: Localized<string>; readonly subpage?: A
  * page of the line (its hero.cta; content.test.ts checks they are the same). The English says
  * "month-end closing" where the brief said "monthly closing" (spec 014, decision 19).
  */
-export const homeLines: Record<ServiceLineId, { readonly title: Localized<string>; readonly text: Localized<string>; readonly quote: Localized<string>; readonly view: Localized<string>; readonly chips: readonly HomeChip[] }> = {
+export const homeLines: Record<ServiceLineId, { readonly title: Localized<string>; readonly text: Localized<string>; readonly quote: Localized<string>; /** A community line is quoted on Discord, like its page: its button leads there, not to the quote form. */ readonly community?: true; readonly view: Localized<string>; readonly chips: readonly HomeChip[] }> = {
   desarrollo: {
     title: { es: "Desarrollo web", en: "Web development" },
     text: {
@@ -83,6 +83,7 @@ export const homeLines: Record<ServiceLineId, { readonly title: Localized<string
       en: "Custom plugins, server and network setup, launchers and Tebex stores.",
     },
     quote: { es: "Cotizar por Discord", en: "Get a quote on Discord" },
+    community: true,
     view: { es: "Ver Minecraft", en: "View Minecraft" },
     chips: [
       { label: { es: "Plugins", en: "Plugins" }, subpage: "/servicios/minecraft/plugins" },
@@ -98,6 +99,7 @@ export const homeLines: Record<ServiceLineId, { readonly title: Localized<string
       en: "Custom bots, server setup, ticket systems and security.",
     },
     quote: { es: "Cotizar por Discord", en: "Get a quote on Discord" },
+    community: true,
     view: { es: "Ver Discord", en: "View Discord" },
     chips: [
       { label: { es: "Bots a la medida", en: "Custom bots" }, subpage: "/servicios/discord/bots" },

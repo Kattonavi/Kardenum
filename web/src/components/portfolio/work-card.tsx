@@ -15,7 +15,6 @@ type WorkCardProps = {
   viewLabel: string;
   /** Across the two columns, with the picture beside the text: on the left, or on the right. */
   wide?: "picture-first" | "text-first";
-  heading?: "h3";
 };
 
 /**
