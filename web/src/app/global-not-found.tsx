@@ -9,7 +9,6 @@ import { buttonClass } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
 import { TitleLines } from "@/components/ui/title-lines";
 import { getPageName } from "@/content/pages";
-import { serviceLines } from "@/content/service-lines";
 import { brand } from "@/lib/brand";
 import { type AppPathname, isBuilt, isListed, localizedPath } from "@/routes";
 import { archivo, jetbrainsMono } from "./fonts";
@@ -44,8 +43,11 @@ const destinations = (
   ] satisfies { pathname: AppPathname; name: string }[]
 ).filter((destination) => available(destination.pathname));
 
-const legalLinks = (
+/** The links of the footer, the ones of the footer of the site (site-footer.tsx; spec 014, RF-57). */
+const footerLinks = (
   [
+    { pathname: "/servicios", name: es.Footer.services },
+    { pathname: "/nosotros", name: es.Footer.about },
     { pathname: "/preguntas-frecuentes", name: es.Footer.faq },
     { pathname: "/legal/privacidad", name: es.Footer.privacy },
     { pathname: "/legal/terminos", name: es.Footer.terms },
@@ -73,7 +75,7 @@ export default function GlobalNotFound() {
                 <KardenumSymbol size={26} variant="negative" className="size-[1.375rem] @5xl:size-[1.625rem]" />
                 <span className="text-[0.9375rem] tracking-[0.16em] type-display whitespace-nowrap @5xl:text-lg @max-[22.5rem]:hidden">Kardenum</span>
               </Link>
-              <div className="flex items-center gap-2 @5xl:gap-7">
+              <div className="flex items-center gap-2 @5xl:gap-5 @6xl:gap-7">
                 {available("/servicios") ? (
                   <Link href={href("/servicios")} className={`${navLinkClass} @max-5xl:hidden`}>
                     {es.Nav.services}
@@ -82,6 +84,11 @@ export default function GlobalNotFound() {
                 {available("/nosotros") ? (
                   <Link href={href("/nosotros")} className={`${navLinkClass} @max-5xl:hidden`}>
                     {es.Nav.about}
+                  </Link>
+                ) : null}
+                {available("/contacto") ? (
+                  <Link href={href("/contacto")} className={`${navLinkClass} @max-5xl:hidden`}>
+                    {es.Nav.contact}
                   </Link>
                 ) : null}
                 {/* This page is in Spanish; the English option leads to the English home page. */}
@@ -107,7 +114,7 @@ export default function GlobalNotFound() {
                     href={href("/contacto")}
                     className="nav-quote"
                   >
-                    {es.Nav.quote}
+                    {es.Nav.quoteProject}
                   </Link>
                 ) : null}
               </div>
@@ -165,38 +172,22 @@ export default function GlobalNotFound() {
 
         <footer>
           <Container>
-            <div className="flex flex-col gap-5 border-t border-line pt-7 pb-10">
-              <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-                <span className="inline-flex items-center gap-2.5">
-                  <KardenumSymbol size={18} variant="negative" />
-                  <span className="text-sm tracking-[0.16em] type-display">Kardenum</span>
-                </span>
-                <nav aria-label={es.Footer.linesLabel}>
-                  <ul className="label-row">
-                    {serviceLines
-                      .filter((line) => available(line.pathname))
-                      .map((line) => (
-                        <li key={line.id}>
-                          <Link href={href(line.pathname)} className="quiet-link">
-                            {line.shortName.es}
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                </nav>
-                <div className="label-row">
-                  {legalLinks.length > 0 ? (
-                    <nav aria-label={es.Footer.legalLabel} className="flex flex-wrap gap-x-5.5">
-                      {legalLinks.map((link) => (
-                        <Link key={link.pathname} href={href(link.pathname)} className="quiet-link">
-                          {link.name}
-                        </Link>
-                      ))}
-                    </nav>
-                  ) : null}
-                  <span>© {YEAR} Kardenum</span>
-                </div>
-              </div>
+            <div className="footer-row">
+              <span className="inline-flex items-center gap-2.5">
+                <KardenumSymbol size={18} variant="negative" />
+                <span className="text-sm tracking-[0.16em] type-display">Kardenum</span>
+              </span>
+              <nav aria-label={es.Footer.label}>
+                {footerLinks.map((link) => (
+                  <Link key={link.pathname} href={href(link.pathname)}>
+                    {link.name}
+                  </Link>
+                ))}
+                <a href="#top" className="gap-2 arrow-after after:-rotate-45">
+                  {es.Footer.top}
+                </a>
+              </nav>
+              <span>© {YEAR} Kardenum</span>
             </div>
           </Container>
         </footer>

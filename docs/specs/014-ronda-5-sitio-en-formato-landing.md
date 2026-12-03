@@ -187,7 +187,9 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     movimiento reducido. Es la misma técnica de `scene.tsx` (decisiones 11 y 20 de la spec 012), hecha por un
     programa. Lo que se publica no lleva estilos en línea y los archivos generados no se editan a mano: una prueba
     falla si no son los que dan las fuentes. Por qué: las escenas nuevas tienen entre 75 y 177 cajas cada una; como
-    esqueleto, las seis en sus dos composiciones suman 1.664 bytes al documento (medido), y escritas a mano serían
+    esqueleto, las seis en sus dos composiciones suman unos 1.600 bytes al HTML del inicio (medido en la rebanada 6;
+    la cifra de 1.664 que se anotó en la rebanada 4 no contaba la segunda copia, la de los datos de la página, que
+    costaba otros 480 hasta la decisión 34), y escritas a mano serían
     unas 2.400 líneas de hoja de estilos que nadie podría comparar con la maqueta.
 19. **El inglés de Excel dice "month-end closing"** donde el paquete decía "monthly closing": una prueba del sitio
     impide la palabra "monthly" en inglés (regla de no hablar de mensualidades) y se prefirió cambiar la palabra antes
@@ -242,6 +244,43 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
 33. **Las secciones de una página de línea alternan Piedra y Tinta contando desde el final**, para que la última
     sea siempre clara: después viene el cierre, que es Tinta. "Cómo trabajamos" lleva ahí su título completo con
     la etiqueta "Proceso", como en el inicio.
+34. **El cuerpo del inicio es un componente de cliente** (`home-main.tsx`, rebanada 6), sin estado ni efectos. Por
+    qué: Next escribe cada componente de servidor dos veces en el documento (el HTML y los datos con que el
+    navegador rehace la página). Con el inicio nuevo entero como componentes de servidor el documento pesaba
+    17.891 bytes en gzip, contra el tope de 13.560 de RF-8; como componente de cliente viaja una sola vez, como
+    HTML, y sus textos llegan con su código, en un archivo aparte que no frena el primer pintado: 12.705 bytes.
+    Sin JavaScript la página es la misma (el servidor la escribe entera; hay prueba). Consecuencias: (a) los
+    textos del inicio y las descripciones de las escenas viven en `src/content` (`homeTexts`, `scenes.ts`) y no
+    en los mensajes de la interfaz, que no llegan al navegador; (b) `Scene`, `MotionToggle` y `LineScreen` no leen
+    mensajes; (c) el JavaScript del inicio lleva esos textos en los dos idiomas. Choca con la letra de dos reglas
+    ("componentes de servidor por defecto" y "los componentes de cliente reciben sus textos como props") y
+    cumple su razón: pasar los textos como props los habría vuelto a meter en el documento. Alternativa
+    descartada: recortar texto o escenas del inicio hasta caber, que es cambiar lo que el brief pide mostrar.
+    La cabecera, el pie y el cierre siguen en el servidor (unos 2.900 bytes de datos): son la reserva para
+    "Trabajo reciente".
+35. **La hoja de las seis escenas se enlaza desde el cuerpo, después de la primera pantalla** (inicio y
+    `/servicios`; componente `ScenesSheet`). Son 17 KB que enlazados en la cabecera frenan el primer pintado de
+    toda la página; desde el cuerpo solo frenan lo que viene después. El compilador de escenas la escribe sin
+    comentarios ni espacios en `public/scenes/all.<hash>.css` (el nombre sale del contenido, así que se sirve con
+    caché permanente) y deja en `boxes.generated.css`, dentro de la hoja de todas las páginas, el lugar de cada
+    dibujo: su proporción en cada composición y `content-visibility: hidden` hasta que llega su hoja. Así nada
+    se mueve cuando llega (hay prueba: la página mide lo mismo con la hoja y sin ella). El aspecto del control
+    de pausa pasó a la hoja de todas las páginas, para que nunca se vea sin vestir. Límite conocido: el
+    Lighthouse simulado trata igual una hoja del cuerpo que una de la cabecera, así que su número no cambia
+    (0,96 en local antes y después); la mejora es para el navegador real. Las páginas con una sola escena
+    siguen importando la hoja de su línea (3 a 4 KB, y su escena está en la primera pantalla).
+36. **Decisiones menores del inicio, la cabecera y el pie** (rebanada 6): (a) las flechas de "Desliza para
+    explorar" y "Volver al inicio" se dibujan con CSS (la flecha de los botones, girada): "↓" y "↑" solo están en
+    el archivo extendido de la fuente; (b) el ancla de cada pantalla de línea es el último tramo de la dirección
+    de su línea en el idioma de la página (`#diseno`, `#design`), la misma de la página de preguntas; (c) una
+    ficha lleva a su subpágina si es pública y, si no, a `<página de la línea>#servicios`; (d) la lista de
+    canales del cierre se llama "¿Prefieres conversar primero?" para el lector de pantalla (la maqueta no la
+    nombra) y un canal sin activar no lleva la flecha de enlace; (e) el cierre en dos columnas es el de todo el
+    sitio (un solo cierre, decisión 8 de la spec 012), con sus variantes de siempre (orden de canales, franja de
+    comunidad, correo escrito, nota de pendientes, enlace a preguntas); (f) el pie ya no lista las líneas (las
+    lista Servicios, a un enlace) y conserva los avisos de marca de Excel, Minecraft y Discord en sus páginas;
+    (g) los bloques del inicio no entran con movimiento al bajar: el movimiento lo llevan las escenas; (h) la
+    portada mide una pantalla menos la cabecera, hasta 832 px, para que el índice de líneas quede a la vista.
 
 ## Fuera de alcance
 

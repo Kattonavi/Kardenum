@@ -1,4 +1,6 @@
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { pauseLabel } from "@/content/scenes";
+import { isAppLocale } from "@/i18n/locales";
 
 /**
  * The control that pauses the movement of every scene on the page (spec 012, RF-15; WCAG 2.2.2:
@@ -9,13 +11,13 @@ import { useTranslations } from "next-intl";
  * The label stays the same in both states, so the name a screen reader says is the text on screen.
  */
 export function MotionToggle({ className }: { className?: string }) {
-  const t = useTranslations("Scenes");
+  const locale = useLocale();
 
   return (
     <label className={`motion-toggle${className ? ` ${className}` : ""}`}>
       <input type="checkbox" />
       <span aria-hidden="true" className="motion-toggle-mark" />
-      {t("pause")}
+      {pauseLabel[isAppLocale(locale) ? locale : "es"]}
     </label>
   );
 }

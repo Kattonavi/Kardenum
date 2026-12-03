@@ -75,7 +75,7 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
               <span className="wordmark">Kardenum</span>
             </AppLink>
 
-            <div className="flex items-center gap-2 @5xl:gap-7">
+            <div className="flex items-center gap-2 @5xl:gap-5 @6xl:gap-7">
               <div className="hidden @5xl:block">
                 <ServicesMenu label={nav("services")} lines={lines} allServicesLabel={nav("allServices")} unsureLabel={nav("unsure")} />
               </div>
@@ -87,13 +87,16 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
               <NavLink href="/nosotros" className={`${navLinkClass} @max-5xl:hidden`}>
                 {nav("about")}
               </NavLink>
+              <NavLink href="/contacto" className={`${navLinkClass} @max-5xl:hidden`}>
+                {nav("contact")}
+              </NavLink>
               {/* Below 22.5rem (360 px) there is no room for it next to the logo: the language choice stays inside the menu. */}
               <div className="@max-[22.5rem]:hidden">
                 <LocaleSwitcher locale={locale} label={language("label")} names={languageNames} variant="compact" entries={entries} />
               </div>
               {/* Filled in bronze on every page (spec 013, RF-10); the look itself marks the Contact page. */}
               <NavLink href="/contacto" className="nav-quote @max-5xl:hidden" currentClassName="" idleClassName="">
-                {nav("quote")}
+                {nav("quoteProject")}
               </NavLink>
               {/* The menu hides its own control in the full header; its dialog must never be inside a hidden element. */}
               <MobileMenu

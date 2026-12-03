@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buttonClass } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
 import { WrittenTitle } from "@/components/ui/title-lines";
-import { processSteps } from "@/content/home";
+import { homeTexts, processSteps } from "@/content/home";
 import { linePages } from "@/content/lines";
 import { getPageName } from "@/content/pages";
 import { serviceLines } from "@/content/service-lines";
@@ -51,11 +51,7 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
 
   const line = getLine(id);
   const page = linePages[id];
-  const [sections, cta, home] = await Promise.all([
-    getTranslations({ locale, namespace: "Sections" }),
-    getTranslations({ locale, namespace: "ContactCta" }),
-    getTranslations({ locale, namespace: "Home" }),
-  ]);
+  const [sections, cta] = await Promise.all([getTranslations({ locale, namespace: "Sections" }), getTranslations({ locale, namespace: "ContactCta" })]);
   const community = page.kind === "community";
   const contactAnchor = `#${cta("id")}`;
   // On community lines the main button goes straight to Discord once the invitation exists.
@@ -112,7 +108,7 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
       </SplitSection>
     ) : null,
     // The questions of the line live on the questions page (spec 012, RF-43): the closing band links to its group.
-    <StepsSection key="process" variant="band" label={home("processLabel")} title={home("processTitle")} titleId="process-title" steps={steps} />,
+    <StepsSection key="process" variant="band" label={homeTexts.processLabel[locale]} title={homeTexts.processTitle[locale]} titleId="process-title" steps={steps} />,
   ].filter(Boolean);
 
   return (

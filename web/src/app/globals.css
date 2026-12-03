@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The place of each scene before the sheet that draws it arrives (generated: scripts/build-scenes.mjs). */
+@import "./scenes/boxes.generated.css";
 
 /*
  * The styles of the scenes (./scenes.css and ./scenes) are not imported here: the
@@ -336,9 +338,26 @@
   }
 }
 
+/* The arrow of "Desliza para explorar" nods, for visitors who did not ask for reduced motion; the pause control of the page stops it. */
+@keyframes cue {
+  50% {
+    translate: 0 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-scroll::after {
+    animation: cue 1.8s ease-in-out infinite;
+  }
+
+  body:has(.motion-toggle > input:checked) .home-scroll::after {
+    animation: none;
+  }
+}
+
 /*
  * A band of the page far below the first screen is not laid out or painted until the visitor
- * comes near it (content-visibility: auto). The home page uses it for what follows the carousel.
+ * comes near it (content-visibility: auto). The home page uses it for everything under its first screen.
  *
  * Why: the first layout of the home page was one long task (310 ms with the CPU slowed 6x, against
  * 215 ms on a line page), and Lighthouse counted it as blocking time on the CI runner (TBT of 86 to
@@ -426,10 +445,6 @@
   line-height: 1;
 }
 
-@utility title-hero {
-  @apply max-w-[68.75rem] title-page;
-}
-
 @utility title-closing {
   @apply max-w-[56.25rem] type-title;
   font-size: clamp(2.25rem, 1.479rem + 4.19vw, 5.25rem);
@@ -471,11 +486,6 @@
   @apply text-[clamp(1rem,0.918rem+0.337vw,1.1875rem)] leading-[1.55] text-(--muted-text);
 }
 
-/* A centred column: the first screen of the home page and the closing band. */
-@utility centred-stack {
-  @apply flex flex-col items-center gap-6.5 text-center;
-}
-
 /* Numbering in the accent of the surface (roman numeral of a line, number of a step). */
 @utility numeral {
   @apply font-mono text-xs tracking-[0.14em] text-(--accent-text);
@@ -497,11 +507,6 @@
 
 @utility line-card-body {
   @apply flex flex-1 flex-col gap-2.5 px-5.5 pt-5 pb-6;
-}
-
-/* A link that is only text in the label face (footer, the link to the questions). */
-@utility quiet-link {
-  @apply inline-flex min-h-11 min-w-11 items-center transition-colors duration-150 hover:text-stone;
 }
 
 @utility label-row {
@@ -744,35 +749,164 @@
   @apply max-w-[44rem] pb-6 leading-[1.6] text-(--muted-text);
 }
 
-/* Home page: a line with its scene on one side and its text on the other; a step of the process. */
-@utility feature-row {
-  @apply flex flex-wrap items-center gap-6 md:gap-14;
+/*
+ * Home page of round 5 (spec 014, RF-50 to RF-56; docs/handoff/ronda-5/maquetas). Each look has a
+ * name: the home page is the longest document of the site and it has to fit in the first TCP flight.
+ */
+
+/* The first screen: only the title, in two lines, and a paragraph, centred. */
+@utility home-hero {
+  @apply relative flex flex-col justify-center pt-14 pb-24 text-center lg:pt-20 lg:pb-48;
+  /* A screen, less the header, to a limit: the index at its foot stays on the first screen. */
+  min-height: min(100svh - 6rem, 52rem);
 }
 
-@utility feature-scene {
-  @apply min-w-0 flex-[1.5_1_30rem];
+/* 24 and 60 px on a phone, 54 and 148 px on a wide window. The second line is the accent. */
+@utility home-title {
+  @apply flex flex-col items-center gap-1 type-title;
+
+  & > :first-child {
+    @apply text-mist;
+    font-size: clamp(1.5rem, 0.804rem + 2.857vw, 3.375rem);
+    line-height: 1.05;
+  }
+
+  & > :last-child {
+    @apply text-bronze;
+    font-size: clamp(3.75rem, 1.707rem + 8.381vw, 9.25rem);
+    line-height: 0.95;
+  }
 }
 
-@utility feature-text {
-  @apply flex min-w-0 flex-[1_1_20rem] flex-col gap-4;
+/* "Desliza para explorar", with an arrow that points down (the arrow of the buttons, turned). */
+@utility home-scroll {
+  @apply absolute bottom-6 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2.5 text-[0.8125rem] whitespace-nowrap text-(--muted-text) arrow-after transition-colors duration-150 after:rotate-135 hover:text-stone lg:bottom-24;
 }
 
-@utility process-step {
-  @apply flex flex-col gap-3.5 border-t-2 border-ink pt-6.5;
+/* The six lines at the foot of the first screen, on a wide window: numeral and name, each one a link to its screen. */
+@utility home-index {
+  @apply absolute inset-x-0 bottom-0 max-lg:hidden;
+
+  & ul {
+    @apply grid grid-cols-6 gap-4 border-t border-soot;
+  }
+
+  & a {
+    @apply flex min-h-17 items-baseline gap-3 pt-5.5 text-[0.9375rem] transition-colors duration-150 hover:text-(--accent-text);
+  }
+
+  & span {
+    @apply font-mono text-xs text-bronze;
+  }
+}
+
+/* "Qué podemos hacer por tu proyecto": the studio on the left, staying in place while the list of services goes by. */
+@utility home-studio {
+  @apply grid gap-12 py-18 lg:grid-cols-[0.8fr_1.2fr] lg:gap-22 lg:py-30;
+
+  & > :first-child {
+    @apply flex flex-col items-start gap-6 lg:sticky lg:top-10 lg:self-start;
+  }
+}
+
+/* A service of that list: its number, its name over what it is, and the arrow. The whole row is the link. */
+@utility service-row {
+  @apply grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-(--hairline) py-6 arrow-after transition-colors duration-150 hover:text-(--accent-text) lg:grid-cols-[4rem_minmax(0,1fr)_auto] lg:py-7;
+
+  & > :first-child {
+    @apply text-(--accent-text);
+  }
+
+  & > :nth-child(2) {
+    @apply flex flex-col gap-2;
+  }
+
+  & p {
+    @apply leading-[1.55] text-(--muted-text);
+  }
+}
+
+/* "Cómo trabajamos": four steps, each under a bronze square and the line that joins it to the next. */
+@utility home-steps {
+  @apply grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8;
+
+  & > li {
+    @apply flex flex-col gap-3;
+  }
+
+  & > li::before {
+    content: "";
+    @apply mb-4 h-2.5;
+    background:
+      linear-gradient(var(--color-bronze) 0 0) left / 0.625rem 100% no-repeat,
+      linear-gradient(var(--hairline) 0 0) 1.375rem 50% / calc(100% - 1.375rem) 1px no-repeat;
+  }
+
+  & p {
+    @apply leading-[1.55] text-(--muted-text);
+  }
+}
+
+/* The questions of the home page, in two columns on a wide window, with the quiet rule of their surface. */
+@utility faq-grid {
+  @apply grid gap-x-14 lg:grid-cols-2;
+
+  & > details {
+    @apply border-t border-b-0 border-(--hairline);
+  }
+}
+
+/* The closing band: the title and a sentence on one side; a sentence, the quote button and the three channels on the other. */
+@utility closing {
+  @apply grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-22 lg:pt-30 lg:pb-24;
+
+  & > div {
+    @apply flex flex-col items-start gap-6;
+  }
+}
+
+/* The channels of the closing band: the name of each one over its link. */
+@utility closing-channels {
+  @apply flex flex-col gap-3.5 self-stretch border-t border-(--hairline) pt-6;
+
+  & li {
+    @apply flex flex-col items-start gap-0.5;
+  }
+
+  & li > :first-child {
+    @apply font-mono text-[0.6875rem] tracking-[0.14em] text-[#8f8e88] uppercase;
+  }
+
+  & li > :last-child {
+    @apply inline-flex min-h-11 items-center gap-2 text-[1.0625rem] font-medium;
+  }
+
+  /* The arrow says "this leads somewhere": a channel that is not open yet has none. */
+  & li > a {
+    @apply arrow-after transition-colors duration-150 hover:text-(--accent-text);
+  }
+}
+
+/* Footer: one row of quiet links. */
+@utility footer-row {
+  @apply flex flex-col gap-x-6 gap-y-3 border-t border-(--hairline) pt-7 pb-10 lg:flex-row lg:items-center lg:justify-between;
+
+  & nav {
+    @apply flex flex-wrap gap-x-6.5 text-sm text-(--muted-text);
+  }
+
+  & nav a {
+    @apply inline-flex min-h-11 min-w-11 items-center transition-colors duration-150 hover:text-stone;
+  }
+
+  & > :last-child {
+    @apply text-[0.8125rem] text-[#8f8e88];
+  }
 }
 
 /* Small label of a card or an option, in the label face, without the square. */
 @utility kicker {
   @apply font-mono text-xs tracking-[0.14em] text-(--muted-text) uppercase;
-}
-
-/* Guessed heights of the two bands of the home page that are drawn later (band-later), by width. */
-@utility band-lines {
-  @apply [--band-size:171rem] sm:[--band-size:205rem] md:[--band-size:145rem] lg:[--band-size:97rem] xl:[--band-size:107.5rem] min-[88rem]:[--band-size:110rem];
-}
-
-@utility band-process {
-  @apply [--band-size:56rem] sm:[--band-size:38rem] lg:[--band-size:31.5rem];
 }
 
 /* Labels, numbering and data: JetBrains Mono, uppercase, wide tracking. */
@@ -782,6 +916,75 @@
   line-height: 1.5;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+/*
+ * The control that pauses the scenes of a page. Its look is here, in the sheet every page loads,
+ * and not with the scenes: the sheet of the six scenes lands after the first screen, and a control
+ * must never be seen undressed. The rule that stops the movement stays with the scenes (scenes.css).
+ */
+@layer components {
+  /* ---------- The control that pauses the movement of the page (WCAG 2.2.2, RF-15) ---------- */
+  .motion-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    /* The quiet rule of its surface: on a light line screen a graphite border would not reach 3:1. */
+    border: 1px solid var(--button-rule, var(--color-graphite));
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 150ms;
+  }
+
+  .motion-toggle:hover {
+    border-color: var(--accent-text);
+  }
+
+  /* The native checkbox covers the button and stays invisible: it keeps its keyboard and its name. */
+  .motion-toggle > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .motion-toggle:has(> input:focus-visible) {
+    outline: 2px solid var(--focus-ring, var(--color-bronze));
+    outline-offset: 2px;
+  }
+
+  /* A square that fills when the movement is paused: the mark of a native checkbox, in the brand's shape. */
+  .motion-toggle-mark {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+  }
+
+  .motion-toggle:has(> input:checked) {
+    border-color: var(--color-bronze);
+  }
+
+  .motion-toggle:has(> input:checked) > .motion-toggle-mark {
+    border-color: var(--color-bronze);
+    background: var(--color-bronze);
+  }
+
+  /* Only where there is something to pause. */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-toggle {
+      display: none;
+    }
+  }
 }
 
 @layer base {

@@ -24,7 +24,7 @@
   }
 
   /*
-   * Framed (a card, the carousel): a 16:10 box in the colour of the line, the drawing fitted to
+   * Framed (a card): a 16:10 box in the colour of the line, the drawing fitted to
    * its height and centred. The wide layout always: a frame is a small window on the drawing.
    */
   .scene-frame {
@@ -81,75 +81,24 @@
     font-family: var(--font-sans);
     line-height: 1.3;
     /* Text inside a scene is part of the drawing: it must not be selected. */
+    -webkit-user-select: none;
     user-select: none;
+  }
+
+  /*
+   * A drawing shows once its sheet is here. Until then it keeps its box and shows nothing
+   * (src/app/scenes/boxes.generated.css, in the sheet every page loads): the sheet of the six
+   * scenes is linked after the first screen of its page, and it can land after the page is on screen.
+   */
+  .scene .sv,
+  .scene-frame .sv {
+    content-visibility: visible;
   }
 
   /* A compiled drawing is made of bare <i> boxes, each one a block unless its own rule says otherwise. */
   .sv :where(i) {
     display: block;
     font-style: normal;
-  }
-
-  /* ---------- The control that pauses the movement of the page (WCAG 2.2.2, RF-15) ---------- */
-  .motion-toggle {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    /* The quiet rule of its surface: on a light line screen a graphite border would not reach 3:1. */
-    border: 1px solid var(--button-rule, var(--color-graphite));
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: border-color 150ms;
-  }
-
-  .motion-toggle:hover {
-    border-color: var(--accent-text);
-  }
-
-  /* The native checkbox covers the button and stays invisible: it keeps its keyboard and its name. */
-  .motion-toggle > input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .motion-toggle:has(> input:focus-visible) {
-    outline: 2px solid var(--focus-ring, var(--color-bronze));
-    outline-offset: 2px;
-  }
-
-  /* A square that fills when the movement is paused: the mark of a native checkbox, in the brand's shape. */
-  .motion-toggle-mark {
-    width: 0.75rem;
-    height: 0.75rem;
-    flex-shrink: 0;
-    border: 1px solid currentColor;
-  }
-
-  .motion-toggle:has(> input:checked) {
-    border-color: var(--color-bronze);
-  }
-
-  .motion-toggle:has(> input:checked) > .motion-toggle-mark {
-    border-color: var(--color-bronze);
-    background: var(--color-bronze);
-  }
-
-  /* Only where there is something to pause. */
-  @media (prefers-reduced-motion: reduce) {
-    .motion-toggle {
-      display: none;
-    }
   }
 }
 

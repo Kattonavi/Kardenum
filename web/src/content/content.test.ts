@@ -3,10 +3,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { homeFaqs, processSteps } from "@/content/home";
+import { homeFaqIds, homeFaqs, homeLines, homeServices, homeTexts, processSteps } from "@/content/home";
 import { linePages } from "@/content/lines";
 import { getPageMeta, getPageName, hasPageMeta } from "@/content/pages";
-import { serviceLines } from "@/content/service-lines";
+import { sceneLabels } from "@/content/scenes";
+import { lineAnchor, serviceLines } from "@/content/service-lines";
 import { subpages } from "@/content/subpages";
 import { type AppLocale, locales } from "@/i18n/locales";
 import { MAX_OG_LINE_LENGTH } from "@/lib/seo/metadata";
@@ -142,6 +143,41 @@ test("the home page has the seven approved questions and four process steps", ()
   assert.equal(homeFaqs.length, 7);
   assert.equal(new Set(homeFaqs.map((faq) => faq.id)).size, 7);
   assert.deepEqual(processSteps.map((step) => step.number), ["01", "02", "03", "04"]);
+});
+
+// Spec 014, RF-52 to RF-55: what the home page of round 5 shows, and where it leads.
+test("the home page has a screen for each of the six lines, eight services and four of the general questions", () => {
+  assert.deepEqual(Object.keys(homeLines), serviceLines.map((line) => line.id));
+  for (const line of serviceLines) {
+    const screen = homeLines[line.id];
+    // Three or four chips, the ones of the brief: a row or two under the sentence.
+    assert.ok(screen.chips.length === 3 || screen.chips.length === 4, `${line.id}: ${screen.chips.length} chips`);
+    // The button of the screen says what the main button of the page of the line says.
+    assert.deepEqual(screen.quote, linePages[line.id].hero.cta, `${line.id}: the quote button`);
+    // A chip with a page of its own leads to a page of its line.
+    for (const chip of screen.chips) if (chip.subpage) assert.ok(chip.subpage.startsWith(`${line.pathname}/`), `${line.id}: ${chip.subpage}`);
+    assert.ok(sceneLabels[line.id].es && sceneLabels[line.id].en, `${line.id}: the description of its scene`);
+  }
+  assert.equal(homeServices.length, 8);
+  // Every line has at least one service in the list, and a service with a page of its own belongs to its line.
+  assert.deepEqual([...new Set(homeServices.map((service) => service.line))], serviceLines.map((line) => line.id));
+  for (const service of homeServices) {
+    const line = serviceLines.find((candidate) => candidate.id === service.line);
+    if (service.subpage) assert.ok(service.subpage.startsWith(`${line?.pathname}/`), service.subpage);
+  }
+  assert.deepEqual(homeFaqIds, ["que-necesito", "mejorar-sitio", "software-a-la-medida", "garantia"]);
+  for (const id of homeFaqIds) assert.ok(homeFaqs.some((faq) => faq.id === id), `${id} is one of the general questions`);
+});
+
+// The home page is drawn by a client component, which cannot read the interface messages: the two
+// anchors it needs are written again in its content, and they must be the ones the pages use.
+test("the anchors the home page links to are the ones of the pages", () => {
+  const messages = (locale: AppLocale) => JSON.parse(readFileSync(path.join(webDir, "messages", `${locale}.json`), "utf8")) as { Sections: { servicesId: string }; ContactPage: { quoteId: string } };
+  const [es, en] = [messages("es"), messages("en")];
+  assert.deepEqual(homeTexts.servicesId, { es: es.Sections.servicesId, en: en.Sections.servicesId });
+  assert.deepEqual(homeTexts.quoteId, { es: es.ContactPage.quoteId, en: en.ContactPage.quoteId });
+  assert.deepEqual(serviceLines.map((line) => lineAnchor(line, "es")), ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"]);
+  assert.deepEqual(serviceLines.map((line) => lineAnchor(line, "en")), ["development", "excel", "design", "video", "minecraft", "discord"]);
 });
 
 test("every built page has a title and a description in both languages", () => {

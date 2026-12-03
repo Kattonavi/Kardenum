@@ -10,15 +10,20 @@ import { expect, test } from "./helpers";
 
 const TOTAL = faqGroups.reduce((count, group) => count + group.items.length, 0);
 
-test("the footer has the brand, the six lines, the questions, the legal pages and the year", async ({ page }) => {
+// Spec 014, RF-57: one row of links. The lines are no longer listed in the footer: the services page lists them.
+test("the footer has the brand, one row of links with the questions and the legal pages, the way back up and the year", async ({ page }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByText("Kardenum", { exact: true })).toBeVisible();
-  await expect(footer.getByRole("navigation", { name: "Líneas de servicio" }).getByRole("link")).toHaveText(["Desarrollo", "Excel", "Diseño", "Video", "Minecraft", "Discord"]);
-  await expect(footer.getByRole("navigation", { name: "Legal" }).getByRole("link")).toHaveText(["Preguntas frecuentes", "Privacidad", "Términos"]);
+  const links = footer.getByRole("navigation", { name: "Pie de página" }).getByRole("link");
+  await expect(links).toHaveText(["Servicios", "Nosotros", "Preguntas frecuentes", "Privacidad", "Términos", "Volver al inicio"]);
+  expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")))).toEqual(["/servicios", "/nosotros", "/preguntas-frecuentes", "/legal/privacidad", "/legal/terminos", "#top"]);
   await expect(footer.getByText(`© ${new Date().getFullYear()} Kardenum`)).toBeVisible();
-  // The lines are separated by space alone: a wrapped row cannot leave a separator hanging.
-  await expect(footer.getByRole("navigation", { name: "Líneas de servicio" })).not.toContainText("·");
+  // The links are separated by space alone: a wrapped row cannot leave a separator hanging.
+  await expect(footer.getByRole("navigation", { name: "Pie de página" })).not.toContainText("·");
+  // "Volver al inicio" goes to the top of the page it is on.
+  await links.last().click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   // The home page is not about Minecraft: no trademark notice (spec 008).
   await expect(footer).not.toContainText("Mojang");
   for (const link of await footer.getByRole("link").all()) {
@@ -133,12 +138,12 @@ test("the pages of the lines no longer show their questions", async ({ page }) =
 });
 
 // The 404 page has its own footer (it replaces the layout): it follows the footer of the site.
-test("the footer of the 404 page leads to the questions page too, with the lines unseparated", async ({ page }) => {
+test("the footer of the 404 page leads to the questions page too, with the same row of links", async ({ page }) => {
   await page.goto("/pagina-que-no-existe");
   const footer = page.getByRole("contentinfo");
-  await expect(footer.getByRole("navigation", { name: "Legal" }).getByRole("link")).toHaveText(["Preguntas frecuentes", "Privacidad", "Términos"]);
+  await expect(footer.getByRole("navigation", { name: "Pie de página" }).getByRole("link")).toHaveText(["Servicios", "Nosotros", "Preguntas frecuentes", "Privacidad", "Términos", "Volver al inicio"]);
   await expect(footer.getByRole("link", { name: "Preguntas frecuentes" })).toHaveAttribute("href", "/preguntas-frecuentes");
-  await expect(footer.getByRole("navigation", { name: "Líneas de servicio" })).not.toContainText("·");
+  await expect(footer.getByRole("navigation", { name: "Pie de página" })).not.toContainText("·");
   for (const link of await footer.getByRole("link").all()) {
     expect((await link.boundingBox())?.height ?? 0, await link.innerText()).toBeGreaterThanOrEqual(44);
   }

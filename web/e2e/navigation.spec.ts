@@ -164,7 +164,7 @@ test.describe("where you are", () => {
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
   });
 
-  test("spec 013, RF-10 and RF-11: Cotizar is filled in bronze on every page, and marked on the Contact page", async ({ page }) => {
+  test("spec 013, RF-10 and RF-11; spec 014, RF-57: Cotizar proyecto is filled in bronze on every page, and marked on the Contact page", async ({ page }) => {
     const BRONZE = "rgb(184, 146, 58)";
     const INK = "rgb(17, 17, 16)";
     const STONE = "rgb(244, 244, 241)";
@@ -179,13 +179,13 @@ test.describe("where you are", () => {
 
     for (const pathname of ["/", "/servicios/minecraft", "/nosotros", "/preguntas-frecuentes", "/no-existe"]) {
       await page.goto(pathname);
-      expect(await look("Cotizar"), pathname).toEqual({ fill: BRONZE, text: INK, border: BRONZE, weight: "600" });
+      expect(await look("Cotizar proyecto"), pathname).toEqual({ fill: BRONZE, text: INK, border: BRONZE, weight: "600" });
     }
 
     // On the Contact page the fill stays and a stone border says "you are here".
     await page.goto("/contacto");
-    expect(await look("Cotizar")).toEqual({ fill: BRONZE, text: INK, border: STONE, weight: "600" });
-    await expect(page.getByRole("banner").getByRole("link", { name: "Cotizar", exact: true })).toHaveAttribute("aria-current", "page");
+    expect(await look("Cotizar proyecto")).toEqual({ fill: BRONZE, text: INK, border: STONE, weight: "600" });
+    await expect(page.getByRole("banner").getByRole("link", { name: "Cotizar proyecto", exact: true })).toHaveAttribute("aria-current", "page");
   });
 
   test("inner pages show the path from the home page", async ({ page }) => {
@@ -245,16 +245,17 @@ test("before its script runs the header already leads somewhere; then it becomes
   }
 });
 
-test("the footer is a navigation too: the six lines are links", async ({ page }) => {
+test("the footer is a navigation too: one row of links, in each language", async ({ page }) => {
   await page.goto("/nosotros");
-  const lines = page.getByRole("contentinfo").getByRole("navigation", { name: "Líneas de servicio" }).getByRole("link");
-  await expect(lines).toHaveText(["Desarrollo", "Excel", "Diseño", "Video", "Minecraft", "Discord"]);
-  await expect(lines.nth(4)).toHaveAttribute("href", "/servicios/minecraft");
+  const links = page.getByRole("contentinfo").getByRole("navigation", { name: "Pie de página" }).getByRole("link");
+  await expect(links.first()).toHaveAttribute("href", "/servicios");
   // The navigation for when the menu cannot open stays out of the way otherwise.
   await expect(page.getByRole("contentinfo").getByRole("navigation", { name: "Principal" })).toBeHidden();
+  await links.first().click();
+  await expect(page).toHaveURL(/\/servicios$/);
 
   await page.goto("/en/about");
-  await expect(page.getByRole("contentinfo").getByRole("navigation", { name: "Service lines" }).getByRole("link").first()).toHaveAttribute("href", "/en/services/development");
+  await expect(page.getByRole("contentinfo").getByRole("navigation", { name: "Footer" }).getByRole("link").first()).toHaveAttribute("href", "/en/services");
 });
 
 test.describe("without JavaScript", () => {

@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { LineCard } from "@/components/scenes/line-card";
 import { MotionToggle } from "@/components/scenes/motion-toggle";
+import { ScenesSheet } from "@/components/scenes/scenes-sheet";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
@@ -16,8 +17,6 @@ import { isAppLocale } from "@/i18n/locales";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbTrail, isListed } from "@/routes";
-// The sheet of the six scenes: a page loads only the scenes it shows, as one sheet.
-import "@/app/scenes/all.generated.css";
 
 const PATHNAME = "/servicios";
 
@@ -66,6 +65,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
       <div className="surface-ink">
         <Container>
           <section aria-label={t("linesLabel")} className="flex flex-col gap-5 pb-22">
+            <ScenesSheet />
             <MotionToggle className="self-end" />
             <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {serviceLines.map((line) => {

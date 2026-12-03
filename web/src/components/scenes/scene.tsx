@@ -1,5 +1,7 @@
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { sceneLabels } from "@/content/scenes";
 import type { ServiceLineId } from "@/content/types";
+import { isAppLocale } from "@/i18n/locales";
 import { SCENE_BODIES } from "./scene-bodies.generated";
 
 /**
@@ -7,7 +9,9 @@ import { SCENE_BODIES } from "./scene-bodies.generated";
  * is a picture, so the container is role="img" with a translated description and everything
  * inside is hidden from screen readers.
  *
- * Server component, no script. Limits of what a scene may show: no client names, no result
+ * No script of its own: it is drawn on the server, and again in the browser only where a client
+ * component draws it (the home page). Its description comes from the content (content/scenes.ts),
+ * not from the interface messages, which never reach the browser. Limits of what a scene may show: no client names, no result
  * figures, no official Minecraft art, and neither the logo nor the exact interface of Discord or
  * of Excel.
  *
@@ -22,9 +26,10 @@ import { SCENE_BODIES } from "./scene-bodies.generated";
  *   a tree of React elements: Next writes every element of a page twice (the HTML and the data it
  *   sends along).
  *
- * This component imports no styles. A page that draws a scene imports the sheet of that line,
- * src/app/scenes/<line>.generated.css (or all.generated.css for the six): only the pages with a scene load a sheet for
- * them, each page one, and the sheet every page loads stays inside the first TCP flight (spec 013, RF-40).
+ * This component imports no styles. A page that draws one scene imports the sheet of its line,
+ * src/app/scenes/<line>.generated.css; a page that draws the six links their sheet after its first
+ * screen (ScenesSheet). Only the pages with a scene load a sheet for them, each page one, and the
+ * sheet every page loads stays inside the first TCP flight (spec 013, RF-40).
  */
 
 type SceneProps = {
@@ -41,18 +46,19 @@ type SceneProps = {
 };
 
 export function Scene({ line, fluid = false, bare = false, className }: SceneProps) {
-  const t = useTranslations("Scenes");
+  const locale = useLocale();
+  const label = sceneLabels[line][isAppLocale(locale) ? locale : "es"];
 
   if (fluid) {
     return (
-      <div role="img" aria-label={t(`${line}.label`)} data-scene={line} className={className ? `scene ${className}` : "scene"}>
+      <div role="img" aria-label={label} data-scene={line} className={className ? `scene ${className}` : "scene"}>
         <div aria-hidden="true" className={`sv sv--fluid sv-${line}`} dangerouslySetInnerHTML={{ __html: SCENE_BODIES[line] }} />
       </div>
     );
   }
 
   return (
-    <div role="img" aria-label={t(`${line}.label`)} data-scene={line} className={`scene${bare ? " scene--bare" : ""}${className ? ` ${className}` : ""}`}>
+    <div role="img" aria-label={label} data-scene={line} className={`scene${bare ? " scene--bare" : ""}${className ? ` ${className}` : ""}`}>
       {/* A frame in the colour of the line, and the drawing fitted inside it. The body is static and
           generated, never from data: it is the only thing that feeds dangerouslySetInnerHTML. */}
       <div aria-hidden="true" className={`scene-frame scene-frame--${line}`}>

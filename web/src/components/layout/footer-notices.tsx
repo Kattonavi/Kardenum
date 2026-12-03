@@ -15,7 +15,7 @@ export function FooterNotices({ texts, entries }: { texts: Record<FooterNotice, 
   if (notices.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-1 font-mono text-[0.6875rem] leading-[1.6] tracking-[0.08em] text-(--muted-text) uppercase">
+    <div className="flex flex-col gap-1 pb-8 font-mono text-[0.6875rem] leading-[1.6] tracking-[0.08em] text-(--muted-text) uppercase">
       {notices.map((notice) => (
         <p key={notice}>{texts[notice]}</p>
       ))}

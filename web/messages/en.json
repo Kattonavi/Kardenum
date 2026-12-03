@@ -16,7 +16,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menuTitle": "Menu",
-    "footerNav": "Go to the footer navigation"
+    "footerNav": "Go to the footer navigation",
+    "contact": "Contact"
   },
   "Language": {
     "label": "Language",
@@ -43,10 +44,12 @@
     "minecraftNotice": "Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.",
     "discordNotice": "Kardenum is not affiliated with or endorsed by Discord.",
     "id": "footer",
-    "linesLabel": "Service lines"
+    "label": "Footer",
+    "services": "Services",
+    "about": "About",
+    "top": "Back to top"
   },
   "Sections": {
-    "lineLabel": "Line {numeral} · {name}",
     "breadcrumb": "Breadcrumb",
     "servicesId": "services",
     "services": "Services",
@@ -68,66 +71,20 @@
     "viewPortfolio": "See all our work"
   },
   "Home": {
-    "heroLabel": "Software, design and video studio",
-    "heroTitle": "Software, design and video.",
-    "heroTitleAccent": "One studio.",
-    "heroText": "A studio to take your project from an idea to something you can show with pride. We listen, propose and build every part with you.",
-    "heroPrimary": "Get a quote",
-    "heroSecondary": "View services",
-    "servicesTitle": "Five lines, one standard.",
-    "linesLabel": "What we do",
-    "processLabel": "Process",
-    "processTitle": "How we work.",
     "viewLine": "View {name}"
-  },
-  "LegacyScenes": {
-    "desarrollo": {
-      "label": "Development scene: an online store in a browser window"
-    },
-    "diseno": {
-      "label": "Design scene: a brand board with symbol, palette, typeface and a social media piece"
-    },
-    "video": {
-      "label": "Video scene: a viewer and an editing timeline with several formats"
-    },
-    "minecraft": {
-      "label": "Minecraft scene: a server console and its control panel"
-    },
-    "discord": {
-      "label": "Discord scene: a bot answers a command and opens a support ticket"
-    }
-  },
-  "Scenes": {
-    "pause": "Pause animation",
-    "desarrollo": {
-      "label": "An online store in the browser and on a phone, next to the code that makes it work"
-    },
-    "excel": {
-      "label": "An inventory sheet in Excel with automatic formulas, the daily closing and a report"
-    },
-    "diseno": {
-      "label": "Brand board: logo, typeface, palette, a social media piece, a presentation and business cards"
-    },
-    "video": {
-      "label": "A video editor with its timeline and the same video in landscape, vertical and square formats"
-    },
-    "minecraft": {
-      "label": "The panel of a Minecraft server, its store and the code of a custom plugin"
-    },
-    "discord": {
-      "label": "A bot that opens support tickets, the roles of the server and a security log"
-    }
-  },
-  "Carousel": {
-    "label": "What each line delivers",
-    "scenes": "Scenes of the five lines"
   },
   "ContactCta": {
     "id": "contact",
     "label": "Contact",
     "title": "Let's talk about your project.",
     "text": "Choose the channel you prefer. We review your request and reply with a quote made to fit.",
-    "faq": "Any questions? Read the FAQ"
+    "faq": "Any questions? Read the FAQ",
+    "titleAccent": "your project.",
+    "lead": "You don't need to have it all figured out. Tell us the idea and we'll help you shape it.",
+    "quote": "Get a quote",
+    "channelsLabel": "Prefer to talk first?",
+    "whatsappAction": "Message us on WhatsApp",
+    "discordAction": "Join the studio's server"
   },
   "ServicesPage": {
     "label": "Services",

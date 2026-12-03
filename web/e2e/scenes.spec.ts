@@ -8,15 +8,10 @@ import { expect, test } from "./helpers";
 // These tests open every page that carries scenes.
 
 const LINES = ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"] as const;
-// The home page shows the five lines it had until round 5 replaces it (src/content/home.ts, homeLines),
-// with the scenes written by hand in the phase 2 redesign (legacy-scene.tsx): no compiled drawing in them.
-const HOME_LINES = LINES.filter((line) => line !== "excel");
-const HAND_DRAWN = new Set(["/", "/en"]);
-
 /** Every kind of page that carries scenes, with the lines whose scene it shows. */
 const PAGES: Record<string, readonly string[]> = {
-  "/": HOME_LINES,
-  "/en": HOME_LINES,
+  "/": LINES,
+  "/en": LINES,
   "/servicios": LINES,
   "/en/services": LINES,
   "/servicios/desarrollo": ["desarrollo"],
@@ -122,10 +117,6 @@ for (const [path, lines] of Object.entries(PAGES)) {
         }),
       );
       for (const box of boxes.filter((candidate) => candidate.width > 0)) {
-        if (HAND_DRAWN.has(path)) {
-          expect(box.width / box.height, `${box.line} at ${box.width}px is 16:10`).toBeCloseTo(1.6, 1);
-          continue;
-        }
         expect(box.drawing, `${box.line} has its drawing`).not.toBeNull();
         expect(box.boxes, `${box.line} is drawn with boxes`).toBeGreaterThan(40);
         if (box.free) {
@@ -248,6 +239,50 @@ test("the words inside the scenes are translated, and are not text of the page",
   await expect(english.first()).toHaveAttribute("aria-label", /^An online store /);
   expect((await english.allTextContents()).join("").trim(), "no text nodes inside a scene").toBe("");
 });
+
+// Spec 014, decision 35: the sheet of the six scenes (17 KB) is linked from the body, after the
+// first screen of its page, so it does not hold the first paint back; until it lands every scene
+// keeps its box and shows nothing.
+for (const path of ["/", "/en", "/servicios"]) {
+  test(`on ${path} the sheet of the six scenes comes after the first screen, and nothing moves when it lands`, async ({ page }) => {
+    await page.goto(path);
+    const links = await page.evaluate(() => {
+      const sheets = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')];
+      const scenes = sheets.filter((link) => new URL(link.href).pathname.startsWith("/scenes/"));
+      const [sheet] = scenes;
+      const title = document.querySelector("h1");
+      const firstScene = document.querySelector("[data-scene]");
+      return {
+        inHead: sheets.filter((link) => link.closest("head")).length,
+        scenes: scenes.length,
+        inBody: Boolean(sheet?.closest("body")),
+        afterTitle: Boolean(sheet && title && title.compareDocumentPosition(sheet) & Node.DOCUMENT_POSITION_FOLLOWING),
+        beforeScenes: Boolean(sheet && firstScene && sheet.compareDocumentPosition(firstScene) & Node.DOCUMENT_POSITION_FOLLOWING),
+        name: sheet ? new URL(sheet.href).pathname : "",
+      };
+    });
+    // The head links the sheet of the site alone.
+    expect(links).toMatchObject({ inHead: 1, scenes: 1, inBody: true, afterTitle: true, beforeScenes: true });
+    expect(links.name).toMatch(/^\/scenes\/all\.[0-9a-f]{10}\.css$/);
+    // Named after its content: the browser may keep it for good.
+    const response = await page.request.get(links.name);
+    expect(response.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
+    const landed = await page.evaluate(() => document.documentElement.scrollHeight);
+
+    // The same page when the sheet never arrives: every scene has its box, with nothing drawn in it, and the page is as tall.
+    await page.route("**/scenes/all.*.css", (route) => route.abort());
+    await page.goto(path);
+    const boxes = await page.locator("[data-scene] .sv").evaluateAll((all) =>
+      all.map((drawing) => ({ height: Math.round(drawing.getBoundingClientRect().height), hidden: getComputedStyle(drawing).contentVisibility })),
+    );
+    expect(boxes).toHaveLength(6);
+    for (const box of boxes) {
+      expect(box.height).toBeGreaterThan(100);
+      expect(box.hidden).toBe("hidden");
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(landed);
+  });
+}
 
 test.describe("before any script runs", () => {
   test.use({ javaScriptEnabled: false });

@@ -79,9 +79,10 @@ test("no stylesheet animates with a transition on a property that lays the page 
 /**
  * The sheet of each compiled scene (src/app/scenes/<line>.generated.css, scripts/build-scenes.mjs):
  * a copy of what every scene shares (scenes.css) and then the drawing of the line. all.generated.css,
- * the six drawings in one sheet, repeats them and is left out.
+ * the six drawings in one sheet, repeats them and is left out; boxes.generated.css is not a drawing.
  */
-const drawings = stylesheets.filter(({ file }) => /^app\/scenes\/[a-z]+\.generated\.css$/.test(file) && file !== "app/scenes/all.generated.css");
+const NOT_A_DRAWING = new Set(["app/scenes/all.generated.css", "app/scenes/boxes.generated.css"]);
+const drawings = stylesheets.filter(({ file }) => /^app\/scenes\/[a-z]+\.generated\.css$/.test(file) && !NOT_A_DRAWING.has(file));
 /** The drawing of a sheet, without the shared part before it. */
 const drawingOf = (css: string, line: string) => css.slice(css.indexOf(`.sv-${line} {`));
 
@@ -147,9 +148,8 @@ test("every word of a scene drawn in Spanish has its English pair", () => {
 // Without animation a scene must be its finished drawing (reduced motion, a paused page, a
 // browser that does not know the feature): every animation of a scene is declared only for
 // visitors who have not asked for reduced motion, so the styles outside that block are what they see.
-// The same holds for the carousel: still, it shows the first scene in the centre.
-test("the movement of the scenes and of the carousel exists only without a reduced-motion preference", () => {
-  for (const name of ["app/scenes.css", "app/scenes-legacy.css", "app/carousel.css", ...drawings.map(({ file }) => file)]) {
+test("the movement of the scenes exists only without a reduced-motion preference", () => {
+  for (const name of ["app/scenes.css", ...drawings.map(({ file }) => file)]) {
     const sheet = stylesheets.find(({ file }) => file === name);
     assert.ok(sheet, `src/${name} not found`);
     // Every block for visitors without the preference (a compiled sheet has two: the one of the shared part and its own).
@@ -159,33 +159,12 @@ test("the movement of the scenes and of the carousel exists only without a reduc
     const outside = blocks.reduce((css, block) => css.replace(block, ""), sheet.css);
     const stray = [...outside.matchAll(/^\s*animation(?:-name)?\s*:[^;]+;|\{\s*animation[^}]*\}/gm)].map((match) => `${name}: ${match[0].trim()}`);
     assert.deepEqual(stray, []);
-    // The pause control of the page (a native checkbox) stops it, without script. The carousel
-    // freezes where it is; a scene loses its movement, because frozen it could be left half drawn.
-    if (name === "app/scenes.css" || name === "app/scenes-legacy.css") assert.match(moving, /body:has\(\.motion-toggle > input:checked\)[^{]+\{\s*animation-name:\s*none/, `${name}: the pause control takes the movement of the scenes away`);
-    if (name === "app/carousel.css") assert.match(moving, /body:has\(\.motion-toggle > input:checked\)[^{]+\{\s*animation-play-state:\s*paused/, `${name}: the pause control stops the carousel`);
+    // The pause control of the page (a native checkbox) stops it, without script. A scene loses its
+    // movement instead of freezing: frozen, it could be left half drawn.
+    if (name === "app/scenes.css") assert.match(moving, /body:has\(\.motion-toggle > input:checked\)[^{]+\{\s*animation-name:\s*none/, `${name}: the pause control takes the movement of the scenes away`);
   }
   // Every scene moves: a page with one scene always has something to pause.
   for (const { file, css } of drawings) assert.match(drawingOf(css, file.replace(/^app\/scenes\/|\.generated\.css$/g, "")), /animation:\s*k-/, `${file} has no movement`);
   // And every sheet of scenes carries the pause control with it: a page links only one.
   for (const { file, css } of drawings) assert.match(css, /body:has\(\.motion-toggle > input:checked\)[^{]+\{\s*animation-name:\s*none/, `${file}: the pause control`);
-});
-
-// RF-21: five steps of 3.5 s, 2.8 s still and 0.7 s moving, and every animation of the carousel
-// lasts the same, so the row, the dimming of the slides and the tabs cannot drift apart.
-test("every animation of the carousel lasts the 17.5 s of its five steps", () => {
-  const sheet = stylesheets.find(({ file }) => file === "app/carousel.css");
-  assert.ok(sheet, "src/app/carousel.css not found");
-  const durations = [...sheet.css.matchAll(/animation:\s*[\w-]+\s+([\d.]+m?s)/g)].map((match) => match[1]);
-  assert.ok(durations.length >= 4, "the animations of the carousel were not found");
-  assert.deepEqual([...new Set(durations)], ["17.5s"]);
-  assert.match(sheet.css, /animation:\s*carousel-step-narrow 17\.5s cubic-bezier\(0\.7, 0, 0\.2, 1\) infinite/);
-  for (const name of ["carousel-step-narrow", "carousel-step-wide"]) {
-    const steps: { name: string; body: string } | undefined = keyframes(sheet.css).find((rule) => rule.name === name);
-    assert.ok(steps, `@keyframes ${name}`);
-    // Still from each multiple of 20 % to 16 % later (2.8 of 3.5 s), then the move.
-    assert.deepEqual(
-      [...steps.body.matchAll(/([\d.,%\s]+)\{/g)].map((match) => (match[1] ?? "").replace(/\s/g, "")),
-      ["0%,16%", "20%,36%", "40%,56%", "60%,76%", "80%,96%", "100%"],
-    );
-  }
 });

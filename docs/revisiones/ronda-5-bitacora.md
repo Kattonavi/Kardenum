@@ -11,7 +11,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 2 | Títulos, etiquetas, botones y enlaces | **en producción** | `d08cda3` | 155 unitarias · humo 1287 · navegador 1166 passed | 47166159503 (corto, automático tras el despliegue): en verde, 4 min 56 s |
 | 3 | Línea Excel y renumeración | **en producción** | `da6aade`, `5c32b68` | 163 unitarias · humo 1394 · navegador 1240 passed | 47171798919: **rojo** (el documento del inicio, 9 bytes de más en producción) · tras el arreglo, 47174914260: en verde, 5 min 17 s |
 | 4 | Las seis escenas, versión 2 | **en producción** | `e0f51e6` | 167 unitarias · humo 1394 · navegador 1240 passed | 47180817992: en verde, 4 min 43 s |
-| 5 | Pantalla de línea y las seis páginas de línea | pendiente | | | |
+| 5 | Pantalla de línea y las seis páginas de línea | **en producción** | `2d18f57` | 167 unitarias · el inicio, 13.525 de 13.560 bytes · humo 1394 · navegador 1254 passed | 47184747873: en verde, 5 min 20 s |
 | 6 | Inicio completo; retiro del carrusel | pendiente | | | |
 | 7 | Casos, `features.portfolio` y "Trabajo reciente" | pendiente | | | |
 | 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | pendiente | | | |
@@ -162,3 +162,34 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Pruebas en el árbol de trabajo:** build con 167 unitarias; humo `OK: all 1394 checks passed (noindex)`; navegador
   1254 passed, 62 skipped, a la primera. Lighthouse local (chequeo corto): 0,97 en las tres páginas
   (`/servicios/minecraft`, ya con su pantalla de línea: LCP 2,65 s, CLS 0).
+- **Puerta de clon limpio de `2d18f57`:** 167 unitarias; el inicio, 13.525 de 13.560 bytes; humo 1394; navegador 1254
+  passed. **`verify-deploy` corto en verde** (corrida 47184747873, 5 min 20 s).
+
+### Rebanada 6: inicio completo y retiro del carrusel
+
+- **Qué cambió:** el inicio es el de las maquetas: portada (solo el título en dos renglones y el párrafo, "Desliza
+  para explorar" y, en escritorio, el índice de las seis líneas), seis pantallas de línea con sus fichas, "Qué
+  podemos hacer por tu proyecto" (definición del estudio y ocho servicios), "Cómo trabajamos" sobre Tinta, cuatro
+  preguntas y el cierre en dos columnas. Cabecera con "Contacto" y "Cotizar proyecto"; pie de una fila. Los mismos
+  cambios en la página 404. Salieron del repositorio el carrusel, las escenas escritas a mano, sus hojas y sus pruebas.
+- **El peso del documento decidió la forma** (decisión 34). Con el inicio nuevo como componentes de servidor: 17.891
+  bytes de 13.560. Desglose medido: 9.871 eran los datos con que el navegador rehace la página (la segunda copia de
+  todo). Con el cuerpo del inicio como componente de cliente: **12.705 bytes** (12.506 en inglés). Margen para
+  "Trabajo reciente": 855 bytes, más unos 800 si el cierre pasa al mismo componente.
+- **La hoja de las seis escenas** (decisión 35) se enlaza después de la portada: `public/scenes/all.<hash>.css`,
+  16,9 KB en gzip (la que armaba Next pesaba 18,0), con `Cache-Control: public, max-age=31536000, immutable`.
+  Mientras llega, cada escena guarda su caja. `/servicios` usa la misma.
+- **Hoja de todas las páginas:** 12.735 bytes en gzip (10,9 KB antes de esta rebanada): entraron los estilos del
+  inicio, el control de pausa y las cajas de las escenas. Quedan unos 900 bytes hasta la primera ráfaga; lo que
+  agreguen las rebanadas 7 a 9 se mide (pendiente 87).
+- **Pruebas:** `e2e/home.spec.ts` reescrita (RF-51 a RF-58, por requisito; la página que rehace el navegador es la
+  que escribió el servidor; sin JavaScript está entera); `e2e/scenes.spec.ts` (el inicio con sus seis dibujos; la
+  hoja después de la primera pantalla y nada se mueve cuando llega, en `/`, `/en` y `/servicios`); pie y cabecera
+  en `faq.spec.ts`, `navigation.spec.ts` y `notices.spec.ts`; unitarias del compilador (copia pequeña, cajas) y del
+  contenido del inicio. `carousel.spec.ts` salió, también del chequeo corto.
+- **Pruebas en el árbol de trabajo:** build con 171 unitarias; humo `OK: all 1396 checks passed (noindex)`;
+  navegador: primera corrida 1227 passed y 9 fallos (los del pie y la cabecera viejos), corregidos.
+- **Lighthouse local (chequeo corto):** inicio 0,96 de rendimiento (LCP 2,80 s, CLS 0, TBT 36 ms), accesibilidad
+  1,00, buenas prácticas 1,00 (texto legible 86,6 %); `/servicios/minecraft` y `/preguntas-frecuentes` 0,97.
+  El inicio queda a un punto del mínimo: es lo primero que mira `verify-deploy`.
+- **Salto por fuentes tardías en el inicio:** 0 a 390 y 412 px; 0,002 a 1280 px, en los dos idiomas.

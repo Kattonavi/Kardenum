@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compile, placeSelector, staleFiles } from "../../scripts/build-scenes.mjs";
+import { compile, minify, placeSelector, staleFiles } from "../../scripts/build-scenes.mjs";
 
 // The compiled scenes (spec 014, RF-30 to RF-34; scripts/build-scenes.mjs): a scene is written as
 // two sources with inline styles and its words inside, one per layout, and the site uses what the
@@ -36,8 +36,48 @@ const css = files["src/app/scenes/prueba.generated.css"] ?? "";
 const bodies = files["src/components/scenes/scene-bodies.generated.ts"] ?? "";
 const between = (from: string, to: string) => css.slice(css.indexOf(from) + from.length, css.indexOf(to));
 
-test("each line gets a sheet of its own, there is one with all of them, and its body is among the bodies", () => {
-  assert.deepEqual(Object.keys(files), ["src/app/scenes/prueba.generated.css", "src/app/scenes/all.generated.css", "src/components/scenes/scene-bodies.generated.ts"]);
+const publicSheets = Object.keys(files).filter((file) => file.startsWith("public/scenes/"));
+
+test("each line gets a sheet of its own, there is one with all of them and its small copy for the pages, and its body is among the bodies", () => {
+  assert.deepEqual(
+    Object.keys(files).filter((file) => !file.startsWith("public/")),
+    ["src/app/scenes/prueba.generated.css", "src/app/scenes/all.generated.css", "src/app/scenes/boxes.generated.css", "src/components/scenes/scenes-sheet.generated.ts", "src/components/scenes/scene-bodies.generated.ts"],
+  );
+});
+
+// Spec 014, decision 35: the sheet of the six scenes is linked from the body of its pages, as a
+// static file named after its content.
+test("the sheet the pages link is the one with every scene, small, under a name that changes with its content", () => {
+  assert.equal(publicSheets.length, 1);
+  const [file = ""] = publicSheets;
+  assert.match(file, /^public\/scenes\/all\.[0-9a-f]{10}\.css$/);
+  assert.equal(files[file], minify(files["src/app/scenes/all.generated.css"] ?? ""));
+  assert.ok(files["src/components/scenes/scenes-sheet.generated.ts"]?.includes(`"${file.replace("public", "")}"`), "the address the pages use is the one of the file");
+  // Another scene, another name: the browser keeps the file for good.
+  const other = compile([{ line: "prueba", layout: "wide", file: "scenes/prueba.wide.html", source: WIDE.replace("120", "121") }]);
+  assert.notEqual(Object.keys(other).find((name) => name.startsWith("public/scenes/")), file);
+});
+
+test("the small copy drops comments and spaces, and never touches a word or the space of a selector", () => {
+  const source = `/* a note */
+@layer components {
+  .sv :where(i) { display: block; }
+  .a > .b::before { content: "Carrito: 2 > 1 ; { /* no */ }"; }
+  .c { inset: calc(1em + 2px) 0; color: red; }
+  @media (width < 48rem) { .d, .e { margin: 0 auto; } }
+}`;
+  assert.equal(
+    minify(source),
+    '@layer components{.sv :where(i){display:block}.a>.b::before{content:"Carrito: 2 > 1 ; { /* no */ }"}.c{inset:calc(1em + 2px) 0;color:red}@media (width < 48rem){.d,.e{margin:0 auto}}}',
+  );
+});
+
+test("until its sheet lands, each scene keeps the box of its layout and shows nothing", () => {
+  const boxes = files["src/app/scenes/boxes.generated.css"] ?? "";
+  assert.match(boxes, /\.sv \{ aspect-ratio: 16 \/ 11\.5; content-visibility: hidden; \}/);
+  assert.match(boxes, /\.scene-frame \{ aspect-ratio: 16 \/ 10; overflow: hidden; \}/);
+  // On a phone the narrow layout has its own proportion: the one its source gives.
+  assert.match(boxes, /@media \(width < 48rem\) \{\s+\.sv--fluid\.sv-prueba \{ aspect-ratio: 1 \/ 1; \}/);
 });
 
 test("every sheet starts with what all the scenes share, so a page links one sheet for its scenes", () => {

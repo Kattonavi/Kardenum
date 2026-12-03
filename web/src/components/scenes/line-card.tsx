@@ -15,8 +15,6 @@ type LineCardProps = {
   headingLevel: 2 | 3;
   /** Extra content between the sentence and the button (links to the public sub-pages of the line). */
   children?: ReactNode;
-  /** The scene on top of the card, when it is not the compiled drawing of the line (the home page, until round 5 replaces it). */
-  scene?: ReactNode;
   className?: string;
 };
 
@@ -27,13 +25,13 @@ type LineCardProps = {
  * the card), so the link keeps a short name ("Ver Minecraft") instead of the whole card's text.
  * It is a list item: the parent provides the list.
  */
-export function LineCard({ line, locale, headingLevel, children, scene, className = "" }: LineCardProps) {
+export function LineCard({ line, locale, headingLevel, children, className = "" }: LineCardProps) {
   const t = useTranslations("Home");
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <li className={className ? `reveal line-card ${className}` : "reveal line-card"}>
-      {scene ?? <Scene line={line.id} bare />}
+      <Scene line={line.id} bare />
       <div className="line-card-body">
         <span aria-hidden="true" className="numeral">
           {line.numeral}

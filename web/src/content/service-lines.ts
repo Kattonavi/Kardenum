@@ -1,4 +1,9 @@
+import type { AppLocale, Localized } from "../i18n/locales";
+import { localizedPath } from "../routes";
 import type { ServiceLine } from "./types";
+
+/** The word before the numeral in the label of a line screen ("Línea II · Excel"). */
+export const lineWord: Localized<string> = { es: "Línea", en: "Line" };
 
 /**
  * The six service lines, in menu order. Texts from the approved mockups (docs/handoff). Excel
@@ -85,3 +90,12 @@ export const serviceLines: readonly ServiceLine[] = [
     subpages: [{ pathname: "/servicios/discord/bots", label: { es: "Bots a medida", en: "Custom bots" } }],
   },
 ];
+
+/**
+ * Anchor of a line inside a page, in the language of the page: the last part of the line's own
+ * address ("diseno", "design"). The questions page uses it for the group of each line, and the
+ * home page for its line screens.
+ */
+export function lineAnchor(line: ServiceLine, locale: AppLocale): string {
+  return localizedPath(line.pathname, locale).split("/").pop() ?? line.id;
+}

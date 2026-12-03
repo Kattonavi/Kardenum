@@ -1,10 +1,9 @@
-import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/container";
 import { MotionToggle } from "@/components/scenes/motion-toggle";
 import { Scene } from "@/components/scenes/scene";
 import { buttonClass } from "@/components/ui/button";
-import { serviceLines } from "@/content/service-lines";
+import { lineWord, serviceLines } from "@/content/service-lines";
 import type { ServiceLine, ServiceLineId } from "@/content/types";
 import type { AppLocale } from "@/i18n/locales";
 
@@ -41,6 +40,8 @@ type LineScreenProps = {
   actions: ReactNode;
   /** With the control that pauses the scenes of the page (one per page: the first screen carries it). */
   pause?: boolean;
+  /** Far below the first screen of its page: laid out when the visitor comes near (band-later). */
+  later?: boolean;
   /** Above the two columns (breadcrumbs) and under them (the strip of a line page), inside the same screen. */
   before?: ReactNode;
   after?: ReactNode;
@@ -52,13 +53,14 @@ type LineScreenProps = {
  * side (the mark of the line, the title, a sentence, the chips, the quote button and a link) and
  * the scene of the line on the other, between two corners of the bracket of the logo. The side of
  * the text alternates: left for the odd lines, right for the even ones.
+ *
+ * It takes no text from the interface messages: the home page draws it from a client component.
  */
-export function LineScreen({ line, locale, heading: Heading, titleId, title, fit = false, text, chips, actions, pause = false, before, after, id }: LineScreenProps) {
-  const t = useTranslations("Sections");
+export function LineScreen({ line, locale, heading: Heading, titleId, title, fit = false, text, chips, actions, pause = false, later = false, before, after, id }: LineScreenProps) {
   const place = serviceLines.findIndex((candidate) => candidate.id === line.id);
 
   return (
-    <section id={id} aria-labelledby={titleId} className={`line-screen ${LOOK[line.id].surface}`}>
+    <section id={id} aria-labelledby={titleId} className={`line-screen ${LOOK[line.id].surface}${later ? " band-later band-jump [--band-size:56rem]" : ""}`}>
       <Container className="flex flex-1 flex-col">
         {before}
         <div className="flex flex-1 flex-col justify-center">
@@ -71,7 +73,7 @@ export function LineScreen({ line, locale, heading: Heading, titleId, title, fit
                     <i key={candidate.id} className={candidate.id === line.id ? "on" : undefined} />
                   ))}
                 </span>
-                {t("lineLabel", { numeral: line.numeral, name: line.name[locale] })}
+                {lineWord[locale]} {line.numeral} · {line.name[locale]}
               </p>
               <Heading id={titleId} className={fit ? "title-fit" : "title-page"}>
                 {title}

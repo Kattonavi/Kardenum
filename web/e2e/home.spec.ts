@@ -1,153 +1,270 @@
+import { homeFaqIds, homeFaqs, homeLines, homeServices } from "../src/content/home";
 import { siteConfig } from "../src/site.config";
 import { expect, test } from "./helpers";
 
-// Home page (docs/handoff/fase-2/maquetas, spec 012 RF-30 to RF-34). One goal: see in seconds
-// what the studio does and ask for a quote. The carousel and the scenes have their own specs.
+// Home page of round 5 (docs/handoff/ronda-5/maquetas; spec 014, RF-50 to RF-58): the site as a
+// landing, one idea per screen. The first screen, the six line screens, what the studio can do,
+// how it works, four questions and the closing band. The scenes have their own spec.
 
+/** The six lines in the order of the page: the title of each screen and where its buttons lead, in each language. */
 const LINES = [
-  { id: "desarrollo", name: "Desarrollo", english: "Development", href: "/servicios/desarrollo", englishHref: "/en/services/development" },
-  { id: "diseno", name: "Diseño", english: "Design", href: "/servicios/diseno", englishHref: "/en/services/design" },
-  { id: "video", name: "Video y animación", english: "Video and animation", href: "/servicios/video", englishHref: "/en/services/video" },
-  { id: "minecraft", name: "Minecraft", english: "Minecraft", href: "/servicios/minecraft", englishHref: "/en/services/minecraft" },
-  { id: "discord", name: "Discord", english: "Discord", href: "/servicios/discord", englishHref: "/en/services/discord" },
+  { id: "desarrollo", title: "Desarrollo web", anchor: "desarrollo", href: "/servicios/desarrollo", view: "Ver desarrollo", quote: "Cotizar proyecto", english: { title: "Web development", anchor: "development", href: "/en/services/development" } },
+  { id: "excel", title: "Soluciones en Excel", anchor: "excel", href: "/servicios/excel", view: "Ver Excel", quote: "Cotizar Excel", english: { title: "Excel solutions", anchor: "excel", href: "/en/services/excel" } },
+  { id: "diseno", title: "Diseño de marca", anchor: "diseno", href: "/servicios/diseno", view: "Ver diseño", quote: "Cotizar diseño", english: { title: "Brand design", anchor: "design", href: "/en/services/design" } },
+  { id: "video", title: "Video y animación", anchor: "video", href: "/servicios/video", view: "Ver video y animación", quote: "Cotizar video", english: { title: "Video and animation", anchor: "video", href: "/en/services/video" } },
+  { id: "minecraft", title: homeLines.minecraft.title.es, anchor: "minecraft", href: "/servicios/minecraft", view: homeLines.minecraft.view.es, quote: "Cotizar por Discord", english: { title: homeLines.minecraft.title.en, anchor: "minecraft", href: "/en/services/minecraft" } },
+  { id: "discord", title: homeLines.discord.title.es, anchor: "discord", href: "/servicios/discord", view: homeLines.discord.view.es, quote: "Cotizar por Discord", english: { title: homeLines.discord.title.en, anchor: "discord", href: "/en/services/discord" } },
 ] as const;
 
-test("the first screen says what the studio is, centred, and leads to the quote", async ({ page }) => {
+const INK = "rgb(17, 17, 16)";
+const BRONZE = "rgb(184, 146, 58)";
+const isWide = (width: number | undefined) => (width ?? 0) >= 1024;
+
+test("RF-51: the first screen is only the title in two lines and a paragraph, centred, with no label and no buttons", async ({ page }) => {
   await page.goto("/");
-  const title = page.getByRole("heading", { level: 1 });
+  const hero = page.getByRole("region", { name: "Software, diseño y video. Un solo estudio." });
+  const title = hero.getByRole("heading", { level: 1 });
   expect(await title.evaluate((h1) => h1.textContent)).toBe("Software, diseño y video. Un solo estudio.");
-  expect(await title.evaluate((h1) => getComputedStyle(h1).textAlign)).toBe("center");
-  // The second sentence is in the accent: bronze, on ink.
-  expect(await title.locator("span").evaluate((accent) => getComputedStyle(accent).color)).toBe("rgb(184, 146, 58)");
-  await expect(page.getByText("Un estudio para llevar tu proyecto de la idea a algo que puedas mostrar con orgullo. Escuchamos, proponemos y construimos contigo cada parte.")).toBeVisible();
+  expect(await hero.evaluate((section) => getComputedStyle(section).textAlign)).toBe("center");
+  expect(await hero.evaluate((section) => getComputedStyle(section).backgroundColor)).toBe(INK);
+  await expect(hero.getByText("Un estudio para llevar tu proyecto de la idea a algo que puedas mostrar con orgullo. Escuchamos, proponemos y construimos contigo cada parte.")).toBeVisible();
 
-  // The carousel comes right after the text of the first screen.
-  const order = await page.evaluate(() => {
-    const hero = document.querySelector("h1")?.closest("section");
-    const carousel = document.querySelector(".carousel");
-    return hero && carousel ? Boolean(hero.compareDocumentPosition(carousel) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
-  });
-  expect(order).toBe(true);
+  // Two lines of their own, the second one in the accent and far larger: 24 and 60 px on a phone, 54 and 148 px at 1440.
+  const lines = await title.locator("span").evaluateAll((spans) =>
+    spans.map((span) => ({ size: Number.parseFloat(getComputedStyle(span).fontSize), color: getComputedStyle(span).color, top: span.getBoundingClientRect().top })),
+  );
+  expect(lines).toHaveLength(2);
+  const [first, second] = lines;
+  if (!first || !second) throw new Error("the title has no two lines");
+  expect(second.color).toBe(BRONZE);
+  expect(second.top).toBeGreaterThan(first.top);
+  const width = page.viewportSize()?.width ?? 0;
+  // The sizes of the mockups at their two widths, and a straight line between them.
+  const expected = (phone: number, desk: number) => Math.min(desk, Math.max(phone, phone + ((desk - phone) * (width - 390)) / (1440 - 390)));
+  expect(first.size).toBeCloseTo(expected(24, 54), 0);
+  expect(second.size).toBeCloseTo(expected(60, 148), 0);
 
-  await page.getByRole("main").getByRole("link", { name: "Cotizar proyecto" }).click();
-  await expect(page).toHaveURL(/#contacto$/);
-  await expect(page.getByRole("heading", { level: 2, name: "Hablemos de tu proyecto." })).toBeInViewport();
-
-  await page.getByRole("main").getByRole("link", { name: "Ver servicios" }).click();
-  await expect(page).toHaveURL(/#servicios$/);
-  await expect(page.getByRole("heading", { level: 2, name: "Cinco líneas, un mismo criterio." })).toBeInViewport();
+  // No label over the title and no buttons: the only links are the way down and, on a wide window, the index.
+  await expect(hero.locator(".eyebrow, .btn")).toHaveCount(0);
+  await expect(hero.getByRole("link", { name: /Cotizar/ })).toHaveCount(0);
 });
 
-test("each line has its scene, its sentence and a button that names where it leads, in each language", async ({ page }) => {
+test("RF-51: \"Desliza para explorar\" leads to the first line screen, and the index of a wide window to each one", async ({ page }) => {
   await page.goto("/");
-  const lines = page.getByRole("region", { name: "Cinco líneas, un mismo criterio." });
-  for (const line of LINES) {
-    const block = lines.locator("article, li").filter({ has: page.getByRole("heading", { level: 3, name: line.name, exact: true }) });
-    await expect(block).toHaveCount(1);
-    await expect(block.locator(`[data-scene="${line.id}"]`)).toHaveCount(1);
-    const button = block.getByRole("link", { name: `Ver ${line.name}`, exact: true });
-    await expect(button).toHaveAttribute("href", line.href);
-    expect((await button.boundingBox())?.height ?? 0, `${line.name}: a 44 px target`).toBeGreaterThanOrEqual(44);
-    // The action link of round 5 (spec 014, RF-16): text over a 1 px line.
-    expect(await button.evaluate((link) => getComputedStyle(link).borderBottomWidth)).toBe("1px");
+  const hero = page.getByRole("region", { name: "Software, diseño y video. Un solo estudio." });
+  const index = hero.getByRole("navigation", { name: "Líneas de servicio" });
+  if (isWide(page.viewportSize()?.width)) {
+    await expect(index.getByRole("link")).toHaveText(["IDesarrollo", "IIExcel", "IIIDiseño", "IVVideo y animación", "VMinecraft", "VIDiscord"]);
+    expect(await index.getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(LINES.map((line) => `#${line.anchor}`));
+    await index.getByRole("link", { name: "Minecraft" }).click();
+    await expect(page.locator("#minecraft")).toBeInViewport();
+  } else {
+    await expect(index).toBeHidden();
   }
-  // Desarrollo and Diseño are the large blocks, with their services named.
-  await expect(lines.locator("article")).toHaveCount(2);
-  await expect(lines.locator("article").first().getByRole("listitem")).toHaveText(["Sitios web", "Tiendas online", "Aplicaciones web", "Software a la medida"]);
-  await expect(lines.locator("article").nth(1).getByRole("listitem")).toHaveText(["Identidad visual", "Piezas para redes", "Presentaciones", "Catálogos"]);
+
+  const down = hero.getByRole("link", { name: "Desliza para explorar" });
+  await expect(down).toHaveAttribute("href", "#desarrollo");
+  expect((await down.boundingBox())?.height ?? 0, "a 44 px target").toBeGreaterThanOrEqual(44);
+  await down.click();
+  await expect(page).toHaveURL(/#desarrollo$/);
+  await expect(page.getByRole("heading", { level: 2, name: "Desarrollo web" })).toBeInViewport();
+});
+
+test("RF-52: six line screens in order, each with its h2, its sentence, its chips, its scene and its two actions", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  // The first six h2 of the page are the six lines, in order.
+  expect((await main.getByRole("heading", { level: 2 }).allTextContents()).slice(0, 6)).toEqual(LINES.map((line) => line.title));
+
+  for (const [place, line] of LINES.entries()) {
+    const screen = page.locator(`section#${line.anchor}`);
+    await expect(screen.getByRole("heading", { level: 2 })).toHaveText(line.title);
+    await expect(screen.locator(".line-mark")).toHaveText(new RegExp(`^Línea ${["I", "II", "III", "IV", "V", "VI"][place]} · `));
+    await expect(screen.getByText(homeLines[line.id].text.es, { exact: true })).toHaveCount(1);
+    await expect(screen.locator(`[data-scene="${line.id}"]`)).toHaveCount(1);
+
+    const chips = screen.locator("a.chip");
+    await expect(chips).toHaveText(homeLines[line.id].chips.map((chip) => chip.label.es));
+    // While the pages of the services are hidden, every chip leads to the services of the page of its line.
+    if (!siteConfig.features.serviceSubpages) {
+      expect(new Set(await chips.evaluateAll((links) => links.map((link) => link.getAttribute("href"))))).toEqual(new Set([`${line.href}#servicios`]));
+    }
+
+    await expect(screen.getByRole("link", { name: line.quote, exact: true })).toHaveAttribute("href", `/contacto?linea=${line.id}#cotizador`);
+    const view = screen.getByRole("link", { name: line.view, exact: true });
+    await expect(view).toHaveAttribute("href", line.href);
+    await screen.scrollIntoViewIfNeeded();
+    for (const link of await screen.getByRole("link").all()) expect((await link.boundingBox())?.height ?? 0, `${line.id}: a 44 px target`).toBeGreaterThanOrEqual(44);
+  }
+  // One control pauses every scene of the page.
+  await expect(main.locator(".motion-toggle")).toHaveCount(1);
 
   await page.goto("/en");
-  const english = page.getByRole("region", { name: "Five lines, one standard." });
+  expect((await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents()).slice(0, 6)).toEqual(LINES.map((line) => line.english.title));
   for (const line of LINES) {
-    await expect(english.getByRole("link", { name: `View ${line.english}`, exact: true })).toHaveAttribute("href", line.englishHref);
+    const screen = page.locator(`section#${line.english.anchor}`);
+    await expect(screen.getByRole("link", { name: homeLines[line.id].view.en, exact: true })).toHaveAttribute("href", line.english.href);
+    await expect(screen.getByRole("link", { name: homeLines[line.id].quote.en, exact: true })).toHaveAttribute("href", `/en/contact?linea=${line.id}#quote`);
   }
 });
 
-test("on a card, the whole card is the link", async ({ page }) => {
+test("RF-52: a chip opens the services of the page of its line", async ({ page }) => {
+  test.skip(siteConfig.features.serviceSubpages, "with the pages of the services public, a chip leads to its page");
   await page.goto("/");
-  const card = page.getByRole("region", { name: "Cinco líneas, un mismo criterio." }).locator("li").filter({ has: page.getByRole("heading", { level: 3, name: "Minecraft", exact: true }) });
-  await card.scrollIntoViewIfNeeded();
-  // A click on the scene, far from the button, opens the line: the button stretches over the card.
-  const scene = await card.locator("[data-scene]").boundingBox();
-  if (!scene) throw new Error("the card has no scene on screen");
-  await page.mouse.click(scene.x + 20, scene.y + 20);
-  await expect(page).toHaveURL(/\/servicios\/minecraft$/);
+  await page.locator("section#excel a.chip").first().click();
+  await expect(page).toHaveURL(/\/servicios\/excel#servicios$/);
+  await expect(page.locator("#servicios")).toBeInViewport();
 });
 
-test("the home page no longer carries the questions or the numbered list of lines", async ({ page }) => {
+test("RF-53: what the studio can do, with its definition as text and its eight services as rows that are links", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("main").locator("details")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Claridad antes de empezar." })).toHaveCount(0);
-  await expect(page.getByText("¿Qué es un sitio web?")).toHaveCount(0);
-  // "Trabajo destacado" stays hidden until there is a portfolio.
-  await expect(page.getByRole("main").getByRole("link", { name: /portafolio/i })).toHaveCount(0);
+  const studio = page.getByRole("region", { name: "Qué podemos hacer por tu proyecto." });
+  await expect(studio.getByText("Kardenum es un estudio independiente de desarrollo web, diseño, video y animación, con soluciones en Excel y servicios para Minecraft y Discord. Trabajamos en español y en inglés, y cada proyecto se cotiza a la medida.")).toBeVisible();
+  await expect(studio.getByRole("link", { name: "Explorar todos los servicios" })).toHaveAttribute("href", "/servicios");
+
+  const rows = studio.getByRole("listitem");
+  await expect(rows).toHaveCount(8);
+  await expect(rows.getByRole("heading", { level: 3 })).toHaveText(homeServices.map((service) => service.title.es));
+  await expect(rows.getByRole("heading", { level: 3 })).toHaveText([
+    "Sitios web",
+    "Tiendas online",
+    "Aplicaciones y software a la medida",
+    "Soluciones en Excel",
+    "Identidad visual y piezas gráficas",
+    "Edición de video y animación 2D",
+    "Plugins y servidores de Minecraft",
+    "Bots y servidores de Discord",
+  ]);
+  // The whole row is the link, to the page of the line of the service while the pages of the services are hidden.
+  const hrefs = await rows.evaluateAll((items) => items.map((item) => item.querySelector("a")?.getAttribute("href")));
+  if (!siteConfig.features.serviceSubpages) {
+    expect(hrefs).toEqual(["/servicios/desarrollo", "/servicios/desarrollo", "/servicios/desarrollo", "/servicios/excel", "/servicios/diseno", "/servicios/video", "/servicios/minecraft", "/servicios/discord"]);
+  }
+  await rows.first().scrollIntoViewIfNeeded();
+  const row = await rows.first().boundingBox();
+  const link = await rows.first().getByRole("link").boundingBox();
+  expect(link?.width).toBeCloseTo(row?.width ?? 0, 0);
+
+  // On a wide window the studio stays in place while the list goes by; on a phone it is one column.
+  const text = studio.locator(".home-studio > div");
+  expect(await text.evaluate((column) => getComputedStyle(column).position)).toBe(isWide(page.viewportSize()?.width) ? "sticky" : "static");
 });
 
-test("how we work: four steps on stone, in four columns on a wide screen and one on a phone", async ({ page }) => {
+test("RF-54: how we work, four steps on ink, in four columns on a wide screen and one on a phone", async ({ page }) => {
   await page.goto("/");
-  const process = page.getByRole("region", { name: "Cómo trabajamos" });
-  expect(await process.evaluate((section) => getComputedStyle(section).backgroundColor)).toBe("rgb(244, 244, 241)");
+  const process = page.getByRole("region", { name: "Cómo trabajamos." });
+  expect(await process.evaluate((section) => getComputedStyle(section).backgroundColor)).toBe(INK);
   const steps = process.getByRole("listitem");
   await expect(steps.getByRole("heading", { level: 3 })).toHaveText(["Nos cuentas", "Cotización", "Producción", "Entrega"]);
+  await expect(steps.locator("span")).toHaveText(["Paso 01", "Paso 02", "Paso 03", "Paso 04"]);
   await expect(steps.nth(3)).toContainText("Recibes el proyecto listo para usar y respaldado por 30 días de garantía.");
-  // On stone the number is in the deep bronze: bronze as text is only for ink.
-  expect(await steps.first().locator("span").first().evaluate((number) => getComputedStyle(number).color)).toBe("rgb(122, 92, 20)");
+  // On ink the number is bronze, and each step starts with the bronze square and the line that joins it to the next.
+  expect(await steps.first().locator("span").evaluate((number) => getComputedStyle(number).color)).toBe(BRONZE);
+  expect(await steps.first().evaluate((step) => getComputedStyle(step, "::before").backgroundImage)).toContain("linear-gradient");
 
   await steps.first().scrollIntoViewIfNeeded();
   const tops = await steps.evaluateAll((all) => all.map((step) => Math.round(step.getBoundingClientRect().top)));
   const columns = new Set(await steps.evaluateAll((all) => all.map((step) => Math.round(step.getBoundingClientRect().left)))).size;
-  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+  if (isWide(page.viewportSize()?.width)) {
     expect(new Set(tops).size, "one row").toBe(1);
     expect(columns).toBe(4);
-  } else {
+  } else if ((page.viewportSize()?.width ?? 0) < 640) {
     expect(new Set(tops).size, "one column").toBe(4);
     expect(columns).toBe(1);
   }
 });
 
-test("the closing band is centred and shows the three channels, WhatsApp first and leading to the quote form", async ({ page }) => {
+test("RF-55: four of the general questions, in native details, the first one open, and a link to all of them", async ({ page }) => {
+  await page.goto("/");
+  const questions = page.getByRole("region", { name: "Preguntas frecuentes." });
+  const items = questions.locator("details");
+  await expect(items.locator("summary")).toHaveText(["No tengo claro qué necesito. ¿Me pueden ayudar?", "Ya tengo un sitio web. ¿Lo pueden mejorar?", "¿Qué es un software a la medida?", "¿Qué cubre la garantía?"]);
+  expect(await items.evaluateAll((all) => all.map((item) => (item as HTMLDetailsElement).open))).toEqual([true, false, false, false]);
+  // The answers are the ones of the questions page, whole, and they are in the document even when folded.
+  for (const [index, id] of homeFaqIds.entries()) {
+    const faq = homeFaqs.find((candidate) => candidate.id === id);
+    expect(await items.nth(index).locator("p").evaluate((answer) => answer.textContent)).toBe(faq?.answer.es);
+  }
+  await items.nth(3).locator("summary").click();
+  await expect(items.nth(3).locator("p")).toBeVisible();
+
+  await items.first().scrollIntoViewIfNeeded();
+  const columns = new Set(await items.evaluateAll((all) => all.map((item) => Math.round(item.getBoundingClientRect().left)))).size;
+  expect(columns).toBe(isWide(page.viewportSize()?.width) ? 2 : 1);
+
+  const all = questions.getByRole("link", { name: "Ver todas las preguntas" });
+  await expect(all).toHaveAttribute("href", "/preguntas-frecuentes");
+});
+
+test("RF-56: the closing band has two sides, the quote button and the three channels named over their links", async ({ page }) => {
   await page.goto("/");
   const closing = page.getByRole("region", { name: "Hablemos de tu proyecto." });
-  expect(await closing.evaluate((section) => getComputedStyle(section).textAlign)).toBe("center");
+  const title = closing.getByRole("heading", { level: 2 });
+  await expect(title).toHaveText("Hablemos de tu proyecto.");
+  await expect(title.locator("span")).toHaveText("tu proyecto.");
+  expect(await title.locator("span").evaluate((accent) => getComputedStyle(accent).color)).toBe(BRONZE);
+  await expect(closing.getByText("No necesitas tenerlo todo definido. Cuéntanos la idea y te ayudamos a darle forma.")).toBeVisible();
   await expect(closing.getByText("Elige el canal de tu preferencia. Analizamos tu solicitud y respondemos con una cotización a la medida.")).toBeVisible();
-  const channels = closing.getByRole("list", { name: "Canales de contacto" }).getByRole("link");
-  await expect(channels).toHaveText(["WhatsApp", "Discord", "Correo"]);
-  await expect(channels.nth(0)).toHaveAttribute("href", "/contacto#cotizador");
+  await expect(closing.getByRole("link", { name: "Cotizar proyecto", exact: true })).toHaveAttribute("href", "/contacto#cotizador");
 
-  // Discord and e-mail are inert while their data is pending in site.config.ts.
+  await closing.scrollIntoViewIfNeeded();
+  const sides = await closing.locator(":scope > div").evaluateAll((all) => all.map((side) => Math.round(side.getBoundingClientRect().left)));
+  expect(sides).toHaveLength(2);
+  expect(new Set(sides).size, "two columns on a wide window, one on a phone").toBe(isWide(page.viewportSize()?.width) ? 2 : 1);
+
+  const channels = closing.getByRole("list", { name: "¿Prefieres conversar primero?" }).getByRole("listitem");
+  await expect(channels.locator(":scope > :first-child")).toHaveText(["WhatsApp", "Discord", "Correo"]);
+  // WhatsApp leads to the quote form, which writes the message.
+  await expect(channels.nth(0).getByRole("link", { name: "Escríbenos por WhatsApp" })).toHaveAttribute("href", "/contacto#cotizador");
+
+  // Discord and e-mail are inert, and without the arrow of a link, while their data is pending in site.config.ts.
   const pending: [number, boolean][] = [
     [1, siteConfig.contact.discordInvite.status === "pending"],
     [2, siteConfig.contact.email.status === "pending"],
   ];
   for (const [index, isPending] of pending) {
     if (!isPending) continue;
-    await expect(channels.nth(index)).toBeDisabled();
-    await expect(channels.nth(index)).not.toHaveAttribute("href", /.*/);
+    await expect(channels.nth(index).locator("a[href]")).toHaveCount(0);
+    expect(await channels.nth(index).locator(":scope > :last-child").evaluate((item) => getComputedStyle(item, "::after").content)).toBe("none");
   }
   if (pending.some(([, isPending]) => isPending)) await expect(closing.getByText("[Canales por activar]")).toBeVisible();
 });
 
-test("blocks come in as they enter the screen, and end in place", async ({ page }) => {
+test("RF-58: the carousel, its title and the buttons of the first screen are gone", async ({ page }) => {
   await page.goto("/");
-  const blocks = page.locator("main .reveal");
-  expect(await blocks.count()).toBeGreaterThanOrEqual(9);
-  // The entrance follows the scroll: it is not an animation that runs by itself.
-  const supported = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
-  test.skip(!supported, "this browser has no scroll-driven animations: the blocks are simply in place");
-  const last = blocks.last();
-  await last.scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 400);
-  await expect.poll(() => last.evaluate((block) => getComputedStyle(block).opacity)).toBe("1");
-  await expect.poll(() => last.evaluate((block) => getComputedStyle(block).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+  await expect(page.locator(".carousel, [role=tablist]")).toHaveCount(0);
+  await expect(page.getByText("Cinco líneas, un mismo criterio.")).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("link", { name: "Ver servicios", exact: true })).toHaveCount(0);
+  // "Trabajo reciente" is not on the page while the portfolio is hidden.
+  if (!siteConfig.features.portfolio) await expect(page.getByRole("main").getByRole("link", { name: /portafolio/i })).toHaveCount(0);
 });
 
-test.describe("with reduced motion", () => {
-  test.use({ reducedMotion: "reduce" });
+// The body of the home page is drawn again in the browser (home-main.tsx, spec 014, decision 34):
+// what the browser draws has to be what the server wrote, or React throws the page away and starts over.
+test("the page the browser rebuilds is the one the server wrote", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" || /hydrat/i.test(message.text())) problems.push(message.text().slice(0, 300));
+  });
+  page.on("pageerror", (error) => problems.push(error.message.slice(0, 300)));
+  for (const path of ["/", "/en"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await page.locator("footer").scrollIntoViewIfNeeded();
+  }
+  expect(problems).toEqual([]);
+});
 
-  test("every block is in place from the start", async ({ page }) => {
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the home page is whole: its six lines, its services, its questions and its closing band", async ({ page }) => {
     await page.goto("/");
-    const states = await page.locator("main .reveal").evaluateAll((all) => all.map((block) => `${getComputedStyle(block).opacity} ${getComputedStyle(block).transform}`));
-    expect(states.length).toBeGreaterThanOrEqual(9);
-    expect(new Set(states)).toEqual(new Set(["1 none"]));
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 2 })).toHaveText([...LINES.map((line) => line.title), "Qué podemos hacer por tu proyecto.", "Cómo trabajamos.", "Preguntas frecuentes.", "Hablemos de tu proyecto."]);
+    await expect(main.locator("[data-scene]")).toHaveCount(6);
+    await expect(main.locator("details")).toHaveCount(4);
+    // A question opens without script: it is a native control.
+    await main.locator("details").nth(1).locator("summary").click();
+    await expect(main.locator("details").nth(1).locator("p")).toBeVisible();
   });
 });

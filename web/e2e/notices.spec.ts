@@ -109,13 +109,18 @@ test("the notice comes and goes with the page, without reloading the document (R
   });
   await expect(footer).toContainText(es.Footer.minecraftNotice);
 
-  // The strip of lines in the footer is there at every width.
-  await footer.locator(`a[href="${discord}"]`).click();
+  // From the footer to the services page, and from its card to the page of Discord: links of the
+  // site at every width, followed without loading a document.
+  await footer.getByRole("navigation", { name: es.Footer.label }).locator(`a[href="${localizedPath("/servicios", "es")}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`${localizedPath("/servicios", "es")}$`));
+  await page.getByRole("main").locator(`a[href="${discord}"]`).first().click();
   await expect(page).toHaveURL(new RegExp(`${discord}$`));
   await expect(footer).toContainText(es.Footer.discordNotice);
   await expect(footer).not.toContainText(es.Footer.minecraftNotice);
 
-  await footer.locator(`a[href="${minecraft}"]`).click();
+  // And back, the way the visitor came.
+  await page.goBack();
+  await page.goBack();
   await expect(page).toHaveURL(new RegExp(`${minecraft}$`));
   await expect(footer).toContainText(es.Footer.minecraftNotice);
   await expect(footer).not.toContainText(es.Footer.discordNotice);

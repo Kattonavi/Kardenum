@@ -1,34 +1,204 @@
 import type { Localized } from "../i18n/locales";
-import { serviceLines } from "./service-lines";
-import type { Faq, ProcessStep, ServiceLine, ServiceLineId } from "./types";
+import type { AppPathname } from "../routes";
+import type { Faq, ProcessStep, ServiceLineId } from "./types";
 
 /**
- * The lines the home page shows until round 5 replaces it (spec 014, decision 3): the five it had,
- * without the Excel line. Its carousel is built for five scenes, and its document has no room for
- * a sixth line (it fits in the first TCP flight with 200 bytes to spare). The home page of the
- * round 5 mockups, with its six lines, takes this away.
+ * A chip of a line screen of the home page: a service of the line. It leads to the page of that
+ * service when it is public and, until then (or when the service has no page), to the services
+ * of the page of its line (spec 014, RF-52).
  */
-export const homeLines = serviceLines.filter((line): line is ServiceLine & { readonly id: Exclude<ServiceLineId, "excel"> } => line.id !== "excel");
+export type HomeChip = { readonly label: Localized<string>; readonly subpage?: AppPathname };
 
 /**
- * Lines shown as a large block on the home page, with the services named next to their scene
- * (docs/handoff/fase-2/maquetas). The other lines are cards. The names are the ones of each
- * line page, in the short form of the mockup.
+ * What each line says on its screen of the home page (docs/handoff/ronda-5/BRIEF-RONDA-5.md,
+ * "Textos nuevos del inicio"): the title is the search of the line, and the sentence replaces,
+ * only here, the short one of service-lines.ts. `quote` is the label of the main button of the
+ * page of the line (its hero.cta; content.test.ts checks they are the same). The English says
+ * "month-end closing" where the brief said "monthly closing" (spec 014, decision 19).
  */
-export const featuredLineServices: Partial<Record<ServiceLineId, readonly Localized<string>[]>> = {
-  desarrollo: [
-    { es: "Sitios web", en: "Websites" },
-    { es: "Tiendas online", en: "Online stores" },
-    { es: "Aplicaciones web", en: "Web applications" },
-    { es: "Software a la medida", en: "Custom software" },
-  ],
-  diseno: [
-    { es: "Identidad visual", en: "Brand identity" },
-    { es: "Piezas para redes", en: "Social media graphics" },
-    { es: "Presentaciones", en: "Presentations" },
-    { es: "Catálogos", en: "Catalogs" },
-  ],
+export const homeLines: Record<ServiceLineId, { readonly title: Localized<string>; readonly text: Localized<string>; readonly quote: Localized<string>; readonly view: Localized<string>; readonly chips: readonly HomeChip[] }> = {
+  desarrollo: {
+    title: { es: "Desarrollo web", en: "Web development" },
+    text: {
+      es: "Sitios web, tiendas online, aplicaciones web y software a la medida. El código fuente siempre es tuyo.",
+      en: "Websites, online stores, web apps and custom software. The source code is always yours.",
+    },
+    quote: { es: "Cotizar proyecto", en: "Get a quote" },
+    view: { es: "Ver desarrollo", en: "View development" },
+    chips: [
+      { label: { es: "Sitios web", en: "Websites" } },
+      { label: { es: "Tiendas online", en: "Online stores" }, subpage: "/servicios/desarrollo/tiendas-online" },
+      { label: { es: "Aplicaciones web", en: "Web apps" } },
+      { label: { es: "Software a la medida", en: "Custom software" }, subpage: "/servicios/desarrollo/software-a-la-medida" },
+    ],
+  },
+  excel: {
+    title: { es: "Soluciones en Excel", en: "Excel solutions" },
+    text: {
+      es: "Mejoramos el Excel que ya usas o armamos uno a la medida: inventario diario, cierre de mes, conciliación y auditoría. Funciona en el Excel que ya tienes, sin instalar nada.",
+      en: "We improve the Excel you already use or build one around you: daily inventory, month-end closing, reconciliation and audits. It works in the Excel you already have, with nothing to install.",
+    },
+    quote: { es: "Cotizar Excel", en: "Get an Excel quote" },
+    view: { es: "Ver Excel", en: "View Excel" },
+    chips: [
+      { label: { es: "Inventario y cierre diario", en: "Inventory and daily closing" } },
+      { label: { es: "Cierre de mes", en: "Month-end closing" } },
+      { label: { es: "Conciliación de pagos", en: "Payment reconciliation" } },
+      { label: { es: "Auditoría de inventario", en: "Inventory audit" } },
+    ],
+  },
+  diseno: {
+    title: { es: "Diseño de marca", en: "Brand design" },
+    text: {
+      es: "Identidad visual, piezas para redes, presentaciones y catálogos, con archivos editables.",
+      en: "Brand identity, social media pieces, presentations and catalogs, with editable files.",
+    },
+    quote: { es: "Cotizar diseño", en: "Get a design quote" },
+    view: { es: "Ver diseño", en: "View design" },
+    chips: [
+      { label: { es: "Identidad visual", en: "Brand identity" } },
+      { label: { es: "Piezas para redes", en: "Social media pieces" } },
+      { label: { es: "Presentaciones", en: "Presentations" } },
+      { label: { es: "Catálogos", en: "Catalogs" } },
+    ],
+  },
+  video: {
+    title: { es: "Video y animación", en: "Video and animation" },
+    text: {
+      es: "Edición de video, motion graphics y animación 2D, en el formato de cada red.",
+      en: "Video editing, motion graphics and 2D animation, in each platform's format.",
+    },
+    quote: { es: "Cotizar video", en: "Get a video quote" },
+    view: { es: "Ver video y animación", en: "View video and animation" },
+    chips: [
+      { label: { es: "Edición de video", en: "Video editing" } },
+      { label: { es: "Motion graphics", en: "Motion graphics" } },
+      { label: { es: "Animación 2D", en: "2D animation" } },
+    ],
+  },
+  minecraft: {
+    title: { es: "Servidores de Minecraft", en: "Minecraft servers" },
+    text: {
+      es: "Plugins a la medida, configuración de servidores y networks, launchers y tiendas Tebex.",
+      en: "Custom plugins, server and network setup, launchers and Tebex stores.",
+    },
+    quote: { es: "Cotizar por Discord", en: "Get a quote on Discord" },
+    view: { es: "Ver Minecraft", en: "View Minecraft" },
+    chips: [
+      { label: { es: "Plugins", en: "Plugins" }, subpage: "/servicios/minecraft/plugins" },
+      { label: { es: "Servidores y networks", en: "Servers and networks" }, subpage: "/servicios/minecraft/servidores" },
+      { label: { es: "Tiendas Tebex", en: "Tebex stores" }, subpage: "/servicios/minecraft/tebex" },
+      { label: { es: "Launchers", en: "Launchers" } },
+    ],
+  },
+  discord: {
+    title: { es: "Bots de Discord", en: "Discord bots" },
+    text: {
+      es: "Bots a la medida, configuración de servidores, sistemas de tickets y seguridad.",
+      en: "Custom bots, server setup, ticket systems and security.",
+    },
+    quote: { es: "Cotizar por Discord", en: "Get a quote on Discord" },
+    view: { es: "Ver Discord", en: "View Discord" },
+    chips: [
+      { label: { es: "Bots a la medida", en: "Custom bots" }, subpage: "/servicios/discord/bots" },
+      { label: { es: "Configuración de servidores", en: "Server setup" } },
+      { label: { es: "Tickets", en: "Tickets" } },
+      { label: { es: "Seguridad", en: "Security" } },
+    ],
+  },
 };
+
+/** One row of "Qué podemos hacer por tu proyecto": a service, what it is, and the page it leads to. */
+export type HomeService = {
+  readonly title: Localized<string>;
+  readonly text: Localized<string>;
+  readonly line: ServiceLineId;
+  /** Its own page, once public; until then the row leads to the page of its line. */
+  readonly subpage?: AppPathname;
+};
+
+/** The eight services of the home page, in the order of the brief of round 5. */
+export const homeServices: readonly HomeService[] = [
+  {
+    title: { es: "Sitios web", en: "Websites" },
+    text: { es: "La presencia oficial de tu negocio: quién eres, qué ofreces y cómo contactarte.", en: "Your business's official presence: who you are, what you offer and how to reach you." },
+    line: "desarrollo",
+  },
+  {
+    title: { es: "Tiendas online", en: "Online stores" },
+    text: { es: "Catálogo, carrito y pagos en un mismo lugar.", en: "Catalog, cart and payments in one place." },
+    line: "desarrollo",
+    subpage: "/servicios/desarrollo/tiendas-online",
+  },
+  {
+    title: { es: "Aplicaciones y software a la medida", en: "Custom apps and software" },
+    text: { es: "Plataformas y sistemas para operar, gestionar y ordenar procesos.", en: "Platforms and systems to operate, manage and organize processes." },
+    line: "desarrollo",
+    subpage: "/servicios/desarrollo/software-a-la-medida",
+  },
+  {
+    title: { es: "Soluciones en Excel", en: "Excel solutions" },
+    text: {
+      es: "Inventario diario, cierre de mes, conciliación y auditoría sobre el Excel que ya usas.",
+      en: "Daily inventory, month-end closing, reconciliation and audits on the Excel you already use.",
+    },
+    line: "excel",
+  },
+  {
+    title: { es: "Identidad visual y piezas gráficas", en: "Brand identity and graphic pieces" },
+    text: { es: "Marca, piezas para redes, presentaciones y catálogos.", en: "Branding, social media pieces, presentations and catalogs." },
+    line: "diseno",
+  },
+  {
+    title: { es: "Edición de video y animación 2D", en: "Video editing and 2D animation" },
+    text: { es: "Videos, motion graphics y animación para redes y marcas.", en: "Videos, motion graphics and animation for social media and brands." },
+    line: "video",
+  },
+  {
+    title: { es: "Plugins y servidores de Minecraft", en: "Minecraft plugins and servers" },
+    text: { es: "Plugins, servidores y networks, launchers y tiendas Tebex.", en: "Plugins, servers and networks, launchers and Tebex stores." },
+    line: "minecraft",
+  },
+  {
+    title: { es: "Bots y servidores de Discord", en: "Discord bots and servers" },
+    text: { es: "Bots, roles y permisos, tickets y seguridad.", en: "Bots, roles and permissions, tickets and security." },
+    line: "discord",
+  },
+];
+
+/** The questions the home page shows, of the seven general ones, in the order of the brief of round 5. The first one is open. */
+export const homeFaqIds = ["que-necesito", "mejorar-sitio", "software-a-la-medida", "garantia"] as const;
+
+/**
+ * The texts of the home page that are not part of a list (docs/handoff/ronda-5/BRIEF-RONDA-5.md,
+ * "Textos nuevos del inicio"). They live here, with the rest of its content, and not in the
+ * interface messages: the home page is drawn by a client component (home-main.tsx), which takes
+ * its texts from the code it is bundled with, and the messages never reach the browser.
+ * `servicesId` and `quoteId` are the anchors of the services of a line page and of the quote
+ * form, the same ones the messages name (content.test.ts checks it).
+ */
+export const homeTexts = {
+  heroTitle: { es: "Software, diseño y video.", en: "Software, design and video." },
+  heroTitleAccent: { es: "Un solo estudio.", en: "One studio." },
+  heroText: { es: "Un estudio para llevar tu proyecto de la idea a algo que puedas mostrar con orgullo. Escuchamos, proponemos y construimos contigo cada parte.", en: "A studio to take your project from an idea to something you can show with pride. We listen, propose and build every part with you." },
+  heroScroll: { es: "Desliza para explorar", en: "Scroll to explore" },
+  indexLabel: { es: "Líneas de servicio", en: "Service lines" },
+  studioLabel: { es: "El estudio", en: "The studio" },
+  studioTitle: { es: "Qué podemos hacer por tu proyecto.", en: "What we can do for your project." },
+  studioText: {
+    es: "Kardenum es un estudio independiente de desarrollo web, diseño, video y animación, con soluciones en Excel y servicios para Minecraft y Discord. Trabajamos en español y en inglés, y cada proyecto se cotiza a la medida.",
+    en: "Kardenum is an independent studio for web development, design, video and animation, with Excel solutions and services for Minecraft and Discord. We work in Spanish and English, and every project is quoted to measure.",
+  },
+  studioLink: { es: "Explorar todos los servicios", en: "Explore all services" },
+  processLabel: { es: "Proceso", en: "Process" },
+  processTitle: { es: "Cómo trabajamos.", en: "How we work." },
+  stepLabel: { es: "Paso", en: "Step" },
+  faqLabel: { es: "Antes de empezar", en: "Before we start" },
+  faqTitle: { es: "Preguntas frecuentes.", en: "Frequently asked questions." },
+  faqLink: { es: "Ver todas las preguntas", en: "View all questions" },
+  servicesId: { es: "servicios", en: "services" },
+  quoteId: { es: "cotizador", en: "quote" },
+} as const satisfies Record<string, Localized<string>>;
 
 /** How we work, in four steps (texts approved in docs/handoff/docs/textos-sitio.md). */
 export const processSteps: readonly ProcessStep[] = [

@@ -1,8 +1,6 @@
-import type { AppLocale } from "../i18n/locales";
-import { localizedPath } from "../routes";
 import { homeFaqs } from "./home";
 import { linePages } from "./lines";
-import { serviceLines } from "./service-lines";
+import { lineAnchor, serviceLines } from "./service-lines";
 import type { Faq, ServiceLine } from "./types";
 
 /**
@@ -27,7 +25,5 @@ export const faqGroups: readonly FaqGroup[] = [
   ...serviceLines.map((line) => ({ line, items: linePages[line.id].faq.items.filter((faq) => !generalAnswers.has(faq.answer.es)) })),
 ];
 
-/** Anchor of a line's questions on the questions page: the last part of the line's own address, in the page's language. */
-export function faqAnchor(line: ServiceLine, locale: AppLocale): string {
-  return localizedPath(line.pathname, locale).split("/").pop() ?? line.id;
-}
+/** Anchor of a line's questions on the questions page: the anchor of the line (service-lines.ts). */
+export const faqAnchor = lineAnchor;

@@ -98,7 +98,11 @@ const nextConfig: NextConfig = {
   async headers() {
     const headers = [...securityHeaders()];
     if (!isSiteIndexable()) headers.push({ key: "X-Robots-Tag", value: NOINDEX_DIRECTIVE });
-    return [{ source: "/:path*", headers }];
+    return [
+      { source: "/:path*", headers },
+      // The sheet of the six scenes is named after its content (scripts/build-scenes.mjs): the browser can keep it for good.
+      { source: "/scenes/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
 };
 

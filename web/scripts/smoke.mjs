@@ -8,7 +8,7 @@ import { gzipSync } from "node:zlib";
 import { portfolioCases } from "@/content/cases";
 import { guides } from "@/content/guides";
 import { faqAnchor, faqGroups } from "@/content/faq";
-import { homeFaqs, homeLines } from "@/content/home";
+import { homeFaqIds, homeFaqs, homeLines, homeServices } from "@/content/home";
 import { getPageMeta, getPageName } from "@/content/pages";
 import { serviceLines } from "@/content/service-lines";
 import { subpages } from "@/content/subpages";
@@ -439,21 +439,24 @@ for (const locale of locales) {
 
   // The content is in the server HTML: nothing a visitor or a crawler reads depends on JavaScript.
   const html = decode(page.body);
-  // Until round 5 replaces the home page it shows the five lines it had (homeLines; spec 014, decision 3).
-  const missingLines = homeLines.filter((line) => !html.includes(line.name[locale]) || !html.includes(line.summary[locale]));
-  check(`[${locale}] the lines of the home page are in the HTML`, missingLines.length === 0, missingLines.map((line) => line.id).join(", "));
-  // The document of the home page fits in the first TCP flight (spec 012, decision 20): 14,600
-  // bytes with the response headers, which take about 1,040. Over that, Lighthouse counts one more
-  // round trip (150 ms of simulated LCP) and the performance of the open build falls under its
-  // minimum. Measured the same way on any server: the body as written, gzip at the default level.
+  // The six lines, each one with its screen (spec 014, RF-52): its title, its sentence and its chips are text of the page.
+  const missingLines = serviceLines.filter((line) => !html.includes(homeLines[line.id].title[locale]) || !html.includes(homeLines[line.id].text[locale]) || homeLines[line.id].chips.some((chip) => !html.includes(chip.label[locale])));
+  check(`[${locale}] the six lines of the home page are in the HTML, with their sentences and their chips`, missingLines.length === 0, missingLines.map((line) => line.id).join(", "));
+  // The document of the home page fits in the first TCP flight (spec 012, decision 20; spec 014,
+  // RF-8): 14,600 bytes with the response headers, which take about 1,040. Over that, Lighthouse
+  // counts one more round trip (150 ms of simulated LCP) and the performance of the open build
+  // falls under its minimum. Measured the same way on any server: the body as written, gzip at the default level.
   const documentBytes = gzipSync(Buffer.from(page.body)).length;
   check(`[${locale}] the document of the home page fits in the first TCP flight (${documentBytes} of 13560 bytes, gzip)`, documentBytes <= 13560, documentBytes <= 13560 ? "" : `${documentBytes - 13560} bytes over`);
-  // Since the phase 2 redesign the questions are not on the home page (spec 012, RF-32).
-  const strayFaqs = homeFaqs.filter((faq) => html.includes(faq.question[locale]));
-  check(`[${locale}] the home page does not carry the questions`, strayFaqs.length === 0, strayFaqs.map((faq) => faq.id).join(", "));
+  // Four of the general questions are on the home page, with their answers (spec 014, RF-55); the other three, only on the questions page.
+  const shownFaqs = homeFaqs.filter((faq) => html.includes(faq.question[locale]));
+  check(`[${locale}] the home page carries its four questions, with their answers`, shownFaqs.map((faq) => faq.id).sort().join() === [...homeFaqIds].sort().join() && shownFaqs.every((faq) => html.includes(faq.answer[locale])), shownFaqs.map((faq) => faq.id).join(", "));
+  // What the studio is and its eight services are text of the page too (RF-53).
+  const missingServices = homeServices.filter((service) => !html.includes(service.title[locale]) || !html.includes(service.text[locale]));
+  check(`[${locale}] the eight services of the home page are in the HTML`, missingServices.length === 0, missingServices.map((service) => service.title.es).join(", "));
   // The scenes of the lines and the pause control arrive in the server HTML, with no inline style.
   const scenes = new Set([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]));
-  check(`[${locale}] the scenes of the lines of the home page are in the HTML`, homeLines.every((line) => scenes.has(line.id)), [...scenes].join(", "));
+  check(`[${locale}] the scenes of the six lines are in the HTML`, serviceLines.every((line) => scenes.has(line.id)), [...scenes].join(", "));
   check(`[${locale}] the page has its pause control and no inline style`, html.includes('class="motion-toggle') && !/\sstyle="/.test(page.body) && !/<style[\s>]/.test(page.body));
 }
 const logo = await fetch(new URL("/logo.png", base));
