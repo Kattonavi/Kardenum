@@ -1,0 +1,215 @@
+# 014 · Ronda 5: el sitio en formato landing
+
+**Estado:** en construcción (2026-12-03). Avance, decisiones y evidencia: `docs/revisiones/ronda-5-bitacora.md`.
+**Fuente:** `docs/handoff/ronda-5/BRIEF-RONDA-5.md`, las dos maquetas del inicio (`docs/handoff/ronda-5/maquetas/`, a
+1440 y 390 px) y el contenido del paquete (`contenido/`, `piezas/`). No hubo entrevista: el brief trae las decisiones
+del fundador del 3 de diciembre y pide decidir sin preguntar lo que no defina.
+**Reemplaza** de las specs 012 y 013 lo que el brief contradice: el carrusel del inicio (012, RF-20 a RF-25), las cinco
+líneas y sus números, las preguntas fuera del inicio (012, RF-32), los títulos en mayúsculas y en peso 800 (012,
+decisiones 7 y 24), la primera pantalla 55/45 con un título de 41 px (013, RF-20 a RF-26) y los botones en mayúsculas.
+Siguen vigentes sus reglas de lote: sin estilos en línea, animación solo con CSS sobre `transform` y `opacity`,
+movimiento reducido, los dos idiomas a la par, accesibilidad AA, Lighthouse de 95 o más y el presupuesto de bytes del
+documento del inicio.
+
+**No se toca:** rutas existentes, idiomas, canonical y hreflang, cabeceras de seguridad y CSP, variables de Railway,
+`SITE_INDEXABLE`, el workflow `verify-deploy`, el cotizador (salvo la línea nueva), las páginas legales ni los textos
+que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a buscadores.
+
+## Requisitos
+
+### Reglas de todo el lote
+
+| # | Requisito |
+|---|---|
+| RF-1 | Ninguna página DEBE llevar atributos `style` ni `<style>` en línea. |
+| RF-2 | Toda animación DEBE ser CSS y animar solo `transform` y `opacity`. Lo que la maqueta mueve con `left` (cabezal de la línea de tiempo) DEBE moverse con `transform`. Sin dependencias nuevas. |
+| RF-3 | CUANDO el visitante pide movimiento reducido, o el navegador no soporta `animation-timeline`, toda página DEBE verse completa: ningún contenido oculto o a medio aparecer. |
+| RF-4 | Todo texto nuevo DEBE existir en español y en inglés, con las mismas claves. |
+| RF-5 | Cada página DEBE tener un solo `<h1>`, objetivos táctiles de 44 px, foco visible y contraste AA. |
+| RF-6 | Bronce como texto solo sobre Tinta (y sobre `#1C1B19`). Sobre fondos claros el texto de acento DEBE ser `#7A5C14`. Sobre una pantalla con fondo Bronce todo el texto DEBE ir en Tinta, nunca en Piedra ni en un tono de acento. |
+| RF-7 | Lighthouse en celular DEBE dar 95 o más en las cuatro categorías (SEO sobre el build abierto); CLS hasta 0,1; LCP hasta 2,5 s; INP hasta 200 ms. |
+| RF-8 | El documento del inicio DEBE seguir cabiendo en la primera ráfaga de TCP (13.560 bytes de cuerpo en gzip) en los dos idiomas, y la prueba de humo DEBE seguir vigilándolo. SI una escena no cabe, ENTONCES se simplifica la escena. |
+
+### A · Títulos, etiquetas, botones y enlaces (rebanada 2)
+
+| # | Requisito |
+|---|---|
+| RF-10 | Los títulos (`h1`, `h2` y los `h3` de tarjeta, paso, fila y pregunta) de todas las páginas, la 404 incluida, DEBEN ir en caja normal, sin mayúsculas forzadas: Archivo, ancho 108, peso 500, interletrado −0,03 em e interlineado entre 0,95 y 1,05 en `h1` y `h2`. |
+| RF-11 | Tamaños de referencia a 1440 px: `h2` de sección 56 px; `h3` de tarjeta entre 26 y 38 px. A 390 px: 36 y 24 px. Entre los dos anchos el tamaño DEBE crecer de forma continua. |
+| RF-12 | Los títulos de sección DEBEN terminar en punto. Un título que hoy no lo lleva lo gana; ninguna otra palabra de un título existente cambia. |
+| RF-13 | El nombre "KARDENUM" del logo NO DEBE cambiar (ancho 125, peso 600, mayúsculas). |
+| RF-14 | Las etiquetas DEBEN ir en JetBrains Mono, 12 px, mayúsculas, interletrado 0,14 em, precedidas por un cuadro de 8 px. Sobre fondo claro su texto va en Grafito. |
+| RF-15 | El botón principal DEBE ser: fondo Bronce, texto Tinta, Archivo peso 600 a 15 px en caja normal, alto mínimo 50 px, sin esquinas redondeadas y con una flecha diagonal a la derecha. Sobre fondo Bronce o Niebla DEBE ir en Tinta con texto Piedra. |
+| RF-16 | El enlace de acción ("Ver desarrollo", "Ver proyecto") DEBE ser texto con subrayado de 1 px y la misma flecha, con alto mínimo de 44 px. |
+| RF-17 | Las fichas DEBEN tener borde de 1 px, alto de 44 px y texto de 14 px, y DEBEN ser enlaces cuando su destino existe y es público. |
+| RF-18 | El cambio de tipografía NO DEBE mover la página al llegar las fuentes (prueba interna de 0,03). |
+
+### B · Línea Excel y renumeración (rebanada 3)
+
+| # | Requisito |
+|---|---|
+| RF-20 | DEBE existir la página `/servicios/excel` (`/en/services/excel`) con el contenido de `contenido/linea-excel.ts`, con metadatos, migas, hreflang, imagen OG y datos estructurados `Service`, y DEBE entrar al sitemap y a la prueba de humo. |
+| RF-21 | Las líneas DEBEN ser seis, en este orden y con estos números: I Desarrollo, II Excel, III Diseño, IV Video y animación, V Minecraft, VI Discord. Las etiquetas de las imágenes OG y de las páginas DEBEN usar los números nuevos. |
+| RF-22 | Excel DEBE aparecer en el desplegable de Servicios, el menú de celular, el índice de servicios, el pie, el cotizador (con sus seis tipos de proyecto) y como grupo propio en la página de preguntas. |
+| RF-23 | Las páginas de Excel DEBEN mostrar en el pie el aviso de no afiliación con Microsoft, con la misma mecánica que los de Minecraft y Discord, y ninguna otra página DEBE mostrarlo. |
+| RF-24 | Donde el sitio dice "cinco líneas" DEBE decir "seis líneas" (en inglés, "six"). |
+| RF-25 | La página de Excel DEBE llevar una escena propia, con las reglas de RF-31. |
+
+### C · Escenas, versión 2 (rebanada 4)
+
+| # | Requisito |
+|---|---|
+| RF-30 | DEBEN existir seis escenas, una por línea, como componentes de servidor sin JavaScript, cada una con la pieza principal y las piezas flotantes de la tabla del brief ("Escenas (versión 2)"). |
+| RF-31 | Cada escena DEBE tener proporción fija 16:11,5 en escritorio y escalar con su contenedor (`container-type: inline-size`; medidas en `cqw` y `em`), DEBE llevar `role="img"` con `aria-label` traducido y su interior oculto a lectores de pantalla, y sus palabras DEBEN estar traducidas y no ser texto del documento. |
+| RF-32 | Las escenas NO DEBEN llevar nombres de clientes, cifras de resultados, arte oficial de Minecraft, ni la interfaz o el logo exactos de Discord o de Excel. |
+| RF-33 | En celular cada escena DEBE mostrar la pieza principal y una sola pieza flotante, la que indica la tabla del brief. |
+| RF-34 | Las piezas flotantes DEBEN tener un vaivén vertical de unos 5 px y las piezas DEBEN entrar al aparecer en pantalla (mejora con `animation-timeline: view()`). Dentro: cursor que parpadea, barras que suben, mensajes y líneas de consola en orden y cabezal de la línea de tiempo. |
+| RF-35 | Toda página con escenas DEBE conservar un control visible que pausa el movimiento de todas las escenas de la página, sin JavaScript (WCAG 2.2.2). Con la pausa, cada escena queda en su composición completa. |
+
+### D · Pantalla de línea y páginas de línea (rebanada 5)
+
+| # | Requisito |
+|---|---|
+| RF-40 | DEBE existir un componente "pantalla de línea": ocupa al menos una pantalla (alto mínimo cercano a 100svh, con tope) con el fondo, el color de texto y el botón de su línea según la tabla del brief. |
+| RF-41 | En escritorio DEBE ir en dos columnas (texto 0,9 y escena 1,1), con el texto a la izquierda en las líneas impares y a la derecha en las pares. En celular, texto arriba y escena debajo. |
+| RF-42 | El lado del texto DEBE llevar, en orden: el marcador de línea (seis cuadros, relleno el de la línea) con la etiqueta "LÍNEA II · EXCEL", el título, una frase, las fichas, el botón de cotizar y el enlace de la línea. |
+| RF-43 | La escena DEBE ir dentro de un marco de dos esquinas del corchete del logo (arriba a la izquierda y abajo a la derecha, 2 px). |
+| RF-44 | En cada una de las seis páginas de línea la primera pantalla DEBE ser la pantalla de su línea, con su escena y con el `h1` que la página ya tiene. Debajo, las secciones de siempre con todo su texto, alternando fondos claros y oscuros. |
+| RF-45 | El título de la pantalla de línea DEBE medir 76 px a 1440 px y 44 px a 390 px cuando es el título corto del inicio. El `h1` largo de una página de línea DEBE caber en su columna sin desbordarla y sin bajar de 32 px en escritorio. |
+
+### E · Inicio (rebanada 6)
+
+| # | Requisito |
+|---|---|
+| RF-50 | El inicio DEBE seguir las maquetas, con los textos exactos de la tabla del brief, en este orden: portada, seis pantallas de línea, "Qué podemos hacer por tu proyecto", "Cómo trabajamos", preguntas frecuentes y cierre. ("Trabajo reciente" entra en la rebanada 7, entre las líneas y los servicios.) |
+| RF-51 | La portada DEBE llevar solo el `h1` en dos renglones (54 y 148 px a 1440; 24 y 60 px a 390) y el párrafo, centrados, sin etiqueta ni botones; abajo, "Desliza para explorar" que lleva a la primera pantalla de línea y, en escritorio, un índice de las seis líneas (número romano y nombre) que lleva a cada pantalla. |
+| RF-52 | En el inicio el título de cada pantalla de línea DEBE ser un `h2`; su frase y sus fichas son las de la tabla del brief; las fichas enlazan a su subpágina cuando es pública y, si no, a la sección de servicios de la página de la línea. |
+| RF-53 | "Qué podemos hacer por tu proyecto" DEBE ir en dos columnas: a la izquierda, fija al bajar, etiqueta, título, definición del estudio y enlace a Servicios; a la derecha, la lista numerada de ocho servicios, cada fila con enlace a su página o subpágina pública. La definición DEBE ser texto del documento. |
+| RF-54 | "Cómo trabajamos" DEBE ir sobre Tinta con los cuatro pasos actuales, cada uno con un cuadro bronce y una línea que los une. |
+| RF-55 | Las preguntas DEBEN ser las cuatro del brief, con sus respuestas actuales, en `<details>` a dos columnas, la primera abierta, y con enlace a la página completa. |
+| RF-56 | El cierre DEBE ir en dos columnas: etiqueta, título ("tu proyecto." en bronce) y frase a la izquierda; frase, botón "Cotizar proyecto" y los tres canales en lista a la derecha. |
+| RF-57 | La cabecera DEBE llevar: logo, Servicios (desplegable con las seis líneas), Nosotros, Contacto, ES / EN y el botón "Cotizar proyecto"; en celular, ES / EN y el botón del menú. El pie DEBE llevar logo, Servicios, Nosotros, Preguntas frecuentes, Privacidad, Términos, "Volver al inicio" y © del año. |
+| RF-58 | El carrusel (componente, hoja de estilos y pruebas), sus pestañas, el título "Cinco líneas, un mismo criterio." y los botones de la primera pantalla DEBEN salir del inicio y del repositorio. |
+
+### F · Casos y "Trabajo reciente" (rebanada 7)
+
+| # | Requisito |
+|---|---|
+| RF-60 | DEBEN existir los seis casos de `contenido/casos.md`, con sus textos y el texto alternativo de cada imagen en los dos idiomas. Lo que el fundador no ha confirmado va como pendiente y NO se rellena: un caso muestra solo lo que tiene. |
+| RF-61 | El caso de Excel DEBE llevar a la vista la nota de que las imágenes usan datos de prueba ficticios. |
+| RF-62 | Las imágenes de los casos DEBEN pasar por el componente de imagen del proyecto, con ancho y alto declarados y carga diferida, respetar el tope de 2400 px y 800 KB, y ninguna DEBE estar en la primera pantalla del inicio. |
+| RF-63 | `features.portfolio` DEBE quedar encendido: el portafolio y sus casos son públicos, entran al menú y al sitemap, y el filtro por línea incluye Excel. |
+| RF-64 | El inicio DEBE mostrar "Trabajo reciente" con los seis casos en el orden del brief: Almario destacado a lo ancho, cuatro en dos columnas y las piezas para redes a lo ancho; cada tarjeta con imagen 16:10, etiqueta de línea, nombre, una frase y "Ver proyecto"; arriba a la derecha, "Ver todos los proyectos". |
+| RF-65 | CUANDO una línea tiene al menos un caso, su página DEBE mostrar la sección "Trabajo de esta línea" con la misma tarjeta. |
+| RF-66 | CON el portafolio encendido, el sitio NO DEBE poder abrirse a buscadores mientras una línea no tenga un caso publicado (hoy falta Video); cerrado, DEBE compilar y publicarse. |
+| RF-67 | Lighthouse en celular medido sobre Railway con "Trabajo reciente" publicado DEBE dar 95 o más en el inicio; por debajo, la sección no queda publicada. |
+
+### G · Subpáginas e índice de servicios (rebanada 8)
+
+| # | Requisito |
+|---|---|
+| RF-70 | `features.serviceSubpages` DEBE quedar encendido: las seis subpáginas son públicas, entran al sitemap y quedan enlazadas desde su línea, el índice y el inicio. |
+| RF-71 | Cada subpágina DEBE abrir con la pantalla de su línea (su color y su escena) y su propio `h1`; el resto, como la página de línea. Sus títulos y descripciones siguen provisionales. |
+| RF-72 | El índice de servicios DEBE mostrar seis filas grandes, una por línea, cada una con su escena en pequeño, su frase, sus fichas y su botón. |
+
+### H · Resto de páginas y buscadores (rebanada 9)
+
+| # | Requisito |
+|---|---|
+| RF-80 | Nosotros, Contacto, preguntas frecuentes, portafolio, casos, guías, legales y 404 DEBEN heredar títulos, etiquetas, botones, pie y la entrada al bajar, sin escenas y sin cambiar su contenido ni su estructura. |
+| RF-81 | CUANDO el sitio está abierto, `robots.txt` DEBE permitir todo y además nombrar y permitir a `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User` y `PerplexityBot`. MIENTRAS está cerrado DEBE seguir bloqueando todo. |
+| RF-82 | NO se crea `llms.txt` ni marcado especial para IA. |
+| RF-83 | La descripción del inicio DEBE mencionar también Excel, Minecraft y Discord; su título se conserva. |
+
+## Decisiones (tomadas sin preguntar, según "Cómo decidir sin preguntar" del brief)
+
+1. **El brief es la aprobación de esta spec.** Trae las decisiones del fundador y el encargo de ejecutarlo por
+   rebanadas; no hay ronda de aprobación aparte.
+2. **Con el portafolio encendido, "una pieza por línea" pasa a frenar solo la apertura (RF-66).** Hoy esa regla corta
+   cualquier build (`assertPortfolioReady` en `next.config.ts`; spec 005, RF-7), abierto o cerrado, y Video no tiene
+   pieza: con el código actual encender el flag rompería el despliegue. El brief describe el freno como "el sitio no
+   podrá abrirse hasta tener una pieza por línea" y ordena encender el flag, así que la regla se mueve al freno de
+   lanzamiento. Es el único cambio al freno; lo demás no se toca. **A confirmar por el fundador.**
+3. **Entre la rebanada 3 y la 6 el inicio sigue con su carrusel y sus cinco líneas.** El carrusel está hecho para
+   cinco escenas (duraciones, pestañas y pruebas) y sale en la rebanada 6: rehacerlo para seis sería trabajo que se
+   tira. Excel aparece desde la rebanada 3 en todo lo demás (menús, índice, pie, cotizador, preguntas).
+4. **La escena de Excel de la rebanada 3 es su pieza principal** (la hoja de inventario); las flotantes y el
+   movimiento llegan con las otras cinco en la rebanada 4.
+5. **El título de las pantallas de línea del inicio no lleva punto** ("Desarrollo web", "Soluciones en Excel"): así
+   está en la tabla de textos y en las maquetas. Los títulos de sección sí.
+6. **Sobre la pantalla Bronce (Diseño) la parte acentuada del `h1` va en Tinta**, igual que el resto del título: no
+   hay un tono de acento con contraste AA sobre Bronce (RF-6).
+7. **El `h1` de las páginas de línea y de las subpáginas conserva sus cortes escritos** (`titleBeside`) y su tamaño
+   sale del ancho de su columna, con tope en los 76 px del brief: los títulos largos ("Desarrollo web y software a la
+   medida.") no caben a 76 px en la columna de texto.
+8. **El control de pausa (RF-35) va junto a la primera escena de cada página**, como hoy en las páginas interiores.
+   La maqueta no lo dibuja; es regla de accesibilidad.
+9. **Los títulos pequeños en mayúsculas del sitio (filas de servicios, pasos, opciones) pasan también a caja normal**
+   (RF-10): dos sistemas de título en el mismo sitio se verían como un error (mismo criterio de la decisión 24 de la
+   spec 012).
+10. **Las imágenes del paquete (`piezas/`) y el texto completo de Almario entran al repositorio con la rebanada 7**,
+    no con esta spec: el repositorio es público y esas piezas se hacen visibles al publicar los casos.
+11. **Los ítems 38, 41, 45 y 48 del backlog** eran condiciones para encender los flags. El brief los decide o los
+    cubre: 38 (títulos provisionales de las subpáginas: el brief los acepta así), 45 (enlaces entre líneas y casos:
+    RF-65), 48 (Lighthouse con imagen: RF-67). El 41 (la tabla de direcciones de las entradas viaja en todas las
+    páginas) sigue abierto: se mide su peso en la rebanada 7 y se corrige solo si el documento del inicio no cabe.
+12. **`verify-deploy` en verde, sin GitHub Actions.** Si GitHub no arranca los trabajos (la cuenta sigue con el aviso de
+    facturación del 2026-11-17) o Railway no avisa del despliegue, no cuenta como fallo de la rebanada: se confirma
+    que el commit desplegado es el subido y se corren desde este computador las comprobaciones del workflow corto
+    contra producción (humo, Lighthouse de sus tres páginas y el subconjunto de navegador), como decidió el fundador
+    en la tercera ronda de la spec 013. La corrida completa en GitHub sigue pendiente (backlog 81).
+
+## Fuera de alcance
+
+- Abrir el sitio a buscadores, variables de Railway, `features.guides`, `llms.txt`.
+- Lo que el fundador tiene pendiente (brief, "Pendiente del fundador"): rótulos y dueños de la plataforma de Minecraft y
+  del sistema de Discord, archivos sin marca de agua, piezas de Video, validación de palabras clave de Excel y la
+  revisión legal del aviso sobre Microsoft.
+- La rebanada de menos JavaScript en la cabecera (backlog 80).
+- Mejora opcional del brief: el fondo que cambia de un color al siguiente al bajar. Solo si sobra presupuesto.
+
+## Plan (una rebanada a la vez: clon limpio en verde → push → `verify-deploy` en verde)
+
+| # | Rebanada | RF | Hecho cuando |
+|---|---|---|---|
+| 1 | Spec de la ronda, plan y bitácora | — | Commit de documentos en `main` (un push sin `web/**` no despliega) |
+| 2 | Títulos, etiquetas, botones y enlaces en todo el sitio | RF-10 a RF-18 | Puerta completa; `titles.spec.ts`, `type-scale.test.ts` y `fonts.spec.ts` al sistema nuevo |
+| 3 | Línea Excel y renumeración | RF-20 a RF-25 | Puerta completa; humo con la página nueva en sitemap y hreflang |
+| 4 | Las seis escenas, versión 2 | RF-30 a RF-35 | Puerta completa; `scenes.spec.ts` y `motion-rules.test.ts`; capturas junto a la maqueta |
+| 5 | Pantalla de línea y las seis páginas de línea | RF-40 a RF-45 | Puerta completa; `titles.spec.ts` y `lines.spec.ts` |
+| 6 | Inicio completo, sin "Trabajo reciente"; retiro del carrusel | RF-50 a RF-58 | Puerta completa; `home.spec.ts`; documento del inicio dentro del presupuesto |
+| 7 | Casos, `features.portfolio` y "Trabajo reciente" | RF-60 a RF-67 | Puerta completa; Lighthouse en Railway del inicio y de un caso |
+| 8 | Subpáginas con el sistema, `features.serviceSubpages` e índice de servicios | RF-70 a RF-72 | Puerta completa; `subpages.spec.ts` |
+| 9 | Resto de páginas y `robots.ts` | RF-80 a RF-83 | Puerta completa; humo del build abierto para `robots.txt` |
+| 10 | Revisiones del lote: código, seguridad, navegador, SEO técnico y diseño contra las maquetas | — | Crítico y Alto aplicados; lo demás al backlog; informe final |
+
+**Puerta completa** = en un clon limpio del commit: `pnpm build` (lint, tipos, unitarias y build), `pnpm start` +
+`pnpm smoke`, y `pnpm test:e2e` a 1280 y 390 px. Después del push: el commit desplegado en Railway es el subido y
+`verify-deploy` corto en verde (o su equivalente local, decisión 12).
+
+Si una rebanada no pasa `verify-deploy` tras dos intentos de arreglo: `git revert`, se documenta y se sigue con la
+siguiente que no dependa de ella. Dependencias: 5 necesita 4; 6 necesita 5; 7 necesita 6; 8 necesita 5.
+
+## Validación
+
+| RF | Prueba |
+|---|---|
+| RF-1 | `web/src/lib/no-inline-styles` (prueba de código fuente) · `pnpm smoke` · `web/e2e/security.spec.ts` |
+| RF-2, RF-34 | `web/src/lib/motion-rules.test.ts` |
+| RF-3, RF-35 | `web/e2e/scenes.spec.ts` (movimiento reducido y pausa) |
+| RF-4 | `web/src/content/content.test.ts` · prueba de claves de `messages/` |
+| RF-5, RF-6 | `web/e2e/accessibility.spec.ts` (axe en cada página, 1280 y 390 px) |
+| RF-7, RF-67 | Lighthouse CI (`verify-deploy` o su equivalente local) · medición en Railway de la rebanada 7 |
+| RF-8 | `pnpm smoke` (bytes del documento del inicio) |
+| RF-10 a RF-17 | `web/src/lib/type-scale.test.ts` · `web/e2e/titles.spec.ts` · `web/e2e/navigation.spec.ts` |
+| RF-18 | `web/e2e/fonts.spec.ts` |
+| RF-20 a RF-25 | `web/src/content/content.test.ts` · `web/src/routes.test.ts` · `web/src/lib/notices.test.ts` · `web/src/lib/quote.test.ts` · `web/src/content/faq.test.ts` · `pnpm smoke` · `web/e2e/notices.spec.ts` |
+| RF-30 a RF-33 | `web/e2e/scenes.spec.ts` · `pnpm smoke` (las escenas en el HTML) |
+| RF-40 a RF-45 | `web/e2e/lines.spec.ts` · `web/e2e/titles.spec.ts` |
+| RF-50 a RF-58 | `web/e2e/home.spec.ts` · `web/e2e/navigation.spec.ts` · `web/e2e/faq.spec.ts` |
+| RF-60 a RF-66 | `web/src/lib/portfolio.test.ts` · `web/src/lib/launch.test.ts` · `web/src/lib/case-images.test.ts` · `web/e2e/portfolio.spec.ts` · `web/e2e/home.spec.ts` |
+| RF-70 a RF-72 | `web/e2e/subpages.spec.ts` · `web/e2e/lines.spec.ts` · `web/src/routes.test.ts` |
+| RF-80 | `web/e2e/accessibility.spec.ts` · capturas de la revisión de diseño |
+| RF-81 a RF-83 | `web/src/lib/indexing.test.ts` (o la prueba de `robots.ts`) · `web/src/lib/seo/seo.test.ts` |
+
+Los nombres de archivo de las pruebas son los previstos; la bitácora deja los definitivos con su salida.
