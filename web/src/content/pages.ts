@@ -18,8 +18,9 @@ export const pageMeta: Partial<Record<AppPathname, PageMeta>> = {
       en: "Kardenum — software, design and video studio",
     },
     description: {
-      es: "Estudio de desarrollo, diseño y video: sitios web, tiendas online, software a la medida, identidad visual y edición de video. Cotiza tu proyecto.",
-      en: "Software, design and video studio: websites, online stores, custom software, brand identity and video editing. Get a quote for your project.",
+      // Provisional. It names the six lines the studio works in, Excel, Minecraft and Discord included (spec 014, RF-83).
+      es: "Estudio de desarrollo, diseño y video: sitios web, software a la medida, soluciones en Excel y servicios para Minecraft y Discord. Cotiza tu proyecto.",
+      en: "Software, design and video studio: websites, custom software, Excel solutions and services for Minecraft and Discord. Get a quote for your project.",
     },
     og: {
       es: {

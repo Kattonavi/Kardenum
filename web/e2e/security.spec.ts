@@ -45,3 +45,14 @@ test.describe("breaking the policy on purpose", () => {
     expect(blocked).toEqual(expect.arrayContaining(["script-src-elem", "frame-src", "style-src-elem"]));
   });
 });
+
+// Spec 014, RF-81 and RF-82: while the site is closed robots.txt turns every crawler away, and the
+// site has no file written for AI apart from robots.txt (open, it names the crawlers of AI search:
+// src/lib/seo/seo.test.ts).
+test("there is no llms.txt, and robots.txt follows the indexing guard", async ({ request }) => {
+  expect((await request.get("/llms.txt")).status()).toBe(404);
+  expect((await request.get("/llms-full.txt")).status()).toBe(404);
+  const robots = await (await request.get("/robots.txt")).text();
+  if (robots.includes("Disallow: /")) expect(robots).not.toContain("Sitemap:");
+  else for (const crawler of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot"]) expect(robots).toContain(`User-Agent: ${crawler}`);
+});

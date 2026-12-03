@@ -1,10 +1,7 @@
 import type { MetadataRoute } from "next";
-import { isSiteIndexable } from "@/lib/indexing";
-import { absoluteUrl } from "@/routes";
+import { buildRobots } from "@/lib/seo/robots";
 
+// Closed, it blocks everything; open, it lets everything in and names the crawlers of AI search (src/lib/seo/robots.ts).
 export default function robots(): MetadataRoute.Robots {
-  if (!isSiteIndexable()) {
-    return { rules: { userAgent: "*", disallow: "/" } };
-  }
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: absoluteUrl("/sitemap.xml") };
+  return buildRobots();
 }

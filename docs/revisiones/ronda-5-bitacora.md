@@ -14,7 +14,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 5 | Pantalla de línea y las seis páginas de línea | **en producción** | `2d18f57` | 167 unitarias · el inicio, 13.525 de 13.560 bytes · humo 1394 · navegador 1254 passed | 47184747873: en verde, 5 min 20 s |
 | 6 | Inicio completo; retiro del carrusel | **en producción** | `82ba54e`, `62c452b` | 171 unitarias · el inicio, 12.720 de 13.560 bytes · humo 1396 · navegador 1248 passed | 47196518170: en verde |
 | 7 | Casos, `features.portfolio` y "Trabajo reciente" | **en producción**, con dos casos de seis (decisión 37) | `2fa7d1c`, `580bda8` | 174 unitarias · el inicio, 13.082 de 13.560 bytes · humo 1489 · navegador 1334 passed | 47208257252: en verde, 5 min 40 s |
-| 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | pendiente | | | |
+| 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | **en producción** | `a6c13ea` | 174 unitarias · el inicio, 13.218 de 13.560 bytes · humo 1501 · navegador 1342 passed | 47214534198: en verde, 5 min 31 s |
 | 9 | Resto de páginas y `robots.ts` | pendiente | | | |
 | 10 | Revisiones del lote | pendiente | | | |
 
@@ -283,3 +283,21 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Lighthouse local:** inicio 0,95 (corridas 0,95, 0,95 y 1,00; LCP 2,97 s), `/servicios` 0,95 de rendimiento y
   0,96 de buenas prácticas (texto legible: las palabras de las escenas en pequeño), subpágina 0,96, línea 0,97.
   En producción estas páginas han leído dos o tres puntos más que en local en cada rebanada.
+- **Puerta de clon limpio de `a6c13ea`: en verde** (174 unitarias; el inicio, 13.218 de 13.560; humo 1501; navegador
+  1342 passed). **`verify-deploy` corto en verde** (corrida 47214534198).
+
+### Rebanada 9: resto de páginas y buscadores
+
+- **Resto de páginas (RF-80):** Nosotros, Contacto, preguntas frecuentes, portafolio, casos, legales y 404 ya
+  llevan los títulos, las etiquetas, los botones, el cierre en dos columnas y el pie de la ronda 5 desde las
+  rebanadas 2, 6 y 7, sin cambios en su contenido ni en su estructura. Revisadas a ojo Nosotros y Contacto a 1280
+  px y preguntas frecuentes y Privacidad a 390 px. Las guías siguen apagadas.
+- **`robots.txt` (RF-81):** cerrado, sigue bloqueando todo y no anuncia sitemap. Abierto (compilado en este equipo
+  con `SITE_INDEXABLE=true SITE_LAUNCH_CHECK=off`, nunca publicado): `User-Agent: *` / `Allow: /`; un segundo grupo
+  con `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User` y `PerplexityBot` / `Allow: /`; y
+  `Sitemap: https://kardenum.com/sitemap.xml`. La regla vive en `src/lib/seo/robots.ts`, con su prueba.
+- **Sin `llms.txt` (RF-82):** `/llms.txt` responde 404, en el build cerrado y en el abierto; hay prueba.
+- **Descripción del inicio (RF-83):** "Estudio de desarrollo, diseño y video: sitios web, software a la medida,
+  soluciones en Excel y servicios para Minecraft y Discord. Cotiza tu proyecto." (150 caracteres; en inglés, 147).
+  El título se conserva. Sigue siendo provisional.
+- **Pruebas en el árbol de trabajo:** build con 175 unitarias; el inicio, 13.225 de 13.560 bytes.

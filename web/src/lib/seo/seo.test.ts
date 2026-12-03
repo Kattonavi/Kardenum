@@ -8,10 +8,11 @@ import {
   websiteJsonLd,
 } from "@/lib/seo/json-ld";
 import { buildPageMetadata, ogImageName, ogImagePath } from "@/lib/seo/metadata";
+import { buildRobots } from "@/lib/seo/robots";
 import { buildSitemapEntries } from "@/lib/seo/sitemap";
 import { hasPageMeta } from "@/content/pages";
 import { publicEntries } from "@/lib/entries";
-import { type AppPathname, isListed, publicPathnames } from "@/routes";
+import { type AppPathname, appPathnames, isListed, publicPathnames } from "@/routes";
 import { type SiteConfig, siteConfig } from "@/site.config";
 
 // These tests describe the production origin: ignore the SITE_URL of the machine running them.
@@ -43,6 +44,22 @@ test("pages are noindex until the site is indexable", () => {
   assert.deepEqual(buildPageMetadata("/", "es", closed).robots, { index: false, follow: false });
   assert.deepEqual(buildPageMetadata("/", "es", {}).robots, { index: false, follow: false });
   assert.equal(buildPageMetadata("/", "es", open).robots, undefined);
+});
+
+// Spec 014, RF-81 and RF-82.
+test("robots.txt blocks everything while the site is closed; open, it lets everything in and names the crawlers of AI search", () => {
+  assert.deepEqual(buildRobots(closed), { rules: { userAgent: "*", disallow: "/" } });
+  assert.deepEqual(buildRobots({}), { rules: { userAgent: "*", disallow: "/" } });
+  assert.deepEqual(buildRobots(open), {
+    rules: [
+      { userAgent: "*", allow: "/" },
+      { userAgent: ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot"], allow: "/" },
+    ],
+    sitemap: "https://kardenum.com/sitemap.xml",
+  });
+  // Nothing is turned away on the open site, and there is no file written for AI apart from this one.
+  assert.doesNotMatch(JSON.stringify(buildRobots(open)), /disallow/i);
+  assert.equal(appPathnames.some((pathname) => pathname.includes("llms")), false);
 });
 
 test("the social image is per page and language, on the production origin", () => {
