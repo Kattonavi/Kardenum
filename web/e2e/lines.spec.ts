@@ -1,8 +1,12 @@
+import type { Locator } from "@playwright/test";
+import { homeLines } from "../src/content/home";
 import { linePages } from "../src/content/lines";
 import { serviceLines } from "../src/content/service-lines";
 import { subpages } from "../src/content/subpages";
 import { visibleCases } from "../src/lib/portfolio";
-import { isGenerated } from "../src/routes";
+import { isGenerated, isListed } from "../src/routes";
+
+const chips0 = (row: Locator) => row.locator("a.chip").first();
 import { siteConfig } from "../src/site.config";
 import { expect, test } from "./helpers";
 
@@ -10,21 +14,44 @@ import { expect, test } from "./helpers";
 // (docs/specs/012-fase-2-rediseno-visual.md, RF-50 and RF-51). The scenes themselves are checked
 // in scenes.spec.ts; here is where they sit on the page and that no text was lost.
 
-test("the services index shows each line as a card: its scene, its sentence and a button that names it", async ({ page }) => {
+// Spec 014, RF-72: six rows, one per line.
+test("the services index shows each line as a row: its scene, its sentence, its chips and a link that names it", async ({ page }) => {
   await page.goto("/servicios");
   const lines = page.getByRole("region", { name: "Líneas de servicio" });
-  const cards = lines.getByRole("listitem");
+  const cards = lines.locator(":scope > ul > li");
   await expect(cards).toHaveCount(serviceLines.length);
   for (const [index, line] of serviceLines.entries()) {
     const card = cards.nth(index);
     await expect(card.getByRole("heading", { level: 2 })).toHaveText(line.name.es);
     await expect(card.locator(`[data-scene="${line.id}"]`)).toHaveCount(1);
     await expect(card).toContainText(line.summary.es);
+    // Its chips are the services of the line: each one leads to its page when it has one, and to the services of the line if not.
+    const chips = card.locator("a.chip");
+    await expect(chips).toHaveText(homeLines[line.id].chips.map((chip) => chip.label.es));
+    for (const [place, chip] of homeLines[line.id].chips.entries()) {
+      await expect(chips.nth(place)).toHaveAttribute("href", chip.subpage && isListed(chip.subpage) ? chip.subpage : `${line.pathname}#servicios`);
+      expect((await chips.nth(place).boundingBox())?.height ?? 0, `${line.id}: a chip is a 44 px target`).toBeGreaterThanOrEqual(44);
+    }
     const button = card.getByRole("link", { name: `Ver ${line.name.es}`, exact: true });
     await expect(button).toHaveAttribute("href", line.pathname);
     expect((await button.boundingBox())?.height ?? 0, `${line.id}: a 44 px target`).toBeGreaterThanOrEqual(44);
   }
-  // The whole card is the link: a click on its scene opens the line.
+  // On a wide window the scene is beside the text, small; on a phone, over it.
+  await cards.first().scrollIntoViewIfNeeded();
+  const [sceneBox, nameBox] = await Promise.all([cards.first().locator("[data-scene]").boundingBox(), cards.first().getByRole("heading", { level: 2 }).boundingBox()]);
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    expect(nameBox?.x ?? 0).toBeGreaterThan((sceneBox?.x ?? 0) + (sceneBox?.width ?? 0));
+    expect(sceneBox?.width ?? 0, "the scene is small: under half the row").toBeLessThan((page.viewportSize()?.width ?? 0) * 0.45);
+  } else {
+    expect(nameBox?.y ?? 0).toBeGreaterThan((sceneBox?.y ?? 0) + (sceneBox?.height ?? 0) - 1);
+  }
+
+  // A chip is its own link, over the link of the row.
+  await chips0(cards.first()).click();
+  await expect(page).toHaveURL(new RegExp(`${homeLines.desarrollo.chips[0]?.subpage && isListed(homeLines.desarrollo.chips[0].subpage) ? homeLines.desarrollo.chips[0].subpage : "/servicios/desarrollo#servicios"}$`));
+  await page.goto("/servicios");
+
+  // The whole row is the link: a click on its scene opens the line.
   await cards.nth(2).scrollIntoViewIfNeeded();
   const scene = await cards.nth(2).locator("[data-scene]").boundingBox();
   if (!scene) throw new Error("the card has no scene on screen");
@@ -108,8 +135,7 @@ for (const [index, line] of serviceLines.entries()) {
   });
 }
 
-// Sub-pages (RF-52) are hidden behind a feature: they exist to be reviewed while the site is
-// closed, and are not generated on an open site with the feature off.
+// Sub-pages (spec 014, RF-71): public since round 5, each one opens with the screen of its line.
 for (const page of Object.values(subpages).filter((candidate) => isGenerated(candidate.pathname))) {
   test(`${page.pathname}: the first screen has the scene of its line, as on the page of the line`, async ({ page: browser }) => {
     await browser.goto(page.pathname);
@@ -121,8 +147,12 @@ for (const page of Object.values(subpages).filter((candidate) => isGenerated(can
     const titleBox = await title.boundingBox();
     const sceneBox = await scene.boundingBox();
     if (!titleBox || !sceneBox) throw new Error("title or scene not on the page");
-    if ((browser.viewportSize()?.width ?? 0) >= 1280) expect(sceneBox.x, "the scene is to the right of the title").toBeGreaterThan(titleBox.x + titleBox.width - 1);
-    else expect(sceneBox.y, "the scene is under the title").toBeGreaterThan(titleBox.y + titleBox.height - 1);
+    // The side of the scene is the one of its line: right of the text on the odd lines, left on the even ones.
+    const even = serviceLines.findIndex((line) => line.id === page.line) % 2 === 1;
+    if ((browser.viewportSize()?.width ?? 0) >= 1024) {
+      if (even) expect(sceneBox.x + sceneBox.width, "the scene is to the left of the title").toBeLessThan(titleBox.x + 1);
+      else expect(sceneBox.x, "the scene is to the right of the title").toBeGreaterThan(titleBox.x + titleBox.width - 1);
+    } else expect(sceneBox.y, "the scene is under the title").toBeGreaterThan(titleBox.y + titleBox.height - 1);
   });
 }
 

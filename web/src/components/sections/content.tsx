@@ -40,7 +40,8 @@ type StackedSectionProps = SectionHeaderProps & {
   children: ReactNode;
 };
 
-const BAND_ROOM = "py-18 lg:py-26";
+/** The room of a section that has a band of its own, above and below. */
+export const BAND_ROOM = "py-18 lg:py-26";
 
 /** Section with its header on top and the content below. */
 export function StackedSection({ id, first = false, last = false, band = false, children, ...header }: StackedSectionProps) {
@@ -98,6 +99,8 @@ export function NumberedList({ items, linkLabel }: { items: readonly NumberedIte
   return (
     <ol className="reveal border-t border-(--rule)">
       {items.map((item, index) => (
+        // The width kept for the link is for the wide row only: in the column of a phone, with the
+        // text at twice its size, it was wider than its column and pushed the page sideways.
         // Below md the row does not fit in one line: the number keeps its own column and the name,
         // the description and the link share the other one, so they all start at the same place
         // (design review on a phone, docs/revisiones/fase-2b-diseno-celular.md).
@@ -111,7 +114,7 @@ export function NumberedList({ items, linkLabel }: { items: readonly NumberedIte
           <h3 className="flex-[1_1_14rem] title-row">{item.title}</h3>
           <p className="flex-[2_1_22rem] leading-[1.55] text-(--muted-text) max-md:col-start-2">{item.text}</p>
           {item.href ? (
-            <AppLink href={item.href} className={`${buttonClass.line} min-w-38 max-md:col-start-2 max-md:justify-self-start`}>
+            <AppLink href={item.href} className={`${buttonClass.line} max-md:col-start-2 max-md:justify-self-start md:min-w-38`}>
               {linkLabel}
               <ArrowIcon size={14} />
             </AppLink>

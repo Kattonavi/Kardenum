@@ -308,6 +308,12 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     textos vigilada por prueba: son 358 bytes menos de documento. (g) "Una pieza por línea" deja de frenar el
     build y frena el lanzamiento, nombrando cada línea sin caso (hoy Video y Discord). (h) La prueba de humo busca los términos confidenciales también en los guiones
     de las páginas, porque el inicio lleva sus textos ahí.
+39. **Decisiones de la rebanada 8.** (a) La subpágina toma de la página de línea todo el sistema: su primera
+    pantalla es la pantalla de la línea con el enlace "Otros canales" como segunda acción, y "Cómo trabajamos."
+    lleva el título y la etiqueta del inicio con los pasos propios del servicio. (b) El índice de servicios va en
+    filas sobre Tinta, con la escena enmarcada a la izquierda (36 % de la fila en escritorio, encima en celular);
+    las fichas son las del inicio, para que el visitante vea los mismos servicios en los dos sitios. (c) La frase
+    de cada fila es la corta de la línea, la de todo el sitio, no la del inicio.
 
 ## Fuera de alcance
 

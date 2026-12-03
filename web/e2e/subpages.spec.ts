@@ -11,8 +11,8 @@ import { expect, test } from "./helpers";
 // built page are covered by accessibility.spec.ts and the smoke test, which visit these pages too.
 
 const SECTIONS = {
-  es: { offer: "Qué hacemos", deliverables: "Qué recibes", process: "Cómo trabajamos", faq: "Preguntas frecuentes", related: "Servicios relacionados", other: "Otros canales", breadcrumb: "Ruta", contact: "Hablemos de tu proyecto." },
-  en: { offer: "What we do", deliverables: "What you get", process: "How we work", faq: "Frequently asked questions", related: "Related services", other: "Other channels", breadcrumb: "Breadcrumb", contact: "Let's talk about your project." },
+  es: { offer: "Qué hacemos", deliverables: "Qué recibes", process: "Cómo trabajamos.", faq: "Preguntas frecuentes", related: "Servicios relacionados", other: "Otros canales", breadcrumb: "Ruta", contact: "Hablemos de tu proyecto." },
+  en: { offer: "What we do", deliverables: "What you get", process: "How we work.", faq: "Frequently asked questions", related: "Related services", other: "Other channels", breadcrumb: "Breadcrumb", contact: "Let's talk about your project." },
 } as const;
 
 // Only the sub-pages this build generates (hidden ones on the open site are a 404: see playwright.config.ts).
@@ -21,10 +21,19 @@ for (const page of Object.values(subpages).filter((candidate) => isGenerated(can
     const path = localizedPath(page.pathname, locale);
     const community = linePages[page.line].kind === "community";
 
-    test(`${path} shows the service in the order of the mockup (RF-1)`, async ({ page: browser }) => {
+    test(`${path} shows the service in its order: the screen of its line, then each section in a band of its own (RF-1; spec 014, RF-71)`, async ({ page: browser }) => {
       await browser.goto(path);
       const title = [...page.hero.titleLines[locale], page.hero.titleAccent[locale]].join(" ");
       await expect(browser.getByRole("heading", { level: 1 })).toHaveText(title);
+      // The first screen is the one of its line: its colour, its mark and its scene.
+      const screen = browser.locator("section.line-screen");
+      await expect(screen).toHaveCount(1);
+      await expect(screen.locator(".line-mark")).toContainText(serviceLines.find((line) => line.id === page.line)?.name[locale] ?? "");
+      await expect(screen.locator(`[data-scene="${page.line}"]`)).toHaveCount(1);
+      // Under it, five bands, light and dark in turn; the last one is light, before the closing band.
+      const bands = await browser.locator("main > div").evaluateAll((all) => all.filter((band) => band.querySelector(":scope > .page-width > section[aria-labelledby]")).map((band) => getComputedStyle(band).backgroundColor));
+      // (The sixth one is the closing band, which is ink.)
+      expect(bands).toEqual(["rgb(244, 244, 241)", "rgb(17, 17, 16)", "rgb(244, 244, 241)", "rgb(17, 17, 16)", "rgb(244, 244, 241)", "rgb(17, 17, 16)"]);
 
       // Home › Services › line › service, the last one as the current page.
       const crumbs = browser.getByRole("navigation", { name: SECTIONS[locale].breadcrumb }).getByRole("listitem");

@@ -13,7 +13,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 4 | Las seis escenas, versión 2 | **en producción** | `e0f51e6` | 167 unitarias · humo 1394 · navegador 1240 passed | 47180817992: en verde, 4 min 43 s |
 | 5 | Pantalla de línea y las seis páginas de línea | **en producción** | `2d18f57` | 167 unitarias · el inicio, 13.525 de 13.560 bytes · humo 1394 · navegador 1254 passed | 47184747873: en verde, 5 min 20 s |
 | 6 | Inicio completo; retiro del carrusel | **en producción** | `82ba54e`, `62c452b` | 171 unitarias · el inicio, 12.720 de 13.560 bytes · humo 1396 · navegador 1248 passed | 47196518170: en verde |
-| 7 | Casos, `features.portfolio` y "Trabajo reciente" | pendiente | | | |
+| 7 | Casos, `features.portfolio` y "Trabajo reciente" | **en producción**, con dos casos de seis (decisión 37) | `2fa7d1c`, `580bda8` | 174 unitarias · el inicio, 13.082 de 13.560 bytes · humo 1489 · navegador 1334 passed | 47208257252: en verde, 5 min 40 s |
 | 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | pendiente | | | |
 | 9 | Resto de páginas y `robots.ts` | pendiente | | | |
 | 10 | Revisiones del lote | pendiente | | | |
@@ -254,3 +254,32 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   - **Imágenes de Excel:** son recortes de las hojas; el ícono "K" verde de las imágenes de promoción no aparece.
   - **Control positivo de la búsqueda en los guiones:** con un término que solo está en el JavaScript del inicio,
     la prueba de humo falla nombrando el archivo `.js`.
+- **Puerta de clon limpio de `580bda8`: en verde** (174 unitarias; el inicio, 13.082 de 13.560 bytes; humo 1489;
+  navegador 1334 passed). **`verify-deploy` corto en verde** (corrida 47208257252).
+- **RF-67, Lighthouse sobre Railway con "Trabajo reciente" publicado** (medido desde este equipo, celular): inicio
+  **0,98** (LCP 2,34 s, CLS 0, TBT 36 ms), `/portafolio` 0,99, `/portafolio/almario` 1,00, `/servicios/excel` 0,99;
+  accesibilidad y buenas prácticas 1,00 en las cuatro. El documento del inicio en producción: 13.112 bytes.
+
+### Rebanada 8: subpáginas e índice de servicios
+
+- **Qué cambió:** `features.serviceSubpages` encendido: las seis subpáginas son públicas, entran al sitemap y quedan
+  enlazadas desde su línea ("Ver servicio"), el desplegable, el índice y las fichas del inicio. Cada una abre con la
+  pantalla de su línea (color, escena, marcador) y su propio `h1`, y sus cinco secciones van cada una en su banda,
+  Piedra y Tinta en turno. El índice de servicios pasó de tarjetas a **seis filas**: escena en pequeño, número y
+  nombre, frase, fichas (cada una a su subpágina o a los servicios de su línea) y "Ver {línea}"; toda la fila es el
+  enlace.
+- **Dos desbordes con el texto al 200 %, atrapados por la suite y corregidos:** en el índice, la columna de la
+  escena medía en rem y no dejaba sitio al nombre (ahora es una fracción de la fila); en las páginas de línea, el
+  ancho reservado para "Ver servicio" (que ahora sí se ve, con las subpáginas públicas) era mayor que su columna
+  en celular (ahora solo se reserva en la fila ancha).
+- **Peso:** documento del inicio 13.216 de 13.560 bytes (12.991 en inglés): las fichas y los servicios del inicio
+  ya enlazan a subpáginas. Hoja de todas las páginas: 13.033 bytes.
+- **Pruebas:** `titles.spec.ts` trata las subpáginas como pantallas de línea (columnas, lado del texto, tamaño y
+  renglones escritos a 1024, 1280, 1440 y 1920 px y a 390 y 320 px); `subpages.spec.ts` (pantalla de su línea y
+  las cinco bandas en turno); `lines.spec.ts` (filas del índice con sus fichas; la escena al lado o encima).
+- **Pruebas en el árbol de trabajo:** build con 174 unitarias; humo `OK: all 1501 checks passed (noindex)`;
+  navegador: primera corrida 1283 passed y 49 fallos (los dos desbordes y las pruebas del diseño anterior); al
+  final, 1342 passed, 74 skipped.
+- **Lighthouse local:** inicio 0,95 (corridas 0,95, 0,95 y 1,00; LCP 2,97 s), `/servicios` 0,95 de rendimiento y
+  0,96 de buenas prácticas (texto legible: las palabras de las escenas en pequeño), subpágina 0,96, línea 0,97.
+  En producción estas páginas han leído dos o tres puntos más que en local en cada rebanada.

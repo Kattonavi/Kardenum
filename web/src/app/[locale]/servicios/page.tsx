@@ -5,18 +5,19 @@ import { ContactCta } from "@/components/contact/contact-cta";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/sections/page-hero";
-import { LineCard } from "@/components/scenes/line-card";
+import { LineRow } from "@/components/scenes/line-card";
 import { MotionToggle } from "@/components/scenes/motion-toggle";
 import { ScenesSheet } from "@/components/scenes/scenes-sheet";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
+import { homeLines } from "@/content/home";
 import { getPageName } from "@/content/pages";
 import { serviceLines } from "@/content/service-lines";
 import { isAppLocale } from "@/i18n/locales";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { breadcrumbTrail, isListed } from "@/routes";
+import { breadcrumbTrail, isListed, localizedPath } from "@/routes";
 
 const PATHNAME = "/servicios";
 
@@ -26,14 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/servicio
   return buildPageMetadata(PATHNAME, locale);
 }
 
-// Index of the six service lines (maqueta B-Servicios; cards with scenes since spec 012).
+// Index of the six service lines (maqueta B-Servicios; six rows with their scenes since spec 014, RF-72).
 export default async function ServicesPage({ params }: PageProps<"/[locale]/servicios">) {
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
-  const [t, sections, cta] = await Promise.all([
+  const [t, sections, cta, home] = await Promise.all([
     getTranslations({ locale, namespace: "ServicesPage" }),
     getTranslations({ locale, namespace: "Sections" }),
     getTranslations({ locale, namespace: "ContactCta" }),
+    getTranslations({ locale, namespace: "Home" }),
   ]);
 
   return (
@@ -60,36 +62,27 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         }
       />
 
-      {/* The six lines as cards, on ink like the cards of the home page (spec 012, RF-50): two rows
-          of three on a wide window, three of two on a tablet. */}
+      {/* The six lines as rows, on ink (spec 014, RF-72): the scene of each one, small, beside its name, its sentence,
+          its chips and its link. A chip leads to the page of its service when it has one, and to the services of its line if not. */}
       <div className="surface-ink">
         <Container>
           <section aria-label={t("linesLabel")} className="flex flex-col gap-5 pb-22">
             <ScenesSheet />
             <MotionToggle className="self-end" />
-            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="flex flex-col">
               {serviceLines.map((line) => {
-                const subpages = line.subpages.filter((subpage) => isListed(subpage.pathname));
+                const services = `${localizedPath(line.pathname, locale)}#${sections("servicesId")}`;
                 return (
-                  <LineCard
+                  <LineRow
                     key={line.id}
                     line={line}
                     locale={locale}
-                    headingLevel={2}
-                  >
-                    {subpages.length > 0 ? (
-                      // Above the stretched link of the card, so each sub-page keeps its own link.
-                      <ul className="relative z-10 flex flex-wrap gap-2">
-                        {subpages.map((subpage) => (
-                          <li key={subpage.pathname}>
-                            <AppLink href={subpage.pathname} className="chip">
-                              {subpage.label[locale]}
-                            </AppLink>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </LineCard>
+                    viewLabel={home("viewLine", { name: line.name[locale] })}
+                    chips={homeLines[line.id].chips.map((chip) => ({
+                      label: chip.label[locale],
+                      href: chip.subpage && isListed(chip.subpage) ? localizedPath(chip.subpage, locale) : services,
+                    }))}
+                  />
                 );
               })}
             </ul>

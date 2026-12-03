@@ -501,12 +501,14 @@
 }
 
 /* A line as a card: the scene on top and the text under it. */
-@utility line-card {
-  @apply relative flex flex-col border border-line bg-coal transition-colors duration-150 hover:border-graphite;
-}
+/* A line as a row of the services index: its scene, small, beside its text; one under the other on a phone. */
+@utility line-row {
+  /* The scene takes a share of the row, not a width in rem: with the text at twice its size it would leave no room for the name of the line. */
+  @apply relative grid items-center gap-x-14 gap-y-6 border-t border-line py-10 last:border-b lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:py-12;
 
-@utility line-card-body {
-  @apply flex flex-1 flex-col gap-2.5 px-5.5 pt-5 pb-6;
+  & > :last-child {
+    @apply flex flex-col items-start gap-3.5;
+  }
 }
 
 @utility label-row {

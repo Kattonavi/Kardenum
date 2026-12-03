@@ -1,4 +1,4 @@
-import { SectionHeader } from "./content";
+import { BAND_ROOM, SectionHeader } from "./content";
 
 export type FaqEntry = { id: string; question: string; answer: string };
 
@@ -9,7 +9,8 @@ type FaqSectionProps = {
   titleId: string;
   items: readonly FaqEntry[];
   /** "home": no rule above. "page": a rule above, as every section after the first. */
-  variant: "home" | "page";
+  /** "page": a rule above, as every section after the first. "band": a band of its own, without the rule. */
+  variant: "home" | "page" | "band";
   /** False when another section follows inside the same band. */
   last?: boolean;
 };
@@ -23,7 +24,7 @@ export function FaqSection({ id, label, title, titleId, items, variant, last = t
     <section
       id={id}
       aria-labelledby={titleId}
-      className={`flex flex-wrap items-start gap-x-16 gap-y-8 ${last ? "pb-24" : "pb-22"} ${variant === "page" ? "border-t border-(--rule) pt-18" : ""}`}
+      className={`flex flex-wrap items-start gap-x-16 gap-y-8 ${variant === "band" ? BAND_ROOM : `${last ? "pb-24" : "pb-22"} ${variant === "page" ? "border-t border-(--rule) pt-18" : ""}`}`}
     >
       <div className="flex-[1_1_18rem]">
         <SectionHeader label={label} title={title} titleId={titleId} />

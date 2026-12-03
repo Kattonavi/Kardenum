@@ -192,7 +192,8 @@ export const siteConfig: SiteConfig = {
     // The site cannot be opened to search engines until every line has a published case (src/lib/portfolio.ts).
     portfolio: true,
     guides: false,
-    serviceSubpages: false,
+    // On since round 5 (founder's decision, 2026-12-03): the redesign reaches the sub-pages too.
+    serviceSubpages: true,
   },
 };
 
