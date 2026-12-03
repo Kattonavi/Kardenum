@@ -1,0 +1,9 @@
+/*
+ * Everything the home page needs for its scenes until round 5 replaces it, as one sheet: what
+ * every scene shares and the pause control (scenes.css), the scenes written by hand in the phase 2
+ * redesign (scenes-legacy.css) and the carousel they turn in, in that order: the rules of the
+ * carousel that pause a scene come after the ones that animate it. The home page imports it.
+ */
+@import "./scenes.css";
+@import "./scenes-legacy.css";
+@import "./carousel.css";

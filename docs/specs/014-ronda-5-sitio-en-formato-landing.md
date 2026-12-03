@@ -198,6 +198,31 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
 21. **La frase del índice de servicios nombra a Excel** ("Desarrollo, soluciones en Excel, diseño, video…"): enumera
     lo que hace el estudio y sin Excel quedaba incompleta. Es el único texto existente que se tocó además de
     "cinco" por "seis".
+22. **En la rebanada 4 las escenas nuevas van en las páginas de línea, las subpáginas y el índice de servicios; el
+    inicio conserva las suyas hasta la rebanada 6.** El inicio de hoy dibuja trece escenas (ocho en el carrusel y
+    cinco en sus bloques): con los dibujos nuevos su documento pasaba de 13.526 a 18.245 bytes. Las escenas
+    anteriores quedan aparte (`legacy-scene.tsx`, `scenes-legacy.css`, con su marco `scene1-frame`) y salen con el
+    carrusel.
+23. **Mientras no exista la pantalla de línea, una escena nueva va dentro de un marco 16:10 del color de su línea**
+    (la tabla del brief), con el dibujo ajustado a su alto y siempre en su composición ancha. La composición de
+    celular y el dibujo libre sobre el fondo de la pantalla llegan con la pantalla de línea (rebanada 5): los dibujos
+    están hechos para el color de su línea, y sobre la primera pantalla en Tinta de hoy varios no se leían.
+24. **Cada página enlaza una sola hoja para sus escenas**, generada: lo que todas comparten (`scenes.css`: el marco,
+    los fotogramas clave, el control de pausa) y el dibujo de su línea, o los seis (`all.generated.css`) en el índice
+    de servicios. Medido: al importar la parte común y los dibujos por separado, el empaquetador le daba un archivo
+    propio a cada hoja compartida y el índice quedaba con nueve hojas enlazadas (cada una, una petición y tres
+    menciones en el documento). Peso transferido: 4 KB en una página de línea, 17 KB en el índice de servicios.
+25. **Las dos composiciones de una escena comparten un esqueleto.** La pieza flotante de celular es en las seis
+    escenas una de las de escritorio, sin cambios: se escribe una vez y solo cambia de lugar. La pieza principal de
+    celular es un dibujo propio en cinco de las seis.
+26. **Dos caracteres de las maquetas se cambiaron** ("←" por "<" en el celular de la tienda, "×" por "x" en "Llaves
+    x5"): solo los trae el segundo archivo de Archivo, y con ellos cada página con esa escena lo descargaba (74 KB).
+    Una prueba lo vigila.
+27. **Las dos tarjetas de presentación de la escena de Diseño se mecen**, como las piezas flotantes de las demás
+    (lo pide el brief en "Escenas"); en la maqueta esa escena solo entraba. Así toda página con una escena tiene
+    movimiento que su control puede pausar.
+28. **La descripción de cada escena para lectores de pantalla es la de la maqueta de escritorio**, también en
+    celular, donde el dibujo muestra una parte de lo que describe. El inglés es propio.
 
 ## Fuera de alcance
 

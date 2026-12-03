@@ -325,18 +325,18 @@
   body:has(.motion-toggle > input:checked) .carousel .carousel-tab-bar::before,
   .carousel:has(.carousel-viewport:focus-within) :is(.carousel-track, .carousel-slide, .carousel-tab-name),
   .carousel:has(.carousel-viewport:focus-within) .carousel-tab-bar::before,
-  .carousel-viewport:focus-within .scene-frame *,
-  .carousel-viewport:focus-within .scene-frame *::before,
-  .carousel-viewport:focus-within .scene-frame *::after {
+  .carousel-viewport:focus-within .scene1-frame *,
+  .carousel-viewport:focus-within .scene1-frame *::before,
+  .carousel-viewport:focus-within .scene1-frame *::after {
     animation-play-state: paused;
   }
 
   @media (hover: hover) {
     .carousel:has(.carousel-viewport:hover) :is(.carousel-track, .carousel-slide, .carousel-tab-name),
     .carousel:has(.carousel-viewport:hover) .carousel-tab-bar::before,
-    .carousel-viewport:hover .scene-frame *,
-    .carousel-viewport:hover .scene-frame *::before,
-    .carousel-viewport:hover .scene-frame *::after {
+    .carousel-viewport:hover .scene1-frame *,
+    .carousel-viewport:hover .scene1-frame *::before,
+    .carousel-viewport:hover .scene1-frame *::after {
       animation-play-state: paused;
     }
   }

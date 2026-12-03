@@ -3,12 +3,15 @@ import { subpages } from "../src/content/subpages";
 import { isGenerated } from "../src/routes";
 import { expect, test } from "./helpers";
 
-// Scenes (docs/specs/012-fase-2-rediseno-visual.md, RF-10 to RF-15): what each service line
-// delivers, drawn with HTML and CSS. These tests open every page that carries scenes.
+// Scenes (docs/specs/014-ronda-5-sitio-en-formato-landing.md, RF-30 to RF-35): what each service
+// line delivers, drawn with HTML and CSS and compiled from its source (scripts/build-scenes.mjs).
+// These tests open every page that carries scenes.
 
 const LINES = ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"] as const;
-// The home page shows the five lines it had until round 5 replaces it (src/content/home.ts, homeLines).
+// The home page shows the five lines it had until round 5 replaces it (src/content/home.ts, homeLines),
+// with the scenes written by hand in the phase 2 redesign (legacy-scene.tsx): no compiled drawing in them.
 const HOME_LINES = LINES.filter((line) => line !== "excel");
+const HAND_DRAWN = new Set(["/", "/en"]);
 
 /** Every kind of page that carries scenes, with the lines whose scene it shows. */
 const PAGES: Record<string, readonly string[]> = {
@@ -96,19 +99,33 @@ for (const [path, lines] of Object.entries(PAGES)) {
       expect(new Set(labels).size).toBe(lines.length);
     });
 
-    test("each scene keeps a 16:10 box and scales with its container", async ({ page }) => {
+    test("in a frame each scene keeps a 16:10 box, and its drawing fits inside and scales with it", async ({ page }) => {
       const scenes = await openScenes(page, path);
       const boxes = await scenes.evaluateAll((all) =>
         all.map((scene) => {
           const frame = scene.firstElementChild as HTMLElement;
+          const drawing = frame.querySelector<HTMLElement>(".sv");
           const { width, height } = frame.getBoundingClientRect();
-          return { line: scene.getAttribute("data-scene"), width, height, fontSize: parseFloat(getComputedStyle(frame).fontSize), overflow: frame.scrollWidth - frame.clientWidth };
+          const inside = drawing?.getBoundingClientRect();
+          return {
+            line: scene.getAttribute("data-scene"),
+            width,
+            height,
+            drawing: inside ? { width: inside.width, height: inside.height, fits: inside.top >= frame.getBoundingClientRect().top && inside.bottom <= frame.getBoundingClientRect().bottom + 0.5 } : null,
+            fontSize: drawing ? parseFloat(getComputedStyle(drawing).fontSize) : 0,
+            boxes: drawing?.querySelectorAll("i").length ?? 0,
+          };
         }),
       );
       for (const box of boxes.filter((candidate) => candidate.width > 0)) {
         expect(box.width / box.height, `${box.line} at ${box.width}px is 16:10`).toBeCloseTo(1.6, 1);
-        // Everything inside is measured from this: 2 % of the width of the scene.
-        expect(box.fontSize / box.width, `${box.line} at ${box.width}px scales its text`).toBeCloseTo(0.02, 3);
+        if (HAND_DRAWN.has(path)) continue;
+        // The drawing is 16:11.5, whole inside its frame, and its text is 1.7 % of its own width.
+        expect(box.drawing, `${box.line} has its drawing`).not.toBeNull();
+        expect((box.drawing?.width ?? 0) / (box.drawing?.height ?? 1), `${box.line}: proportion of the drawing`).toBeCloseTo(16 / 11.5, 1);
+        expect(box.drawing?.fits, `${box.line}: the drawing fits its frame`).toBe(true);
+        expect(box.fontSize / (box.drawing?.width ?? 1), `${box.line} at ${box.width}px scales its text`).toBeCloseTo(0.017, 3);
+        expect(box.boxes, `${box.line} is drawn with boxes`).toBeGreaterThan(40);
       }
     });
 
@@ -173,36 +190,41 @@ for (const [path, lines] of Object.entries(PAGES)) {
 }
 
 // The words of a scene are drawn by the stylesheet, in the language of the page (see scene.tsx):
-// they are part of the picture. As text of the page they would be a few pixels tall and partly dimmed.
+// they are part of the picture. As text of the page they would be a few pixels tall, and a search
+// engine would read them as content.
 test("the words inside the scenes are translated, and are not text of the page", async ({ page }) => {
-  /** What the stylesheet draws on a piece of a scene (its ::before, or ::after where the piece has a mark before the word). */
-  const drawn = (line: string, piece: string, pseudo: "::before" | "::after" = "::before") =>
+  /** Everything the stylesheet draws on the boxes of a scene. */
+  const drawn = (line: string) =>
     page
-      .locator(`[data-scene="${line}"] ${piece}`)
+      .locator(`[data-scene="${line}"]`)
       .first()
-      .evaluate((element, which) => getComputedStyle(element, which).content, pseudo);
+      .evaluate((scene) =>
+        [...scene.querySelectorAll("i")]
+          .map((box) => getComputedStyle(box, "::before").content)
+          .filter((content) => content.startsWith('"'))
+          .map((content) => content.slice(1, -1)),
+      );
 
-  const spanish = await openScenes(page, "/");
-  expect(await drawn("desarrollo", ".sc-dev-cart-title")).toBe('"Carrito"');
-  expect(await drawn("desarrollo", ".sc-dev-url")).toBe('"tutienda.com/catalogo"');
-  expect(await drawn("minecraft", ".sc-mc-title", "::after")).toBe('"Consola"');
-  expect(await drawn("minecraft", ".sc-mc-box:nth-child(1) > .sc-mc-label")).toBe('"Jugadores en línea"');
-  expect(await drawn("minecraft", ".sc-mc-line:nth-child(6)")).toBe('"[12:04:16] Listo · TPS 20.0"');
-  expect(await drawn("discord", ".sc-dc-card-title")).toBe('"Ticket creado en #soporte"');
-  expect(await drawn("discord", ".sc-dc-action:nth-child(2)")).toBe('"Cerrar"');
-  expect(await drawn("video", ".sc-vid-format:nth-child(2)")).toBe('"9:16"');
-  await expect(spanish.first()).toHaveAttribute("aria-label", /^Escena de /);
+  const spanish = await openScenes(page, "/servicios");
+  expect(await drawn("desarrollo")).toEqual(expect.arrayContaining(["Hecho para tu casa.", "Carrito", "Agregar al carrito", "productos.ts"]));
+  expect(await drawn("excel")).toEqual(expect.arrayContaining(["Producto", "Existencia", "Pedir", "Cierre guardado"]));
+  expect(await drawn("diseno")).toEqual(expect.arrayContaining(["PALETA", "Bronce"]));
+  expect(await drawn("video")).toEqual(expect.arrayContaining(["Exportar", "Tu marca en movimiento."]));
+  expect(await drawn("minecraft")).toEqual(expect.arrayContaining(["Consola", "JUGADORES EN LÍNEA", "Bienvenida.java"]));
+  expect(await drawn("discord")).toEqual(expect.arrayContaining(["Abrir ticket", "ROLES Y PERMISOS"]));
+  await expect(spanish.first()).toHaveAttribute("aria-label", /^Una tienda online /);
   expect((await spanish.allTextContents()).join("").trim(), "no text nodes inside a scene").toBe("");
 
-  const english = await openScenes(page, "/en");
-  expect(await drawn("desarrollo", ".sc-dev-cart-title")).toBe('"Cart"');
-  expect(await drawn("desarrollo", ".sc-dev-url")).toBe('"yourstore.com/catalog"');
-  expect(await drawn("minecraft", ".sc-mc-title", "::after")).toBe('"Console"');
-  expect(await drawn("minecraft", ".sc-mc-box:nth-child(1) > .sc-mc-label")).toBe('"Players online"');
-  expect(await drawn("discord", ".sc-dc-card-title")).toBe('"Ticket created in #support"');
-  expect(await drawn("discord", ".sc-dc-action:nth-child(2)")).toBe('"Close"');
-  expect(await drawn("video", ".sc-vid-format:nth-child(2)")).toBe('"9:16"');
-  await expect(english.first()).toHaveAttribute("aria-label", / scene: /);
+  const english = await openScenes(page, "/en/services");
+  expect(await drawn("desarrollo")).toEqual(expect.arrayContaining(["Made for your home.", "Cart", "Add to cart", "products.ts"]));
+  expect(await drawn("excel")).toEqual(expect.arrayContaining(["Product", "Stock", "Reorder", "Closing saved"]));
+  expect(await drawn("diseno")).toEqual(expect.arrayContaining(["PALETTE", "Bronze"]));
+  expect(await drawn("video")).toEqual(expect.arrayContaining(["Export", "Your brand in motion."]));
+  expect(await drawn("minecraft")).toEqual(expect.arrayContaining(["Console", "PLAYERS ONLINE", "Welcome.java"]));
+  expect(await drawn("discord")).toEqual(expect.arrayContaining(["Open ticket", "ROLES AND PERMISSIONS"]));
+  // Numbers and code read the same in both languages.
+  expect(await drawn("excel")).toEqual(expect.arrayContaining(["120", "E5"]));
+  await expect(english.first()).toHaveAttribute("aria-label", /^An online store /);
   expect((await english.allTextContents()).join("").trim(), "no text nodes inside a scene").toBe("");
 });
 

@@ -1,6 +1,6 @@
 import type { Localized } from "../i18n/locales";
 import { serviceLines } from "./service-lines";
-import type { Faq, ProcessStep, ServiceLineId } from "./types";
+import type { Faq, ProcessStep, ServiceLine, ServiceLineId } from "./types";
 
 /**
  * The lines the home page shows until round 5 replaces it (spec 014, decision 3): the five it had,
@@ -8,7 +8,7 @@ import type { Faq, ProcessStep, ServiceLineId } from "./types";
  * a sixth line (it fits in the first TCP flight with 200 bytes to spare). The home page of the
  * round 5 mockups, with its six lines, takes this away.
  */
-export const homeLines = serviceLines.filter((line) => line.id !== "excel");
+export const homeLines = serviceLines.filter((line): line is ServiceLine & { readonly id: Exclude<ServiceLineId, "excel"> } => line.id !== "excel");
 
 /**
  * Lines shown as a large block on the home page, with the services named next to their scene

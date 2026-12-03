@@ -79,13 +79,9 @@
     "processTitle": "Cómo trabajamos.",
     "viewLine": "Ver {name}"
   },
-  "Scenes": {
-    "pause": "Pausar animación",
+  "LegacyScenes": {
     "desarrollo": {
       "label": "Escena de desarrollo: una tienda online en una ventana de navegador"
-    },
-    "excel": {
-      "label": "Escena de Excel: una hoja de inventario con entradas, salidas, existencia y el estado de cada producto"
     },
     "diseno": {
       "label": "Escena de diseño: tablero de marca con símbolo, paleta, tipografía y una pieza para redes"
@@ -98,6 +94,27 @@
     },
     "discord": {
       "label": "Escena de Discord: un bot responde a un comando y abre un ticket de soporte"
+    }
+  },
+  "Scenes": {
+    "pause": "Pausar animación",
+    "desarrollo": {
+      "label": "Una tienda online en el navegador y en el celular, junto al código que la hace funcionar"
+    },
+    "excel": {
+      "label": "Una hoja de inventario en Excel con fórmulas automáticas, el cierre del día y un reporte"
+    },
+    "diseno": {
+      "label": "Tablero de marca: logo, tipografía, paleta, pieza para redes, presentación y tarjetas"
+    },
+    "video": {
+      "label": "Un editor de video con su línea de tiempo y el mismo video en formato horizontal, vertical y cuadrado"
+    },
+    "minecraft": {
+      "label": "El panel de un servidor de Minecraft, su tienda y el código de un plugin a la medida"
+    },
+    "discord": {
+      "label": "Un bot que abre tickets de soporte, los roles del servidor y un registro de seguridad"
     }
   },
   "Carousel": {

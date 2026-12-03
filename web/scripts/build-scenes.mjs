@@ -1,16 +1,27 @@
 // Compiles the scenes (spec 014, RF-30 to RF-34; decision 18): node scripts/build-scenes.mjs [--check]
 //
-// A scene is a drawing made of many small boxes. Its source, in web/scenes/<line>.<layout>.html, is
-// written the way a drawing is easiest to read and to change: each box with its own inline style
-// and its words inside it. That form cannot be published (the content policy of the site blocks
-// inline styles, and the words of a scene must not be text of the page), so this script turns
-// each source into the two things the site uses:
+// A scene is a drawing made of many small boxes. Its sources, web/scenes/<line>.wide.html and
+// web/scenes/<line>.narrow.html, are written the way a drawing is easiest to read and to change:
+// each box with its own inline style and its words inside it, as in the approved mockups. That
+// form cannot be published (the content policy of the site blocks inline styles, and the words of
+// a scene must not be text of the page), so this script turns the sources of each line into the
+// two things the site uses:
 //
-// - src/components/scenes/scene-bodies.generated.ts: the boxes of each scene as one fixed piece of
-//   HTML with no attributes at all. Next writes every page twice (the HTML and the data it sends
-//   along), and a skeleton of bare tags is what compresses best in both copies.
-// - src/app/scenes.generated.css: the style of each box, found by its place in the scene
-//   (:nth-child), and its words, drawn by the stylesheet in the language of the page.
+// - its entry in src/components/scenes/scene-bodies.generated.ts: the boxes of the scene as one
+//   fixed piece of HTML with no attributes at all. Next writes every page twice (the HTML and the
+//   data it sends along), and a skeleton of bare tags is what compresses best in both copies.
+// - src/app/scenes/<line>.generated.css: the style of each box, found by its place in the scene
+//   (:nth-child), and its words, drawn by the stylesheet in the language of the page. One sheet
+//   per line, so a page loads only the scenes it shows, and all.generated.css with the six of
+//   them for a page that shows them all. Each sheet starts with a copy of what every scene shares
+//   (src/app/scenes.css: the box of a drawing, the keyframes, the pause control), so a page links
+//   one sheet for its scenes: the bundler gives a file of its own to every sheet two pages share,
+//   and each sheet a page links is a request and three mentions in its document.
+//
+// The two layouts of a scene share one skeleton. Its pieces are the ones of the wide layout,
+// followed by the ones only the narrow layout has; a piece that is the same in both (the same
+// boxes with the same words) is written once and only moves. The narrow layout applies on a
+// phone, and only where the scene is free to take its own shape (the class sv--fluid).
 //
 // Attributes of a box in a source:
 //   style   its look. Animations go here too: they are moved to the part of the sheet that only
@@ -19,17 +30,20 @@
 //
 // --check compiles in memory and fails if the generated files are not the ones on disk
 // (src/lib/scenes.test.ts runs it in every build): the generated files are never edited by hand.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const webDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = path.join(webDir, "scenes");
-const cssFile = path.join(webDir, "src", "app", "scenes.generated.css");
-const bodiesFile = path.join(webDir, "src", "components", "scenes", "scene-bodies.generated.ts");
+const BODIES_FILE = "src/components/scenes/scene-bodies.generated.ts";
+const SHARED_FILE = "src/app/scenes.css";
+const sheetFile = (line) => `src/app/scenes/${line}.generated.css`;
 
 /** The layouts of a scene: the wide one, and the narrow one a phone gets. */
 export const LAYOUTS = ["wide", "narrow"];
+/** Where the narrow layout applies: under the width where a line screen puts the scene beside its text. */
+const NARROW = "(width < 48rem)";
 
 // ---------------------------------------------------------------------------------------------
 // Reading a source
@@ -49,7 +63,7 @@ function attributesOf(source) {
  * with double-quoted attributes, text and comments. An <svg> is kept whole, as it is written.
  */
 export function parse(source, file) {
-  const root = { tag: "scene", attributes: {}, children: [] };
+  const root = { tag: "#root", attributes: {}, children: [] };
   const stack = [root];
   const pattern = /<!--[\s\S]*?-->|<svg\b([^>]*)>[\s\S]*?<\/svg>|<\/([\w-]+)>|<([\w-]+)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*>|([^<]+)/g;
   for (const match of source.matchAll(pattern)) {
@@ -179,21 +193,25 @@ function groupPlaces(boxes, key) {
 /** A word as a CSS string: quotes and backslashes are written as escapes, so the string never holds a bare quote. */
 const cssString = (text) => `"${text.replace(/[\\"]/g, (character) => `\\${character.charCodeAt(0).toString(16)} `)}"`;
 
+const emptyRules = () => ({ frame: [], look: [], motion: [], entrance: [], wordsAny: [], wordsEs: [], wordsEn: [], narrowLook: [], narrowMotion: [], narrowEntrance: [] });
+
+/** Rules that give `value(box)` to the boxes inside `box`, one per group of boxes with the same value. */
+function facetRules(box, selector, value, add) {
+  const total = box.boxes.length;
+  for (const [text, places] of groupPlaces(box.boxes, value)) add(text, `${selector}${placeSelector(places, total, tagOf(box.boxes, places))} { ${text} }`);
+}
+
 /**
  * The rules of the boxes inside `box`, found from `selector`. Siblings that look the same share
  * one rule, and siblings that are the same inside are described once.
  */
 function rulesOf(box, selector, rules) {
   const total = box.boxes.length;
-  const place = (places) => placeSelector(places, total, tagOf(box.boxes, places));
-  for (const [look, places] of groupPlaces(box.boxes, (child) => child.look)) rules.look.push(`${selector}${place(places)} { ${look} }`);
-  for (const [motion, places] of groupPlaces(box.boxes, (child) => child.motion)) {
-    const rule = `${selector}${place(places)} { ${motion} }`;
-    (motion.includes("animation-timeline") ? rules.entrance : rules.motion).push(rule);
-  }
+  facetRules(box, selector, (child) => child.look, (_, rule) => rules.look.push(rule));
+  facetRules(box, selector, (child) => child.motion, (motion, rule) => (motion.includes("animation-timeline") ? rules.entrance : rules.motion).push(rule));
   for (const [, places] of groupPlaces(box.boxes, insideOf)) {
     const child = box.boxes[places[0] - 1];
-    const childSelector = `${selector}${place(places)}`;
+    const childSelector = `${selector}${placeSelector(places, total, tagOf(box.boxes, places))}`;
     if (child.words) {
       const target = `${childSelector}::before`;
       if (child.words.en === undefined) rules.wordsAny.push(`${target} { content: ${cssString(child.words.es)}; }`);
@@ -207,32 +225,81 @@ function rulesOf(box, selector, rules) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The two generated files
+// The two layouts of a scene in one skeleton
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * The look of a piece in the narrow layout, written over its look in the wide one: what the wide
+ * look sets and the narrow one does not goes back to its initial value first.
+ */
+function overLook(wide, narrow) {
+  const named = new Set(declarationsOf(narrow).map(([property]) => property));
+  const undone = declarationsOf(wide)
+    .filter(([property]) => !named.has(property))
+    .map(([property]) => [property, "initial"]);
+  return write([...undone, ...declarationsOf(narrow)]);
+}
+
+const shown = (look) => (declarationsOf(look).some(([property]) => property === "display") ? look : `display: block; ${look}`.trim());
+
+/** The pieces of a line, its two layouts merged, and the rules that tell them apart. */
+function sceneOf(line, layouts) {
+  const rules = emptyRules();
+  const selector = `.sv-${line}`;
+  const wide = layouts.wide.scene.children.map((child) => boxOf(child, layouts.wide.file));
+  const narrow = layouts.narrow ? layouts.narrow.scene.children.map((child) => boxOf(child, layouts.narrow.file)) : null;
+
+  rules.frame.push(`${selector} { ${write(declarationsOf(layouts.wide.scene.attributes.style))} }`);
+
+  // Each piece of the narrow layout is one of the wide layout (the same inside) or a piece of its own.
+  const taken = new Set();
+  const pieces = wide.map((box) => ({ box, narrow: null }));
+  for (const box of narrow ?? []) {
+    const twin = wide.findIndex((candidate, index) => !taken.has(index) && insideOf(candidate) === insideOf(box));
+    if (twin === -1) pieces.push({ box: { ...box, look: "display: none;", motion: "" }, narrow: box });
+    else {
+      taken.add(twin);
+      pieces[twin].narrow = box;
+    }
+  }
+
+  const root = { boxes: pieces.map((piece) => piece.box) };
+  rulesOf(root, selector, rules);
+
+  if (narrow) {
+    const fluid = `.sv--fluid${selector}`;
+    rules.narrowLook.push(`${fluid} { ${write(declarationsOf(layouts.narrow.scene.attributes.style))} }`);
+    const there = {
+      boxes: pieces.map((piece, index) => {
+        if (!piece.narrow) return { raw: piece.box.raw, look: "display: none;", motion: "" };
+        const own = index >= wide.length;
+        return {
+          raw: piece.box.raw,
+          look: own ? shown(piece.narrow.look) : piece.narrow.look === piece.box.look ? "" : overLook(piece.box.look, piece.narrow.look),
+          motion: own || piece.narrow.motion !== piece.box.motion ? piece.narrow.motion : "",
+        };
+      }),
+    };
+    facetRules(there, fluid, (piece) => piece.look, (_, rule) => rules.narrowLook.push(rule));
+    facetRules(there, fluid, (piece) => piece.motion, (motion, rule) => (motion.includes("animation-timeline") ? rules.narrowEntrance : rules.narrowMotion).push(rule));
+  }
+
+  return { body: root.boxes.map(skeletonOf).join(""), rules };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The generated files
 // ---------------------------------------------------------------------------------------------
 
 const indent = (lines, spaces) => lines.map((line) => `${" ".repeat(spaces)}${line}`);
+const block = (open, lines, spaces) => (lines.length > 0 ? [`${" ".repeat(spaces)}${open} {`, ...indent(lines, spaces + 2), `${" ".repeat(spaces)}}`] : []);
 
-export function compile(sources) {
-  const rules = { frame: [], look: [], motion: [], entrance: [], wordsAny: [], wordsEs: [], wordsEn: [] };
-  const bodies = {};
-
-  for (const { line, layout, file, source } of sources) {
-    const scene = parse(source, file);
-    const root = { boxes: scene.children.map((child) => boxOf(child, file)) };
-    const selector = `.sv-${line}-${layout}`;
-    if (scene.attributes.style) rules.frame.push(`${selector} { ${write(declarationsOf(scene.attributes.style))} }`);
-    rulesOf(root, selector, rules);
-    bodies[line] = { ...bodies[line], [layout]: root.boxes.map(skeletonOf).join("") };
-  }
-
-  const css = [
-    "/*",
-    " * GENERATED by scripts/build-scenes.mjs from web/scenes/*.html. Do not edit: change the source of",
-    " * the scene and run `node scripts/build-scenes.mjs` (src/lib/scenes.test.ts fails if this file is",
-    " * not the one the sources give). What the rules are and why they look like this is explained there.",
-    " */",
+/** The rules of the drawing of one line. */
+function drawingOf(line, rules) {
+  return [
+    `/* ---------- drawing: ${line} (web/scenes/${line}.wide.html and .narrow.html) ---------- */`,
     "@layer components {",
-    "  /* frames: the box of each layout of each scene */",
+    "  /* frame: the box of the scene */",
     ...indent(rules.frame, 2),
     "",
     "  /* looks: each box, found by its place in the scene */",
@@ -248,32 +315,71 @@ export function compile(sources) {
     ...indent(rules.wordsEn, 2),
     "  /* words: end */",
     "",
+    "  /* narrow layout: on a phone, where the scene is free to take its own shape */",
+    ...block(`@media ${NARROW}`, rules.narrowLook, 2),
+    "",
     "  /* movement: only for visitors who did not ask for reduced motion (the rest is the finished drawing) */",
     "  @media (prefers-reduced-motion: no-preference) {",
     ...indent(rules.motion, 4),
-    "",
-    "    /* The pause control of the page: a scene loses its movement and shows its finished drawing. */",
-    "    body:has(.motion-toggle > input:checked) .scene-frame i { animation-name: none; }",
+    ...block(`@media ${NARROW}`, rules.narrowMotion, 4),
     "",
     "    /* The entrance follows the scroll, where the browser knows how. */",
     "    @supports (animation-timeline: view()) {",
     ...indent(rules.entrance, 6),
+    ...block(`@media ${NARROW}`, rules.narrowEntrance, 6),
     "    }",
     "  }",
     "}",
     "",
   ].join("\n");
+}
 
-  const ts = [
+/** A sheet a page imports: what every scene shares, then the drawings it is for. */
+function sheetOf(shared, drawings) {
+  return [
+    "/*",
+    " * GENERATED by scripts/build-scenes.mjs. Do not edit: change src/app/scenes.css (the shared part) or",
+    " * the source of the scene (web/scenes) and run `node scripts/build-scenes.mjs`. src/lib/scenes.test.ts",
+    " * fails if this file is not the one they give.",
+    " */",
+    "/* ---------- shared: a copy of src/app/scenes.css ---------- */",
+    shared.replace(/^\/\*[\s\S]*?\*\/\n/, "").trim(),
+    "",
+    ...drawings,
+  ].join("\n");
+}
+
+/**
+ * The generated files, by their path inside web/: one sheet per line, one with all of them, and
+ * the bodies. `shared` is the text of src/app/scenes.css.
+ */
+export function compile(sources, shared = "") {
+  const lines = new Map();
+  for (const { line, layout, file, source } of sources) lines.set(line, { ...lines.get(line), [layout]: { file, scene: parse(source, file) } });
+
+  /** @type {Record<string, string>} */
+  const files = {};
+  /** @type {Record<string, string>} */
+  const bodies = {};
+  /** @type {Record<string, string>} */
+  const drawings = {};
+  for (const [line, layouts] of [...lines].sort(([a], [b]) => a.localeCompare(b))) {
+    if (!layouts.wide) throw new Error(`scenes/${line}.narrow.html has no wide layout beside it`);
+    const { body, rules } = sceneOf(line, layouts);
+    bodies[line] = body;
+    drawings[line] = drawingOf(line, rules);
+    files[sheetFile(line)] = sheetOf(shared, [drawings[line]]);
+  }
+  files[sheetFile("all")] = sheetOf(shared, Object.values(drawings));
+  files[BODIES_FILE] = [
     "// GENERATED by scripts/build-scenes.mjs from web/scenes/*.html. Do not edit: change the source of the",
     "// scene and run `node scripts/build-scenes.mjs`.",
     "",
-    "/** The boxes of each compiled scene, by layout: bare tags, styled by their place (src/app/scenes.generated.css). */",
+    "/** The boxes of each scene: bare tags, styled and worded by their place (src/app/scenes/<line>.generated.css). */",
     `export const SCENE_BODIES = ${JSON.stringify(bodies, null, 2)} as const;`,
     "",
   ].join("\n");
-
-  return { css, ts };
+  return files;
 }
 
 /** The sources on disk: scenes/<line>.<layout>.html. */
@@ -288,16 +394,21 @@ export function readSources() {
     });
 }
 
+/** What every scene shares, written by hand: the first part of every generated sheet. */
+export const readShared = () => readFileSync(path.join(webDir, SHARED_FILE), "utf8").replaceAll("\r\n", "\n");
+
 /** The generated files that are not what the sources give (none, when everything is up to date). */
 export function staleFiles() {
-  const { css, ts } = compile(readSources());
-  const read = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
-  return [
-    [cssFile, css],
-    [bodiesFile, ts],
-  ]
+  const read = (file) => {
+    try {
+      return readFileSync(path.join(webDir, file), "utf8").replaceAll("\r\n", "\n");
+    } catch {
+      return null;
+    }
+  };
+  return Object.entries(compile(readSources(), readShared()))
     .filter(([file, expected]) => read(file) !== expected)
-    .map(([file]) => path.relative(webDir, file).replaceAll("\\", "/"));
+    .map(([file]) => file);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -309,9 +420,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }
     console.log("The generated scenes are up to date.");
   } else {
-    const { css, ts } = compile(readSources());
-    writeFileSync(cssFile, css);
-    writeFileSync(bodiesFile, ts);
-    console.log(`scenes: ${cssFile} (${css.length} bytes) and ${bodiesFile} (${ts.length} bytes)`);
+    for (const [file, content] of Object.entries(compile(readSources(), readShared()))) {
+      mkdirSync(path.dirname(path.join(webDir, file)), { recursive: true });
+      writeFileSync(path.join(webDir, file), content);
+      console.log(`scenes: ${file} (${content.length} bytes)`);
+    }
   }
 }

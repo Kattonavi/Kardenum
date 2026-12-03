@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { isAppLocale } from "@/i18n/locales";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+// The sheet of its scenes and its carousel, the ones it keeps until round 5 replaces it (one sheet for the page).
+import "@/app/motion-legacy.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;

@@ -1,12 +1,9 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
 import { MotionToggle } from "@/components/scenes/motion-toggle";
-import { Scene } from "@/components/scenes/scene";
+import { LegacyScene } from "@/components/scenes/legacy-scene";
 import { homeLines } from "@/content/home";
-import type { ServiceLine } from "@/content/types";
 import type { AppLocale } from "@/i18n/locales";
-// The styles of the carousel travel with the ones of the scenes, in one sheet (spec 013, RF-40).
-import "@/app/motion.css";
 
 /**
  * Carousel of the home page (spec 012, RF-20 to RF-25; styles and movement in
@@ -24,7 +21,7 @@ export function SceneCarousel({ locale }: { locale: AppLocale }) {
   const [first, second] = lines;
   const last = lines.at(-1);
   if (!first || !second || !last) throw new Error("The carousel needs the service lines.");
-  const slides: readonly { line: ServiceLine; copy: boolean }[] = [
+  const slides: readonly { line: (typeof homeLines)[number]; copy: boolean }[] = [
     { line: last, copy: true },
     ...lines.map((line) => ({ line, copy: false })),
     { line: first, copy: true },
@@ -38,7 +35,7 @@ export function SceneCarousel({ locale }: { locale: AppLocale }) {
         <div className="carousel-track">
           {slides.map(({ line, copy }, index) => (
             <div key={index} aria-hidden={copy ? "true" : undefined} className="carousel-slide">
-              <Scene line={line.id} />
+              <LegacyScene line={line.id} />
             </div>
           ))}
         </div>

@@ -76,3 +76,16 @@ test("the base file stays small enough to arrive in two TCP flights", () => {
   const base = statSync(path.join(fontsDir, "Archivo-site.woff2")).size;
   assert.ok(base <= 42_900, `Archivo-site.woff2 is ${base} bytes`);
 });
+
+// The words of the scenes are drawn by their stylesheets (scripts/build-scenes.mjs), not written in
+// the texts of the site, so the test above does not read them. A character of theirs that only the
+// extended file has would make every page with that scene download it ("Llaves ×5" and a "←" did,
+// in the first drawings of round 5).
+test("spec 014, RF-31: no word drawn inside a scene needs the extended file of Archivo", () => {
+  const sheet = readFileSync(path.join(srcDir, "app", "scenes", "all.generated.css"), "utf8");
+  const words = [...sheet.matchAll(/content: "((?:[^"\\]|\\[0-9a-f]+ )*)";/g)].map((match) => (match[1] ?? "").replace(/\\([0-9a-f]+) /g, (_, code: string) => String.fromCodePoint(parseInt(code, 16))));
+  assert.ok(words.length > 300, `only ${words.length} words found in the scenes: the scan is not reading them`);
+  const extended = new Set(report.extended);
+  const offenders = words.filter((word) => [...word].some((character) => extended.has(character)));
+  assert.deepEqual(offenders, []);
+});

@@ -9,7 +9,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 |---|---|---|---|---|---|
 | 1 | Spec 014, plan y bitácora | hecha | `65b2c8a` | — (solo documentos; línea base: `pnpm build` de `365c79b` con 155 unitarias, 0 fallos) | — (un push sin `web/**` no despliega) |
 | 2 | Títulos, etiquetas, botones y enlaces | **en producción** | `d08cda3` | 155 unitarias · humo 1287 · navegador 1166 passed | 47166159503 (corto, automático tras el despliegue): en verde, 4 min 56 s |
-| 3 | Línea Excel y renumeración | pendiente | | | |
+| 3 | Línea Excel y renumeración | **en producción** | `da6aade`, `5c32b68` | 163 unitarias · humo 1394 · navegador 1240 passed | 47171798919: **rojo** (el documento del inicio, 9 bytes de más en producción) · tras el arreglo, 47174914260: en verde, 5 min 17 s |
 | 4 | Las seis escenas, versión 2 | pendiente | | | |
 | 5 | Pantalla de línea y las seis páginas de línea | pendiente | | | |
 | 6 | Inicio completo; retiro del carrusel | pendiente | | | |
@@ -109,3 +109,31 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   los enlaces ausentes de los canales. El inicio queda en 13.519 de 13.560 compilado como producción. (3) Al
   revisar el menú apareció un fallo de la rebanada que ninguna prueba veía: el desplegable de Servicios tenía cinco
   columnas fijas y Excel caía a una segunda fila; ahora son seis, con una prueba de navegador que lo vigila.
+- **Puerta de clon limpio de `5c32b68`** (ya compilando como Railway): 163 unitarias; el inicio, 13.517 de 13.560
+  bytes; humo `OK: all 1394 checks passed (noindex)`; navegador 1240 passed. **`verify-deploy` corto en verde**
+  (corrida 47174914260): la rebanada 3 quedó en producción al primer intento de arreglo.
+
+### Rebanada 4: las seis escenas, versión 2
+
+- **Qué cambió:** las seis escenas de las maquetas de la ronda 5, en sus dos composiciones, compiladas desde doce
+  fuentes (`web/scenes/<línea>.wide.html` y `.narrow.html`) por `scripts/build-scenes.mjs`. Entre 75 y 177 cajas por
+  escena; en el documento, un esqueleto sin atributos (el de Excel pesa 199 bytes; el de video, 87). Hoja compartida
+  `scenes.css` de 1.416 a 290 líneas: los dibujos ya no se escriben a mano.
+- **Dónde se ven:** páginas de línea, subpáginas (tras su flag) e índice de servicios, dentro de un marco 16:10 del
+  color de la línea (decisiones 22 y 23). El inicio conserva sus escenas hasta la rebanada 6.
+- **Movimiento:** el de las maquetas (piezas que entran al aparecer, vaivén de las flotantes, cursor, barras,
+  mensajes en orden, cabezal de la línea de tiempo con `transform`), declarado solo para quien no pidió movimiento
+  reducido; el control de pausa lo quita y deja el dibujo completo.
+- **Lo que mostraron las pruebas:** el inicio no cabía con los dibujos nuevos (decisión 22); las hojas compartidas
+  se partían en nueve archivos (decisión 24); dos caracteres bajaban el segundo archivo de la fuente (decisión 26);
+  la escena de Diseño no tenía nada que pausar (decisión 27).
+- **Pruebas:** `src/lib/scenes.test.ts` (compilador: esqueleto sin atributos, palabras por idioma, composición de
+  celular, movimiento, hojas autocontenidas, generados al día), `src/lib/motion-rules.test.ts` (proporción y
+  unidades de cada dibujo, pares de palabras es/en, movimiento solo sin la preferencia), `src/lib/fonts.test.ts`
+  (ninguna palabra de una escena pide el segundo archivo) y `e2e/scenes.spec.ts` (marco 16:10, dibujo 16:11,5 dentro,
+  texto al 1,7 % de su ancho, palabras en español y en inglés, pausa y movimiento reducido).
+- **Pruebas en el árbol de trabajo:** build con 167 unitarias; humo `OK: all 1394 checks passed (noindex)`; navegador
+  1240 passed, 50 skipped. Primera corrida: 6 fallos, los de las decisiones 26 y 27.
+- **Peso:** documento del inicio 13.524 de 13.560 (compilado como Railway). Hojas enlazadas por página: dos (la de
+  todas las páginas, 10,9 KB, y la de sus escenas: 4,0 KB en `/servicios/excel`, 17,1 KB en `/servicios`, 4,9 KB en el
+  inicio).

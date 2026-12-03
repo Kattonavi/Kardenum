@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
 import { LineCard } from "@/components/scenes/line-card";
-import { Scene } from "@/components/scenes/scene";
+import { LegacyScene } from "@/components/scenes/legacy-scene";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
@@ -32,7 +32,7 @@ export function LinesShowcase({ id, locale }: { id: string; locale: AppLocale })
         {featured.map((line, index) => (
           <article key={line.id} className={index % 2 === 1 ? "reveal feature-row flex-row-reverse" : "reveal feature-row"}>
             <div className="feature-scene">
-              <Scene line={line.id} />
+              <LegacyScene line={line.id} />
             </div>
             <div className="feature-text">
               <span aria-hidden="true" className="numeral">
@@ -57,7 +57,7 @@ export function LinesShowcase({ id, locale }: { id: string; locale: AppLocale })
 
         <ul className="grid gap-5 md:grid-cols-3">
           {cards.map((line) => (
-            <LineCard key={line.id} line={line} locale={locale} headingLevel={3} />
+            <LineCard key={line.id} line={line} locale={locale} headingLevel={3} scene={<LegacyScene line={line.id} bare />} />
           ))}
         </ul>
       </Container>

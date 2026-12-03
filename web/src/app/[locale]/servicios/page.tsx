@@ -16,6 +16,8 @@ import { isAppLocale } from "@/i18n/locales";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbTrail, isListed } from "@/routes";
+// The sheet of the six scenes: a page loads only the scenes it shows, as one sheet.
+import "@/app/scenes/all.generated.css";
 
 const PATHNAME = "/servicios";
 
