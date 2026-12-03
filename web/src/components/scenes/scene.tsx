@@ -29,13 +29,27 @@ import { SCENE_BODIES } from "./scene-bodies.generated";
 
 type SceneProps = {
   line: ServiceLineId;
+  /**
+   * Free, on a line screen: the drawing sits on the colour of the screen, as wide as its place, and
+   * takes its narrow layout on a phone. Without it the drawing goes in a 16:10 frame of the colour
+   * of its line (a card), always in its wide layout.
+   */
+  fluid?: boolean;
   /** Without its own border, for a card that already draws one. */
   bare?: boolean;
   className?: string;
 };
 
-export function Scene({ line, bare = false, className }: SceneProps) {
+export function Scene({ line, fluid = false, bare = false, className }: SceneProps) {
   const t = useTranslations("Scenes");
+
+  if (fluid) {
+    return (
+      <div role="img" aria-label={t(`${line}.label`)} data-scene={line} className={className ? `scene ${className}` : "scene"}>
+        <div aria-hidden="true" className={`sv sv--fluid sv-${line}`} dangerouslySetInnerHTML={{ __html: SCENE_BODIES[line] }} />
+      </div>
+    );
+  }
 
   return (
     <div role="img" aria-label={t(`${line}.label`)} data-scene={line} className={`scene${bare ? " scene--bare" : ""}${className ? ` ${className}` : ""}`}>

@@ -81,3 +81,34 @@ export function TitleLines({ lines, accent, beside }: TitleLinesProps) {
     </>
   );
 }
+
+/**
+ * A title in the lines written with it, at every width (spec 014, RF-45): the title of a page
+ * inside a line screen, whose size follows its column. The lines that make the accent, the last
+ * ones, take the accent colour of a title on its surface.
+ */
+export function WrittenTitle({ lines, accent }: { lines: readonly string[]; accent?: string }) {
+  const accentFrom = accent ? lines.findIndex((_, index) => lines.slice(index).join(" ") === accent) : -1;
+  if (accent && accentFrom === -1) throw new Error(`The accent of a title is made of its last written lines: "${lines.join(" / ")}" and "${accent}"`);
+  const plain = accentFrom === -1 ? lines : lines.slice(0, accentFrom);
+  const accented = accentFrom === -1 ? [] : lines.slice(accentFrom);
+  const broken = (part: readonly string[], tail: boolean) =>
+    part.map((line, index) => (
+      <Fragment key={line}>
+        {line}
+        {index < part.length - 1 || tail ? (
+          <>
+            {" "}
+            <br />
+          </>
+        ) : null}
+      </Fragment>
+    ));
+
+  return (
+    <>
+      {broken(plain, accented.length > 0)}
+      {accented.length > 0 ? <span className="text-(--accent-title)">{broken(accented, false)}</span> : null}
+    </>
+  );
+}

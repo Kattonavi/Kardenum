@@ -63,7 +63,7 @@ export function PageHero({
 /** Strip of technologies, platforms or formats under the hero. The items are not interactive. */
 export function HeroStrip({ label, items }: { label: string; items: readonly string[] }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-8 pb-12">
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-(--hairline) pt-8 pb-12">
       <p id="hero-strip-label" className="type-label text-(--muted-text)">
         {label}
       </p>

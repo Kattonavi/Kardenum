@@ -37,7 +37,9 @@ test("fonts are served from the site itself", async ({ page }) => {
 
 // The home page, and the pages whose title, next to its scene, has the longest written lines
 // (spec 013, RF-21): if the fallback font were wider there, a line would wrap and push the page.
-for (const pathname of ["/", "/en/services/design", "/servicios/discord", "/en/services/minecraft/tebex"]) {
+// And the page whose title changed lines with the fallback font on a phone while its lines were
+// left to the browser ("Web development and custom software."; spec 014, decision 17).
+for (const pathname of ["/", "/en/services/design", "/servicios/discord", "/en/services/development", "/en/services/minecraft/tebex"]) {
   test(`${pathname}: nothing moves when the fonts arrive late (font swap)`, async ({ page }) => {
     test.skip(pathname.includes("/tebex") && !isGenerated("/servicios/minecraft/tebex"), "the sub-pages are hidden and this is an open site");
     // Hold every font for 600 ms so the page is first painted with the fallback fonts.

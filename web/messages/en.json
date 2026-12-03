@@ -46,6 +46,7 @@
     "linesLabel": "Service lines"
   },
   "Sections": {
+    "lineLabel": "Line {numeral} · {name}",
     "breadcrumb": "Breadcrumb",
     "servicesId": "services",
     "services": "Services",

@@ -99,33 +99,54 @@ for (const [path, lines] of Object.entries(PAGES)) {
       expect(new Set(labels).size).toBe(lines.length);
     });
 
-    test("in a frame each scene keeps a 16:10 box, and its drawing fits inside and scales with it", async ({ page }) => {
+    test("each scene keeps a box of fixed proportion: 16:10 in a frame with its drawing fitted inside, or the drawing itself on a line screen", async ({ page }) => {
       const scenes = await openScenes(page, path);
+      const phone = (page.viewportSize()?.width ?? 0) < 768;
       const boxes = await scenes.evaluateAll((all) =>
         all.map((scene) => {
-          const frame = scene.firstElementChild as HTMLElement;
-          const drawing = frame.querySelector<HTMLElement>(".sv");
-          const { width, height } = frame.getBoundingClientRect();
+          const first = scene.firstElementChild as HTMLElement;
+          const free = first.classList.contains("sv");
+          const drawing = free ? first : first.querySelector<HTMLElement>(".sv");
+          const outer = first.getBoundingClientRect();
           const inside = drawing?.getBoundingClientRect();
           return {
             line: scene.getAttribute("data-scene"),
-            width,
-            height,
-            drawing: inside ? { width: inside.width, height: inside.height, fits: inside.top >= frame.getBoundingClientRect().top && inside.bottom <= frame.getBoundingClientRect().bottom + 0.5 } : null,
+            free,
+            width: outer.width,
+            height: outer.height,
+            sceneWidth: scene.getBoundingClientRect().width,
+            drawing: inside ? { width: inside.width, height: inside.height, fits: inside.top >= outer.top - 0.5 && inside.bottom <= outer.bottom + 0.5 } : null,
             fontSize: drawing ? parseFloat(getComputedStyle(drawing).fontSize) : 0,
             boxes: drawing?.querySelectorAll("i").length ?? 0,
           };
         }),
       );
       for (const box of boxes.filter((candidate) => candidate.width > 0)) {
-        expect(box.width / box.height, `${box.line} at ${box.width}px is 16:10`).toBeCloseTo(1.6, 1);
-        if (HAND_DRAWN.has(path)) continue;
-        // The drawing is 16:11.5, whole inside its frame, and its text is 1.7 % of its own width.
+        if (HAND_DRAWN.has(path)) {
+          expect(box.width / box.height, `${box.line} at ${box.width}px is 16:10`).toBeCloseTo(1.6, 1);
+          continue;
+        }
         expect(box.drawing, `${box.line} has its drawing`).not.toBeNull();
+        expect(box.boxes, `${box.line} is drawn with boxes`).toBeGreaterThan(40);
+        if (box.free) {
+          // On a line screen the drawing takes the width of its place. Wide, it is 16:11.5 with its text
+          // at 1.7 % of its width; on a phone it takes its narrow layout, close to a square, with its text at 2.7 %.
+          expect(box.width, `${box.line}: the drawing is as wide as its place`).toBeCloseTo(box.sceneWidth, 0);
+          if (phone) {
+            const proportion = box.width / box.height;
+            expect(proportion > 0.8 && proportion < 1.1, `${box.line}: proportion of the narrow drawing (${proportion.toFixed(2)})`).toBe(true);
+            expect(box.fontSize / box.width, `${box.line} at ${box.width}px scales its text`).toBeCloseTo(0.027, 3);
+          } else {
+            expect(box.width / box.height, `${box.line}: proportion of the drawing`).toBeCloseTo(16 / 11.5, 1);
+            expect(box.fontSize / box.width, `${box.line} at ${box.width}px scales its text`).toBeCloseTo(0.017, 3);
+          }
+          continue;
+        }
+        // In a frame: the frame is 16:10, and the drawing, 16:11.5, is whole inside it with its text at 1.7 % of its own width.
+        expect(box.width / box.height, `${box.line} at ${box.width}px is 16:10`).toBeCloseTo(1.6, 1);
         expect((box.drawing?.width ?? 0) / (box.drawing?.height ?? 1), `${box.line}: proportion of the drawing`).toBeCloseTo(16 / 11.5, 1);
         expect(box.drawing?.fits, `${box.line}: the drawing fits its frame`).toBe(true);
         expect(box.fontSize / (box.drawing?.width ?? 1), `${box.line} at ${box.width}px scales its text`).toBeCloseTo(0.017, 3);
-        expect(box.boxes, `${box.line} is drawn with boxes`).toBeGreaterThan(40);
       }
     });
 

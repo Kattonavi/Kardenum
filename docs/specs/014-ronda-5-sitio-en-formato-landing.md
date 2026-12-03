@@ -223,6 +223,25 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     movimiento que su control puede pausar.
 28. **La descripción de cada escena para lectores de pantalla es la de la maqueta de escritorio**, también en
     celular, donde el dibujo muestra una parte de lo que describe. El inglés es propio.
+29. **El título de una página de línea tiene un solo tamaño y conserva sus renglones escritos en todo ancho, también
+    en celular** (precisa la decisión 7 y cierra el límite de la 17). Su tamaño es el 10,2 % del ancho de su
+    columna: el renglón escrito más ancho del sitio ("Custom ecommerce", 9,52 em medido en el navegador) ocupa ahí
+    el 97 %, con la fuente de marca y con la de respaldo. Da 53 px a 1440 px y 36 px a 390 px. Los 44 px del brief en
+    celular son para el título corto del inicio; un título largo a ese tamaño partía donde el navegador decidía y
+    cambiaba de renglones al llegar la fuente (0,19 de salto; ahora 0,01).
+30. **La pantalla de línea pasa a dos columnas desde 1024 px** (la maqueta solo define 1440 y 390). Entre 768 y
+    1023 px va en una columna, con la escena en su composición ancha y 640 px de ancho como máximo.
+31. **En la página de una línea, el enlace de su pantalla es "Ver servicios"** (baja a la sección de servicios de
+    la página) y no "Ver línea", que ahí llevaría a la misma página; las fichas de tecnologías o formatos que la
+    página ya tenía siguen bajo las dos columnas, con su rótulo.
+32. **Colores de cada pantalla, tomados de la maqueta:** el marcador y el corchete van en Bronce sobre los fondos
+    oscuros y sobre Piedra y `#E9E8E3`, y en Tinta sobre Niebla y Bronce. Sobre Niebla el Bronce oscuro alcanza
+    4,4:1: sirve para la parte acentuada del título (texto grande, mínimo 3:1) y no para un enlace, que ahí va en
+    Tinta, como en la maqueta. Sobre Bronce el texto secundario es el casi Tinta de la maqueta (`#2A2620`, 5,1:1).
+    La etiqueta de la pantalla de Video va en Grafito, no en el gris de la maqueta (3,1:1 sobre Piedra).
+33. **Las secciones de una página de línea alternan Piedra y Tinta contando desde el final**, para que la última
+    sea siempre clara: después viene el cierre, que es Tinta. "Cómo trabajamos" lleva ahí su título completo con
+    la etiqueta "Proceso", como en el inicio.
 
 ## Fuera de alcance
 

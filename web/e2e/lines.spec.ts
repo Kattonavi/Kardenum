@@ -33,8 +33,8 @@ test("the services index shows each line as a card: its scene, its sentence and 
   await expect(page.getByRole("region", { name: "Service lines" }).getByRole("link", { name: "View Development", exact: true })).toHaveAttribute("href", "/en/services/development");
 });
 
-for (const line of serviceLines) {
-  test(`${line.pathname}: the first screen has the text and, beside it or under it, the scene of the line`, async ({ page }) => {
+for (const [index, line] of serviceLines.entries()) {
+  test(`${line.pathname}: the first screen is the screen of its line: the text and, beside it or under it, its scene`, async ({ page }) => {
     await page.goto(line.pathname);
     const title = page.getByRole("heading", { level: 1 });
     const scene = page.locator(`[data-scene="${line.id}"]`);
@@ -45,8 +45,10 @@ for (const line of serviceLines) {
     const sceneBox = await scene.boundingBox();
     if (!titleBox || !sceneBox) throw new Error("title or scene not on the page");
     if ((page.viewportSize()?.width ?? 0) >= 1280) {
-      // Two columns: the scene to the right of the text, overlapping it in height.
-      expect(sceneBox.x, "the scene is to the right of the title").toBeGreaterThan(titleBox.x + titleBox.width - 1);
+      // Two columns, overlapping in height: the scene to the right of the text on the odd lines and
+      // to its left on the even ones (spec 014, RF-41).
+      if (index % 2 === 0) expect(sceneBox.x, "the scene is to the right of the title").toBeGreaterThan(titleBox.x + titleBox.width - 1);
+      else expect(sceneBox.x + sceneBox.width, "the scene is to the left of the title").toBeLessThan(titleBox.x + 1);
       expect(sceneBox.y).toBeLessThan(titleBox.y + titleBox.height);
       expect(sceneBox.y + sceneBox.height).toBeGreaterThan(titleBox.y);
     } else {

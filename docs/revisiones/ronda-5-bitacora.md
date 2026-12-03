@@ -10,7 +10,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 1 | Spec 014, plan y bitácora | hecha | `65b2c8a` | — (solo documentos; línea base: `pnpm build` de `365c79b` con 155 unitarias, 0 fallos) | — (un push sin `web/**` no despliega) |
 | 2 | Títulos, etiquetas, botones y enlaces | **en producción** | `d08cda3` | 155 unitarias · humo 1287 · navegador 1166 passed | 47166159503 (corto, automático tras el despliegue): en verde, 4 min 56 s |
 | 3 | Línea Excel y renumeración | **en producción** | `da6aade`, `5c32b68` | 163 unitarias · humo 1394 · navegador 1240 passed | 47171798919: **rojo** (el documento del inicio, 9 bytes de más en producción) · tras el arreglo, 47174914260: en verde, 5 min 17 s |
-| 4 | Las seis escenas, versión 2 | pendiente | | | |
+| 4 | Las seis escenas, versión 2 | **en producción** | `e0f51e6` | 167 unitarias · humo 1394 · navegador 1240 passed | 47180817992: en verde, 4 min 43 s |
 | 5 | Pantalla de línea y las seis páginas de línea | pendiente | | | |
 | 6 | Inicio completo; retiro del carrusel | pendiente | | | |
 | 7 | Casos, `features.portfolio` y "Trabajo reciente" | pendiente | | | |
@@ -137,3 +137,28 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Peso:** documento del inicio 13.524 de 13.560 (compilado como Railway). Hojas enlazadas por página: dos (la de
   todas las páginas, 10,9 KB, y la de sus escenas: 4,0 KB en `/servicios/excel`, 17,1 KB en `/servicios`, 4,9 KB en el
   inicio).
+- **Lighthouse local antes del push** (las nueve páginas del chequeo completo): 0,97 en ocho; `/servicios` 0,95 de
+  rendimiento (LCP 2,96 s: su hoja con los seis dibujos pesa 17 KB) y 0,96 de buenas prácticas (la auditoría de
+  texto legible cuenta las palabras de los dibujos, de 3 a 4 px en las tarjetas). Pasa el mínimo, sin margen: el
+  índice se rehace en la rebanada 8 y ahí se mide de nuevo.
+- **Puerta de clon limpio de `e0f51e6`:** 167 unitarias; el inicio, 13.523 de 13.560 bytes; humo 1394; navegador 1240
+  passed. **`verify-deploy` corto en verde** (corrida 47180817992). El aviso que abrió la corrida roja de la
+  rebanada 3 (issue 5) quedó cerrado con el enlace a la corrida en verde.
+
+### Rebanada 5: pantalla de línea y las seis páginas de línea
+
+- **Qué cambió:** componente `LineScreen` (`src/components/sections/line-screen.tsx`): una pantalla por línea con
+  su color, su marcador de seis cuadros y la etiqueta "LÍNEA II · EXCEL", el título, la frase, el botón de cotizar,
+  el enlace y la escena entre dos esquinas del corchete; dos columnas (0,9 y 1,1) con el lado del texto alterno,
+  y en celular el texto y debajo la escena en su composición de celular. Es la primera pantalla de las seis
+  páginas de línea, con el `h1` de cada una; debajo, sus secciones de siempre, cada una en su banda (Piedra y
+  Tinta). Superficies nuevas: Niebla, Bronce, `#1C1B19` y `#E9E8E3`.
+- **Títulos:** un solo tamaño, del ancho de su columna, con sus renglones escritos en todo ancho (decisión 29).
+  Salto por fuentes tardías en `/en/services/development` a 390 px: de 0,19 a 0,01; esa página entra a la prueba.
+- **Pruebas:** `e2e/titles.spec.ts` reescrita para las líneas (columnas 0,9 y 1,1, lado alterno, tamaño del 10,2 %
+  de la columna, renglones escritos a 1024, 1280, 1440 y 1920 px y a 390 y 320 px); las subpáginas conservan ahí
+  las reglas de la spec 013 hasta la rebanada 8. `e2e/lines.spec.ts` (lado de la escena por línea),
+  `e2e/scenes.spec.ts` (dibujo libre: 16:11,5 y texto al 1,7 % en escritorio; composición de celular y 2,7 %).
+- **Pruebas en el árbol de trabajo:** build con 167 unitarias; humo `OK: all 1394 checks passed (noindex)`; navegador
+  1254 passed, 62 skipped, a la primera. Lighthouse local (chequeo corto): 0,97 en las tres páginas
+  (`/servicios/minecraft`, ya con su pantalla de línea: LCP 2,65 s, CLS 0).

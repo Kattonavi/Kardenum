@@ -4,8 +4,11 @@ import { buttonClass } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
 import type { AppPathname } from "@/routes";
 
-// Building blocks of the stone band of a page (maquetas B-Linea-*). After the first one, each
-// section opens with a 1 px rule; 72 px above the content and 88 px below.
+// Building blocks of the sections of a page (maquetas B-Linea-*). Inside one band, after the first
+// one, each section opens with a 1 px rule; 72 px above the content and 88 px below. Since round 5
+// the page of a line gives each section a band of its own (`band`), light and dark in turn, so it
+// reads as a screen (spec 014, RF-44): no rule, and the same room above and below. Their lines
+// take the quiet rule of the surface they are on (--hairline).
 
 type SectionHeaderProps = {
   /** Small label above the title (kept from the approved mockups). */
@@ -32,16 +35,20 @@ type StackedSectionProps = SectionHeaderProps & {
   first?: boolean;
   /** Extra room below, for the last section before the closing band. */
   last?: boolean;
+  /** A band of its own: no rule, the same room above and below. */
+  band?: boolean;
   children: ReactNode;
 };
 
+const BAND_ROOM = "py-18 lg:py-26";
+
 /** Section with its header on top and the content below. */
-export function StackedSection({ id, first = false, last = false, children, ...header }: StackedSectionProps) {
+export function StackedSection({ id, first = false, last = false, band = false, children, ...header }: StackedSectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={header.titleId}
-      className={`flex flex-col ${first ? "gap-10 py-22" : `gap-8 border-t border-(--rule) pt-18 ${last ? "pb-24" : "pb-22"}`}`}
+      className={`flex flex-col ${band ? `gap-10 ${BAND_ROOM}` : first ? "gap-10 py-22" : `gap-8 border-t border-(--rule) pt-18 ${last ? "pb-24" : "pb-22"}`}`}
     >
       <SectionHeader {...header} />
       {children}
@@ -55,16 +62,18 @@ type SplitSectionProps = SectionHeaderProps & {
   last?: boolean;
   /** The same room below as above (sub-pages, maquetas B-Sub-*). */
   compact?: boolean;
+  /** A band of its own: no rule, the same room above and below. */
+  band?: boolean;
   children: ReactNode;
 };
 
 /** Section with its header on the left and the content on the right; they stack on narrow screens. */
-export function SplitSection({ id, last = false, compact = false, children, ...header }: SplitSectionProps) {
+export function SplitSection({ id, last = false, compact = false, band = false, children, ...header }: SplitSectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={header.titleId}
-      className={`flex flex-wrap items-start gap-x-16 gap-y-8 border-t border-(--rule) pt-18 ${last ? "pb-24" : compact ? "pb-18" : "pb-22"}`}
+      className={`flex flex-wrap items-start gap-x-16 gap-y-8 ${band ? BAND_ROOM : `border-t border-(--rule) pt-18 ${last ? "pb-24" : compact ? "pb-18" : "pb-22"}`}`}
     >
       <div className="flex-[1_1_18rem]">
         <SectionHeader {...header} />
@@ -94,7 +103,7 @@ export function NumberedList({ items, linkLabel }: { items: readonly NumberedIte
         // (design review on a phone, docs/revisiones/fase-2b-diseno-celular.md).
         <li
           key={item.title}
-          className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-3 border-b border-mist py-7 md:flex md:flex-wrap md:gap-x-8"
+          className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-3 border-b border-(--hairline) py-7 md:flex md:flex-wrap md:gap-x-8"
         >
           <span aria-hidden="true" className="w-10 shrink-0 font-mono text-xs tracking-[0.1em] text-(--muted-text)">
             {String(index + 1).padStart(2, "0")}
@@ -120,9 +129,9 @@ export type ChooserCard = { condition: string; need: string; answer: string; tex
 /** "Which one do you need?": one card per situation, with the kind of project that answers it. */
 export function ChooserGrid({ options }: { options: readonly ChooserCard[] }) {
   return (
-    <ul className="reveal grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] border-t border-l border-t-(--rule) border-l-mist">
+    <ul className="reveal grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] border-t border-l border-t-(--rule) border-l-(--hairline)">
       {options.map((option) => (
-        <li key={option.need} className="flex flex-col gap-3 border-r border-b border-mist p-7">
+        <li key={option.need} className="flex flex-col gap-3 border-r border-b border-(--hairline) p-7">
           <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text) uppercase">{option.condition}</span>
           <h3 className="title-row">{option.need}</h3>
           <span aria-hidden="true" className="h-0.5 w-8 bg-bronze" />
@@ -137,10 +146,10 @@ export function ChooserGrid({ options }: { options: readonly ChooserCard[] }) {
 /** List with a mark per line: a bronze square for what is included, a dash for what is not. */
 export function MarkedList({ items, mark = "included", roomy = false }: { items: readonly string[]; mark?: "included" | "excluded"; roomy?: boolean }) {
   return (
-    <ul className="reveal border-t border-mist">
+    <ul className="reveal border-t border-(--hairline)">
       {items.map((item) => (
-        <li key={item} className={`flex items-baseline border-b border-mist leading-normal ${roomy ? "gap-4 py-4" : "gap-3.5 py-3.5"}`}>
-          <span aria-hidden="true" className={`shrink-0 ${mark === "included" ? "size-2 bg-bronze" : "h-0.5 w-2 bg-graphite"}`} />
+        <li key={item} className={`flex items-baseline border-b border-(--hairline) leading-normal ${roomy ? "gap-4 py-4" : "gap-3.5 py-3.5"}`}>
+          <span aria-hidden="true" className={`shrink-0 ${mark === "included" ? "size-2 bg-bronze" : "h-0.5 w-2 bg-(--muted-text)"}`} />
           {item}
         </li>
       ))}
@@ -175,9 +184,9 @@ export type RelatedLink = { label: string; name: string; href: AppPathname };
  */
 export function RelatedGrid({ items }: { items: readonly RelatedLink[] }) {
   return (
-    <ul className="reveal grid grid-cols-[repeat(auto-fit,minmax(min(15.625rem,100%),1fr))] border-t border-l border-t-(--rule) border-l-mist">
+    <ul className="reveal grid grid-cols-[repeat(auto-fit,minmax(min(15.625rem,100%),1fr))] border-t border-l border-t-(--rule) border-l-(--hairline)">
       {items.map((item) => (
-        <li key={`${item.label} ${item.name}`} className="flex min-w-0 border-r border-b border-mist">
+        <li key={`${item.label} ${item.name}`} className="flex min-w-0 border-r border-b border-(--hairline)">
           <AppLink href={item.href} className="flex min-h-35 min-w-0 flex-1 flex-col gap-2.5 p-6 transition-colors duration-150 hover:bg-[#e4e3dd]">
             <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-(--muted-text) uppercase">{item.label}</span>
             <span className="title-row">{item.name}</span>
@@ -192,21 +201,27 @@ export function RelatedGrid({ items }: { items: readonly RelatedLink[] }) {
 export type Step = { number: string; title: string; text: string };
 
 type StepsSectionProps = {
-  /** The label is the heading of this section (it has no larger title in the mockups). */
+  /** The label is the heading of this section (it has no larger title in the first mockups). */
   label: string;
+  /** In a band of its own the section has a title, and the label goes over it. */
+  title?: string;
   titleId: string;
   steps: readonly Step[];
-  /** "home": no rule above. "page": a rule above, as every section after the first. */
-  variant: "home" | "page";
+  /** "home": no rule above. "page": a rule above, as every section after the first. "band": a band of its own, with its title. */
+  variant: "home" | "page" | "band";
 };
 
 /** Steps in order. The numbers stay: the order is the information. */
-export function StepsSection({ label, titleId, steps, variant }: StepsSectionProps) {
+export function StepsSection({ label, title, titleId, steps, variant }: StepsSectionProps) {
   return (
-    <section aria-labelledby={titleId} className={`flex flex-col gap-8 ${variant === "home" ? "pb-24" : "border-t border-(--rule) pt-18 pb-22"}`}>
-      <h2 id={titleId} className="type-label text-(--muted-text)">
-        {label}
-      </h2>
+    <section aria-labelledby={titleId} className={`flex flex-col ${variant === "band" ? `gap-10 ${BAND_ROOM}` : variant === "home" ? "gap-8 pb-24" : "gap-8 border-t border-(--rule) pt-18 pb-22"}`}>
+      {variant === "band" && title ? (
+        <SectionHeader label={label} title={title} titleId={titleId} />
+      ) : (
+        <h2 id={titleId} className="type-label text-(--muted-text)">
+          {label}
+        </h2>
+      )}
       <ol
         className={`reveal grid gap-8 ${
           variant === "home"

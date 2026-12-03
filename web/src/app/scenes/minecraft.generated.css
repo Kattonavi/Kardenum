@@ -86,7 +86,8 @@
     gap: 0.625rem;
     min-height: 2.75rem;
     padding: 0 1rem;
-    border: 1px solid var(--color-graphite);
+    /* The quiet rule of its surface: on a light line screen a graphite border would not reach 3:1. */
+    border: 1px solid var(--button-rule, var(--color-graphite));
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.12em;

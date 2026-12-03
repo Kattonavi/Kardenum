@@ -216,6 +216,11 @@
   --primary-hover-text: var(--color-ink);
   /* Border of a button without fill: quiet on ink, as in the phase 2 mockups; its text names it. */
   --button-rule: var(--color-graphite);
+  /* Round 5: the accent of a title (large text), the mark of a line screen, the border of a chip and the quiet rule between rows. */
+  --accent-title: var(--color-bronze);
+  --mark: var(--color-bronze);
+  --chip-rule: var(--color-graphite);
+  --hairline: var(--color-line);
 }
 
 @utility surface-stone {
@@ -228,6 +233,50 @@
   --primary-hover: var(--color-ink);
   --primary-hover-text: var(--color-stone);
   --button-rule: var(--color-ink);
+  --accent-title: var(--color-bronze-deep);
+  --mark: var(--color-bronze);
+  --chip-rule: var(--color-ash);
+  --hairline: var(--color-mist);
+}
+
+/*
+ * The surfaces of the line screens (spec 014, RF-40; the table of the round 5 brief): each line
+ * has a colour of its own. Minecraft is a darker ink and Discord a lighter stone; Excel sits on
+ * mist and Design on bronze, where the accent cannot be bronze:
+ * - on mist the deep bronze reaches 4.4:1, enough for a title (large text) and not for a link, so
+ *   links are ink there;
+ * - on bronze every text is ink (6.5:1) or the near-ink of the mockup, never stone (RF-6).
+ */
+@utility surface-coal {
+  @apply surface-ink;
+  background-color: #1c1b19;
+}
+
+@utility surface-chalk {
+  @apply surface-stone;
+  background-color: var(--color-chalk);
+}
+
+@utility surface-mist {
+  @apply surface-stone;
+  background-color: var(--color-mist);
+  --accent-text: var(--color-ink);
+  --primary-hover: var(--color-bronze-deep);
+  --mark: var(--color-ink);
+  --chip-rule: #8f8e88;
+  --hairline: var(--color-ash);
+}
+
+@utility surface-bronze {
+  @apply surface-stone;
+  background-color: var(--color-bronze);
+  --muted-text: #2a2620;
+  --accent-text: var(--color-ink);
+  --accent-title: var(--color-ink);
+  --primary-hover: #2a2620;
+  --mark: var(--color-ink);
+  --chip-rule: #6b5518;
+  --hairline: #6b5518;
 }
 
 /* The name of the brand (the logo and the brand samples of a case): Archivo at width 125, weight 600, uppercase. */
@@ -434,7 +483,7 @@
 
 /* A chip (spec 014, RF-17): the name of a service in a 1 px border, 44 px tall. A link when its page is public. */
 @utility chip {
-  @apply inline-flex min-h-11 items-center border border-(--button-rule) px-3.5 text-sm transition-colors duration-150;
+  @apply inline-flex min-h-11 items-center border border-(--chip-rule) px-3.5 text-sm transition-colors duration-150;
 
   &:is(a):hover {
     @apply border-(--accent-text) text-(--accent-text);
@@ -564,6 +613,100 @@
   @media (min-width: 76rem) {
     font-size: clamp(2rem, 6.5cqi, 2.625rem);
     text-wrap: balance;
+  }
+}
+
+/*
+ * A line screen (spec 014, RF-40 to RF-45; src/components/sections/line-screen.tsx): one line on
+ * one screen, in its colour. Two columns on a wide window, the text 0.9 and the scene 1.1, the
+ * text on the left for the odd lines and on the right for the even ones (line-screen-flip); on a
+ * phone the text and, under it, the scene.
+ */
+@utility line-screen {
+  @apply flex flex-col;
+  /* At least one screen, to a limit: on a very tall window it does not stretch. */
+  min-height: min(100svh, 56rem);
+}
+
+@utility line-screen-grid {
+  @apply grid items-center gap-10 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-18 lg:py-20;
+}
+
+@utility line-screen-flip {
+  @media (min-width: 64rem) {
+    /* Named twice so it wins over the columns of line-screen-grid, wherever the two rules end up in the sheet. */
+    &.line-screen-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    & > :first-child {
+      order: 2;
+    }
+  }
+}
+
+/* The text of a line screen. It is the container its title reads its size from (title-fit). */
+@utility line-screen-text {
+  @apply flex min-w-0 flex-col items-start gap-4.5 lg:gap-6;
+  container-type: inline-size;
+}
+
+/* The quote button and the link of a line screen: one under the other on a phone, the button as wide as the text. */
+@utility line-screen-actions {
+  @apply flex flex-col items-start gap-2.5 self-stretch pt-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6.5 sm:self-auto;
+
+  & > :first-child {
+    @apply max-sm:w-full;
+  }
+}
+
+/* The mark of a line: six squares, the one of the line filled, and its label ("LÍNEA II · EXCEL"). */
+@utility line-mark {
+  @apply flex items-center gap-3.5 type-label text-(--muted-text);
+
+  & > span {
+    @apply flex gap-[0.3125rem];
+  }
+
+  & i {
+    @apply size-2 border border-(--chip-rule);
+  }
+
+  & i.on {
+    border-color: var(--mark);
+    background: var(--mark);
+  }
+}
+
+/*
+ * The title of a page inside a line screen: its lines are written with the title (`titleBeside`)
+ * and its size follows the width of its column, so the lines are the same at every width, on a
+ * phone too, and in the fallback font (the widest written line of the site, "Custom ecommerce",
+ * measures 9.52 em: at 10.2 % of the column it takes 97 % of it). 53 px on a 1440 px window,
+ * 36 px on a 390 px phone, never over the 76 px of a line title.
+ */
+@utility title-fit {
+  @apply type-title;
+  font-size: clamp(1.75rem, 10.2cqi, 4.75rem);
+  line-height: 1;
+}
+
+/* The scene of a line screen, between two corners of the bracket of the logo. */
+@utility scene-bracket {
+  @apply relative p-3.5 lg:p-6;
+
+  &::before,
+  &::after {
+    content: "";
+    @apply absolute size-4.5 border-(--mark) lg:size-7;
+  }
+
+  &::before {
+    @apply top-0 left-0 border-t-2 border-l-2;
+  }
+
+  &::after {
+    @apply right-0 bottom-0 border-r-2 border-b-2;
   }
 }
 

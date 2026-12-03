@@ -46,6 +46,7 @@
     "linesLabel": "Líneas de servicio"
   },
   "Sections": {
+    "lineLabel": "Línea {numeral} · {name}",
     "breadcrumb": "Ruta",
     "servicesId": "servicios",
     "services": "Servicios",
