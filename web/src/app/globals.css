@@ -800,6 +800,61 @@
   }
 }
 
+/* The cards of the cases ("Trabajo reciente", "Trabajo de esta línea"): two columns from a tablet up. */
+@utility work-grid {
+  @apply grid gap-6 md:grid-cols-2 lg:gap-8;
+}
+
+/* The card of a case: its picture in 16:10, then the lines it belongs to, its name, a sentence and its link, which covers the card. */
+@utility work-card {
+  @apply relative flex h-full flex-col border border-[#2a2926] bg-[#1a1a18] text-stone [--accent-text:var(--color-bronze)] [--muted-text:#b5b4ae];
+
+  & > :first-child {
+    @apply aspect-16/10 overflow-hidden bg-[#22211f];
+  }
+
+  & img {
+    @apply size-full object-cover;
+  }
+
+  & > :last-child {
+    @apply flex flex-1 flex-col items-start justify-center gap-4 px-6 pt-7 pb-8 lg:px-8;
+  }
+
+  & span {
+    @apply font-mono text-xs tracking-[0.14em] text-bronze uppercase;
+  }
+
+  & p {
+    @apply max-w-[44ch] text-[1.0625rem] leading-[1.55] text-(--muted-text);
+  }
+
+  & a::before {
+    content: "";
+    @apply absolute inset-0;
+  }
+}
+
+/* Across the two columns: the picture beside the text, on the left or (work-card-flip) on the right. */
+@utility work-card-wide {
+  @apply lg:grid lg:grid-cols-[1.3fr_1fr];
+
+  & > :last-child {
+    @apply lg:p-12;
+  }
+}
+
+@utility work-card-flip {
+  /* Named with the wide card, so it is the one that sets the columns whichever comes last in the sheet. */
+  &.work-card-wide {
+    @apply lg:grid-cols-[1fr_1.3fr];
+  }
+
+  & > :first-child {
+    @apply lg:order-2;
+  }
+}
+
 /* "Qué podemos hacer por tu proyecto": the studio on the left, staying in place while the list of services goes by. */
 @utility home-studio {
   @apply grid gap-12 py-18 lg:grid-cols-[0.8fr_1.2fr] lg:gap-22 lg:py-30;

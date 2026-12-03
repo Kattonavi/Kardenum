@@ -1,7 +1,9 @@
 import { linePages } from "../src/content/lines";
 import { serviceLines } from "../src/content/service-lines";
 import { subpages } from "../src/content/subpages";
+import { visibleCases } from "../src/lib/portfolio";
 import { isGenerated } from "../src/routes";
+import { siteConfig } from "../src/site.config";
 import { expect, test } from "./helpers";
 
 // Services index and the pages of the six lines after the phase 2 redesign
@@ -86,6 +88,23 @@ for (const [index, line] of serviceLines.entries()) {
     await expect(main.getByRole("heading", { level: 2, name: "Cómo trabajamos" })).toBeAttached();
     await expect(main.getByText(content.processFirstStep.es, { exact: true })).toBeAttached();
     for (const item of content.strip.items.es) await expect(main.getByText(item, { exact: true }).first()).toBeAttached();
+  });
+
+  // Spec 014, RF-65: a line with a case that has a picture shows it, with the card of the home page.
+  test(`${line.pathname}: the work of the line is shown when the line has a case with a picture, and only then`, async ({ page }) => {
+    const works = siteConfig.features.portfolio
+      ? visibleCases().filter((item) => item.lines.includes(line.id) && "kind" in item.cover && item.cover.kind === "image")
+      : [];
+    await page.goto(line.pathname);
+    const section = page.getByRole("region", { name: "Trabajo de esta línea." });
+    if (works.length === 0) {
+      await expect(section).toHaveCount(0);
+      return;
+    }
+    await expect(section.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(works.map((item) => item.name.es));
+    for (const item of works) await expect(section.getByRole("link", { name: `Ver proyecto: ${item.name.es}`, exact: true })).toHaveAttribute("href", `/portafolio/${item.slug.es}`);
+    await expect(section.getByRole("link", { name: "Ver todo el portafolio" })).toHaveAttribute("href", "/portafolio");
+    await expect(section.locator("img").first()).toHaveAttribute("loading", "lazy");
   });
 }
 

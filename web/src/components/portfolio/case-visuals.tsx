@@ -21,16 +21,16 @@ function PendingBox({ note, ratio }: { note: string; ratio: "aspect-4/3" | "aspe
   );
 }
 
-function CaseImage({ visual, locale, sizes, priority = false }: { visual: Extract<CaseVisual, { kind: "image" }>; locale: AppLocale; sizes: string; priority?: boolean }) {
-  return <PlainImage src={getCaseImage(visual.image)} alt={visual.alt[locale]} sizes={sizes} priority={priority} className="size-full object-cover" />;
+function CaseImage({ visual, locale, sizes, priority = false, whole = false }: { visual: Extract<CaseVisual, { kind: "image" }>; locale: AppLocale; sizes: string; priority?: boolean; /** Never cut: a piece is shown whole inside its box. */ whole?: boolean }) {
+  return <PlainImage src={getCaseImage(visual.image)} alt={visual.alt[locale]} sizes={sizes} priority={priority} className={whole ? "size-full object-contain" : "size-full object-cover"} />;
 }
 
-/** Picture of a card in the index (4:3). */
+/** Picture of a card in the index: 16:10 when it is an image (the cover of round 5), 4:3 for a composition or a pending one. */
 export function CaseCover({ cover, locale }: { cover: CaseValue<CaseVisual>; locale: AppLocale }) {
   if (isPendingRef(cover)) return <PendingBox note={pendingNote(cover, locale)} ratio="aspect-4/3" />;
   if (cover.kind === "image") {
     return (
-      <div className="aspect-4/3 overflow-hidden bg-ink">
+      <div className="aspect-16/10 overflow-hidden bg-[#22211f]">
         <CaseImage visual={cover} locale={locale} sizes="(min-width: 75rem) 22rem, (min-width: 48rem) 50vw, 100vw" />
       </div>
     );
@@ -72,8 +72,9 @@ export function CasePieceView({ piece, locale }: { piece: CasePiece; locale: App
       return <PendingBox note={pendingNote(piece.ref, locale)} ratio="aspect-4/3" />;
     case "image":
       return (
+        // A piece is shown whole, whatever its shape: a screenshot, a page of a menu (1:2), a story (9:16).
         <div className="aspect-4/3 overflow-hidden bg-[#e4e3dd]">
-          <CaseImage visual={piece} locale={locale} sizes="(min-width: 75rem) 34rem, 100vw" />
+          <CaseImage visual={piece} locale={locale} sizes="(min-width: 75rem) 34rem, 100vw" whole />
         </div>
       );
     case "mark":

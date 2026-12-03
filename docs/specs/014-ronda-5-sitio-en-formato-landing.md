@@ -282,6 +282,32 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     lista Servicios, a un enlace) y conserva los avisos de marca de Excel, Minecraft y Discord en sus páginas;
     (g) los bloques del inicio no entran con movimiento al bajar: el movimiento lo llevan las escenas; (h) la
     portada mide una pantalla menos la cabecera, hasta 832 px, para que el índice de líneas quede a la vista.
+37. **De los seis casos del brief se publican dos, los propios (Almario y el sistema de Excel); los cuatro
+    reservados quedan escritos y sin publicar** (rebanada 7). Por qué: la prueba de humo exige la lista de nombres
+    que el sitio nunca debe servir (`CONFIDENTIAL_TERMS`) en cuanto el portafolio tiene un caso reservado
+    (spec 005), y `verify-deploy` la corre sin esa lista. Son los nombres de los dueños de esos trabajos: solo el
+    fundador los conoce y no se versionan. Esa guarda no se convierte en aviso para pasar (se intentó y se
+    descartó: es debilitar una comprobación de confidencialidad sin que el fundador lo haya decidido); se cumple
+    cuando él entregue la lista. Además, de esos cuatro están en su lista de pendientes de quién son y si se pueden
+    mostrar, y la página del portafolio dice "Cada proyecto aparece aquí con permiso del cliente". Quedan en
+    `docs/handoff/ronda-5/casos-reservados/` con sus textos, sus datos pendientes, el guion que compone sus
+    portadas y los pasos para publicarlos. El menú va ahí como "Menú para restaurante": un caso reservado no
+    nombra a su cliente en el nombre, la dirección, los textos alternativos ni los archivos (spec 005), y si el
+    restaurante se puede nombrar es una de las preguntas abiertas del brief. RF-60 y RF-64 quedan cumplidos en
+    parte: dos casos de seis, con la sección y la tarjeta hechas para los seis.
+38. **Decisiones de la rebanada 7.** (a) El nombre de un caso va en los dos idiomas (`name` pasa a ser un par): un
+    nombre que describe el trabajo se traduce; los nombres propios se repiten. (b) La tarjeta de un caso tiene su
+    tipo (`CaseCard`) y las del inicio viven en `cases/cards.ts`: el inicio se dibuja en el navegador y con su
+    código solo viaja ese archivo, no el registro de casos. (c) La portada de una tarjeta que muestra varias
+    capturas es un solo archivo, compuesto como en la maqueta (dos capturas montadas, o las páginas en fila), para
+    que cada tarjeta sea una imagen en el documento. (d) Las portadas del inicio piden su archivo por densidad de
+    pantalla ("1x, 2x", `FixedImage`) y no por ancho: dos direcciones en el documento en lugar de diez; la regla
+    de imágenes de la prueba de humo acepta esa forma sin `sizes`. (e) La portada en el índice del portafolio pasa
+    a 16:10 cuando es una imagen, y las piezas de un caso se muestran enteras dentro de su caja de 4:3. (f) El
+    cierre del inicio lo dibuja el mismo componente de cliente que el resto de la página, con una copia de sus
+    textos vigilada por prueba: son 358 bytes menos de documento. (g) "Una pieza por línea" deja de frenar el
+    build y frena el lanzamiento, nombrando cada línea sin caso (hoy Video y Discord). (h) La prueba de humo busca los términos confidenciales también en los guiones
+    de las páginas, porque el inicio lleva sus textos ahí.
 
 ## Fuera de alcance
 

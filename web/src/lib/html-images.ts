@@ -2,6 +2,7 @@
  * What is wrong with the pictures of a page, read from its HTML. Every `<img>` of the site must
  * come out of the image component (src/components/ui/plain-image.tsx), which means:
  * - `srcset` and `sizes`: one file per width, in the format the browser accepts (AVIF or WebP);
+ *   or `srcset` by pixel density alone, for a picture that is drawn at one size;
  * - `width` and `height`: the page does not jump while the picture loads;
  * - `alt`: present, even when empty for a decorative picture;
  * - no inline `style`: the content policy blocks it;
@@ -17,8 +18,12 @@ export function imageProblems(html: string): string[] {
       [...tag.matchAll(/([a-zA-Z_:][\w:.-]*)\s*=\s*"([^"]*)"|([a-zA-Z_:][\w:.-]*)(?=[\s/>])/g)].map((match) => [(match[1] ?? match[3] ?? "").toLowerCase(), match[2] ?? ""]),
     );
     const missing: string[] = [];
-    if (!attributes.get("srcset")?.trim()) missing.push("srcset");
-    if (!attributes.get("sizes")?.trim()) missing.push("sizes");
+    const srcset = attributes.get("srcset")?.trim() ?? "";
+    if (!srcset) missing.push("srcset");
+    // A picture drawn at one size (the cover of a card, FixedImage) names its files by pixel
+    // density ("1x, 2x") and takes no `sizes`; one that follows the window names them by width and needs it.
+    const byDensity = srcset !== "" && srcset.split(",").every((candidate) => /\s\d+(\.\d+)?x$/.test(candidate.trim()));
+    if (!byDensity && !attributes.get("sizes")?.trim()) missing.push("sizes");
     for (const side of ["width", "height"]) {
       if (!/^[1-9]\d*$/.test(attributes.get(side) ?? "")) missing.push(side);
     }

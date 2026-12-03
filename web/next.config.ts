@@ -6,7 +6,6 @@ import { isSiteIndexable, NOINDEX_DIRECTIVE } from "./src/lib/indexing";
 import { assertLaunchReady } from "./src/lib/launch";
 import { assertGuidesReady } from "./src/lib/guides";
 import { blockedPaths } from "./src/lib/entries";
-import { assertPortfolioReady } from "./src/lib/portfolio";
 import { securityHeaders } from "./src/lib/security-headers";
 import { getSiteUrl } from "./src/lib/site-url";
 import { pageExtensions, shortLinkRedirects } from "./src/routes";
@@ -14,11 +13,9 @@ import { pageExtensions, shortLinkRedirects } from "./src/routes";
 // Fail at once on a malformed SITE_URL: every absolute URL of the site is built from it.
 getSiteUrl();
 
-// The site cannot become indexable with placeholder data (contact or legal) or outside the production domain.
+// The site cannot become indexable with placeholder data (contact or legal), outside the production domain or,
+// with the portfolio on, with a service line without a published case or a case with pending data (spec 005, RF-7).
 assertLaunchReady();
-
-// With the portfolio on, every service line needs at least one published case, open site or not (spec 005, RF-7).
-assertPortfolioReady();
 
 // With the guides on there must be at least one, and an incomplete guide stops the build, named (spec 006, RF-7).
 assertGuidesReady();

@@ -90,7 +90,7 @@ jobs:
           LHCI_MODE: deployed
           LHCI_PAGES: short
           LHCI_BASE_URL: ${{ env.SITE_UNDER_TEST }}
-      - name: Browser tests, the short set (home, menus, quote form, carousel, questions, fonts, language, policy)
+      - name: Browser tests, the short set (home, menus, quote form, questions, fonts, language, policy)
         run: pnpm test:e2e:short
         env:
           E2E_BASE_URL: ${{ env.SITE_UNDER_TEST }}

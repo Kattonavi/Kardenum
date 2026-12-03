@@ -210,26 +210,43 @@ export type CasePiece =
     }
   | { readonly kind: "pending"; readonly ref: PendingRef };
 
-/** What every published case carries (maquetas B-Portafolio and B-Caso). */
-type CaseContent = {
+/**
+ * What a card of a case shows (round 5 mockups, "Trabajo reciente"): its picture, the lines it
+ * belongs to, its name and one sentence. It is a type of its own because the home page draws its
+ * cards from a client component: the cards it shows live in src/content/cases/cards.ts, and only
+ * they travel with the code of the page, never the registry of cases.
+ */
+export type CaseCard = {
   /** Internal id: the file name and the prefix of its pending data in site.config.ts. */
   readonly id: string;
   readonly slug: Localized<string>;
-  readonly name: string;
-  /** The sentence under the name on the case page. */
+  /** A proper name is the same in both languages ("Almario"); a name that describes the work is translated. */
+  readonly name: Localized<string>;
+  /** The sentence under the name, on the card and on the case page. */
   readonly summary: Localized<string>;
-  /** What was done, for the card; the card adds who it was for ("Proyecto propio"). */
-  readonly cardText: Localized<string>;
   readonly lines: readonly ServiceLineId[];
-  readonly year: CaseValue<number>;
-  /** Picture of the card (4:3). */
+  /** The label of the card when the names of its lines do not say enough ("Diseño · Piezas para redes"). */
+  readonly label?: Localized<string>;
+  /** Picture of the card (16:10). */
   readonly cover: CaseValue<CaseVisual>;
+};
+
+/** A card whose cover is a picture: the only kind "Trabajo reciente" and "Trabajo de esta línea" show. */
+export type PictureCard = CaseCard & { readonly cover: Extract<CaseVisual, { readonly kind: "image" }> };
+
+/** What every published case carries (maquetas B-Portafolio and B-Caso). */
+type CaseContent = CaseCard & {
+  /** What was done, for the card of the index; the card adds who it was for ("Proyecto propio"). */
+  readonly cardText: Localized<string>;
+  readonly year: CaseValue<number>;
   /** Main picture of the case page (16:9). */
   readonly hero: CaseValue<CaseVisual>;
   readonly challenge: CaseValue<Localized<string>>;
   /** "Qué hicimos". */
   readonly work: CaseValue<readonly Localized<string>[]>;
   readonly result: CaseValue<Localized<string>>;
+  /** A sentence about the pictures of the case, shown over them ("Las imágenes usan datos de prueba ficticios."). */
+  readonly picturesNote?: Localized<string>;
   readonly pieces: readonly CasePiece[];
   /** Title and description of the case page (about 60 and 150 characters). */
   readonly meta: { readonly title: Localized<string>; readonly description: Localized<string> };

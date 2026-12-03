@@ -1,4 +1,16 @@
 import type { StaticImageData } from "next/image";
+import almarioAbrir from "@/assets/cases/almario/almario-abrir.webp";
+import almarioGenerador from "@/assets/cases/almario/almario-generador.webp";
+import almarioHistorial from "@/assets/cases/almario/almario-historial.webp";
+import almarioLista from "@/assets/cases/almario/almario-lista.webp";
+import almarioPortada from "@/assets/cases/almario/almario-portada.webp";
+import almarioPrincipal from "@/assets/cases/almario/almario-principal.webp";
+import almarioTemas from "@/assets/cases/almario/almario-temas.webp";
+import sistemaExcelAuditoria from "@/assets/cases/sistema-excel/sistema-excel-auditoria.webp";
+import sistemaExcelCierreDeMes from "@/assets/cases/sistema-excel/sistema-excel-cierre-de-mes.webp";
+import sistemaExcelCierreDiario from "@/assets/cases/sistema-excel/sistema-excel-cierre-diario.webp";
+import sistemaExcelConciliacion from "@/assets/cases/sistema-excel/sistema-excel-conciliacion.webp";
+import sistemaExcelPortada from "@/assets/cases/sistema-excel/sistema-excel-portada.webp";
 
 /**
  * Images of the cases, by the id a case file names (`{ kind: "image", image: "<id>" }`).
@@ -7,9 +19,26 @@ import type { StaticImageData } from "next/image";
  *
  * Files live in src/assets/cases/<case id>/ with names that say what they show
  * ("kaelion-spawn.avif"), already optimized: WebP or AVIF, at most 2400 px wide and 800 KB
- * (src/lib/case-images.test.ts). None exists yet.
+ * (src/lib/case-images.test.ts). In a reserved case the name of the file never says whose the
+ * work is: the name of a file is part of the address of its picture.
+ *
+ * "<case>-portada" is the cover of a card when it shows several pictures together: one file,
+ * composed by scripts/compose-case-covers.mjs from the pictures beside it.
  */
-export const caseImages: Readonly<Record<string, StaticImageData>> = {};
+export const caseImages: Readonly<Record<string, StaticImageData>> = {
+  "almario-abrir": almarioAbrir,
+  "almario-generador": almarioGenerador,
+  "almario-historial": almarioHistorial,
+  "almario-lista": almarioLista,
+  "almario-portada": almarioPortada,
+  "almario-principal": almarioPrincipal,
+  "almario-temas": almarioTemas,
+  "sistema-excel-auditoria": sistemaExcelAuditoria,
+  "sistema-excel-cierre-de-mes": sistemaExcelCierreDeMes,
+  "sistema-excel-cierre-diario": sistemaExcelCierreDiario,
+  "sistema-excel-conciliacion": sistemaExcelConciliacion,
+  "sistema-excel-portada": sistemaExcelPortada,
+};
 
 export function getCaseImage(id: string): StaticImageData {
   const image = caseImages[id];

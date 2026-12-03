@@ -59,11 +59,14 @@ export default async function Page({ params }: EntryPageProps) {
   const work = showCaseValue(item.work, locale);
   const result = showCaseValue(item.result, locale);
   const next = nextCase(item);
+  // A case shows what it has (round 5 brief): a year, a challenge, a list or a result that is still
+  // pending is left out, not filled in. Pending pictures keep their box: the page is built around them.
   const facts = [
     { term: t("lines"), value: lineNames(item.lines, locale) },
-    { term: t("year"), value: year.status === "ready" ? String(year.value) : year.note },
+    ...(year.status === "ready" ? [{ term: t("year"), value: String(year.value) }] : []),
     { term: t("client"), value: clientLabel(item, { ownProject: t("ownProject"), reservedClient: t("reservedClient") }) },
   ];
+  const told = challenge.status === "ready" || result.status === "ready";
 
   return (
     <>
@@ -72,10 +75,10 @@ export default async function Page({ params }: EntryPageProps) {
           breadcrumbJsonLd(
             locale,
             breadcrumbTrail(INDEX).map((pathname) => ({ name: getPageName(pathname)[locale], pathname })),
-            { name: item.name, path: pathsOfEntry(entry)[locale] },
+            { name: item.name[locale], path: pathsOfEntry(entry)[locale] },
           ),
           creativeWorkJsonLd(locale, {
-            name: item.name,
+            name: item.name[locale],
             description: item.meta.description[locale],
             path: pathsOfEntry(entry)[locale],
             // The social image of the portfolio, until each case has its own (spec 005).
@@ -87,9 +90,9 @@ export default async function Page({ params }: EntryPageProps) {
       <div className="surface-ink">
         <Container>
           {/* Home › Portfolio › case: the way back to the portfolio (maqueta B-Caso), as on every inner page. */}
-          <Breadcrumbs pathname={INDEX} locale={locale} label={sections("breadcrumb")} entry={{ name: item.name }} />
+          <Breadcrumbs pathname={INDEX} locale={locale} label={sections("breadcrumb")} entry={{ name: item.name[locale] }} />
           <div className="flex flex-col gap-6 pt-10 pb-14">
-            <h1 className="title-page">{item.name}</h1>
+            <h1 className="title-page">{item.name[locale]}</h1>
             <p className="max-w-[36rem] text-lg leading-[1.6] text-(--muted-text)">{item.summary[locale]}</p>
             <dl className="flex flex-wrap gap-x-16 gap-y-5 border-t border-line pt-6">
               {facts.map((fact) => (
@@ -106,41 +109,50 @@ export default async function Page({ params }: EntryPageProps) {
       <div className="surface-stone">
         <Container className="pb-14">
           <div className="pt-16">
-            <CaseHeroVisual hero={item.hero} name={item.name} locale={locale} />
+            <CaseHeroVisual hero={item.hero} name={item.name[locale]} locale={locale} />
           </div>
 
-          <section aria-label={t("about")} className="grid grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),1fr))] gap-x-16 gap-y-12 py-18">
-            <div className="flex flex-col gap-10">
-              <div className="flex flex-col gap-4">
-                <h2 className={sectionTitleClass}>{t("challenge")}</h2>
-                <p className="text-lg leading-[1.6]">{challenge.status === "ready" ? challenge.value[locale] : challenge.note}</p>
-              </div>
-              <div className="flex flex-col gap-4">
-                <h2 className={sectionTitleClass}>{t("result")}</h2>
-                <p className="text-lg leading-[1.6]">{result.status === "ready" ? result.value[locale] : result.note}</p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-4">
-              <h2 className={sectionTitleClass}>{t("work")}</h2>
+          {told || work.status === "ready" ? (
+            <section aria-label={t("about")} className="grid grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),1fr))] gap-x-16 gap-y-12 py-18">
+              {told ? (
+                <div className="flex flex-col gap-10">
+                  {challenge.status === "ready" ? (
+                    <div className="flex flex-col gap-4">
+                      <h2 className={sectionTitleClass}>{t("challenge")}</h2>
+                      <p className="text-lg leading-[1.6]">{challenge.value[locale]}</p>
+                    </div>
+                  ) : null}
+                  {result.status === "ready" ? (
+                    <div className="flex flex-col gap-4">
+                      <h2 className={sectionTitleClass}>{t("result")}</h2>
+                      <p className="text-lg leading-[1.6]">{result.value[locale]}</p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
               {work.status === "ready" ? (
-                <ul className="border-t border-ink">
-                  {work.value.map((line) => (
-                    <li key={line[locale]} className="flex items-baseline gap-4 border-b border-ink py-4 text-[1.0625rem] leading-normal">
-                      <span aria-hidden="true" className="size-2 shrink-0 bg-bronze" />
-                      {line[locale]}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-lg leading-[1.6]">{work.note}</p>
-              )}
-            </div>
-          </section>
+                <div className="flex flex-col gap-4">
+                  <h2 className={sectionTitleClass}>{t("work")}</h2>
+                  <ul className="border-t border-ink">
+                    {work.value.map((line) => (
+                      <li key={line[locale]} className="flex items-baseline gap-4 border-b border-ink py-4 text-[1.0625rem] leading-normal">
+                        <span aria-hidden="true" className="size-2 shrink-0 bg-bronze" />
+                        {line[locale]}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
+          ) : (
+            <div className="h-14" />
+          )}
 
           <section aria-labelledby="pieces-title" className="flex flex-col gap-6 pb-18">
             <h2 id="pieces-title" className={sectionTitleClass}>
               {t("pieces")}
             </h2>
+            {item.picturesNote ? <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{item.picturesNote[locale]}</p> : null}
             <ul className="reveal grid grid-cols-[repeat(auto-fill,minmax(min(26.25rem,100%),1fr))] gap-6">
               {item.pieces.map((piece, index) => (
                 <li key={`${piece.kind}-${index}`}>
@@ -157,7 +169,7 @@ export default async function Page({ params }: EntryPageProps) {
             >
               <span className="type-label text-(--muted-text)">{t("next")}</span>
               <span className="inline-flex items-center gap-4 title-feature">
-                {next.name}
+                {next.name[locale]}
                 <ArrowIcon size={28} className="shrink-0" />
               </span>
             </Link>

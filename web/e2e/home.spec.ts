@@ -1,3 +1,4 @@
+import { recentWork } from "../src/content/cases/cards";
 import { homeFaqIds, homeFaqs, homeLines, homeServices } from "../src/content/home";
 import { siteConfig } from "../src/site.config";
 import { expect, test } from "./helpers";
@@ -116,6 +117,74 @@ test("RF-52: a chip opens the services of the page of its line", async ({ page }
   await page.locator("section#excel a.chip").first().click();
   await expect(page).toHaveURL(/\/servicios\/excel#servicios$/);
   await expect(page.locator("#servicios")).toBeInViewport();
+});
+
+test("RF-64: the recent work, after the line screens: a card per case with its picture in 16:10, its lines, its name, a sentence and its link", async ({ page }) => {
+  test.skip(!siteConfig.features.portfolio, "the portfolio is hidden: the home page has no recent work");
+  await page.goto("/");
+  const work = page.getByRole("region", { name: "Trabajo reciente." });
+  // Between the last line screen and what the studio can do.
+  const order = await page.evaluate(() => {
+    const titles = [...document.querySelectorAll("main h2")].map((title) => title.id);
+    return [titles.indexOf("discord-title"), titles.indexOf("work-title"), titles.indexOf("studio-title")];
+  });
+  expect(order[1]).toBe((order[0] ?? 0) + 1);
+  expect(order[2]).toBe((order[1] ?? 0) + 1);
+  await expect(work.getByRole("link", { name: "Ver todos los proyectos" })).toHaveAttribute("href", "/portafolio");
+
+  const cards = work.getByRole("article");
+  await expect(cards.getByRole("heading", { level: 3 })).toHaveText(recentWork.map((card) => card.name.es));
+  // The first one is Almario, the case of the studio's own app.
+  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText("Almario");
+  await expect(cards.first()).toContainText("Gestor de contraseñas de escritorio, local y compatible con KeePass.");
+  await expect(cards.first().locator("span").first()).toHaveText("Desarrollo · Diseño");
+
+  await cards.first().scrollIntoViewIfNeeded();
+  for (const [index, card] of recentWork.entries()) {
+    const article = cards.nth(index);
+    // Six cards say "Ver proyecto": the name of each link says which, and the whole card is the link.
+    const link = article.getByRole("link", { name: `Ver proyecto: ${card.name.es}`, exact: true });
+    await expect(link).toHaveAttribute("href", `/portafolio/${card.slug.es}`);
+    await expect(link).toHaveText("Ver proyecto");
+    const picture = article.locator("img");
+    await expect(picture).toHaveAttribute("loading", "lazy");
+    await expect(picture).toHaveAttribute("alt", /\S/);
+    const box = await picture.locator("xpath=..").boundingBox();
+    expect((box?.width ?? 0) / (box?.height ?? 1), `${card.id}: 16:10`).toBeCloseTo(1.6, 1);
+    // The optimizer serves the file the browser asks for at this pixel density (a width it does not know is refused).
+    await article.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth), `${card.id}: its cover loads`).toBeGreaterThan(0);
+    // Declared size: the page does not move while the picture loads.
+    expect(Number(await picture.getAttribute("width"))).toBeGreaterThan(0);
+    expect(Number(await picture.getAttribute("height"))).toBeGreaterThan(0);
+  }
+  // The first card is wide on a wide window: its picture beside its text.
+  const first = cards.first();
+  await first.scrollIntoViewIfNeeded();
+  const [picture, text] = await Promise.all([first.locator(":scope > div").first().boundingBox(), first.locator(":scope > div").last().boundingBox()]);
+  if (isWide(page.viewportSize()?.width)) expect(Math.abs((picture?.y ?? 0) - (text?.y ?? 99))).toBeLessThan(2);
+  else expect(text?.y ?? 0).toBeGreaterThan((picture?.y ?? 0) + 100);
+
+  // A click anywhere on the card opens the case: its link covers the card, picture included.
+  await first.locator("img").scrollIntoViewIfNeeded();
+  const cover = await first.locator("img").boundingBox();
+  if (!cover) throw new Error("the first card has no picture on screen");
+  await page.mouse.click(cover.x + cover.width / 2, cover.y + cover.height / 2);
+  await expect(page).toHaveURL(/\/portafolio\/almario$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Almario");
+
+  await page.goto("/en");
+  const english = page.getByRole("region", { name: "Recent work." });
+  await expect(english.getByRole("link", { name: "View all projects" })).toHaveAttribute("href", "/en/work");
+  await expect(english.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(recentWork.map((card) => card.name.en));
+  await expect(english.getByRole("link", { name: `View project: ${recentWork[1]?.name.en}`, exact: true })).toHaveAttribute("href", `/en/work/${recentWork[1]?.slug.en}`);
+});
+
+test("RF-62: no picture of a case is on the first screen of the home page", async ({ page }) => {
+  await page.goto("/");
+  const fold = page.viewportSize()?.height ?? 0;
+  const tops = await page.locator("main img").evaluateAll((all) => all.map((picture) => picture.getBoundingClientRect().top));
+  for (const top of tops) expect(top).toBeGreaterThan(fold);
 });
 
 test("RF-53: what the studio can do, with its definition as text and its eight services as rows that are links", async ({ page }) => {
@@ -262,7 +331,16 @@ test.describe("without JavaScript", () => {
   test("the home page is whole: its six lines, its services, its questions and its closing band", async ({ page }) => {
     await page.goto("/");
     const main = page.getByRole("main");
-    await expect(main.getByRole("heading", { level: 2 })).toHaveText([...LINES.map((line) => line.title), "Qué podemos hacer por tu proyecto.", "Cómo trabajamos.", "Preguntas frecuentes.", "Hablemos de tu proyecto."]);
+    await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+      ...LINES.map((line) => line.title),
+      ...(siteConfig.features.portfolio ? ["Trabajo reciente."] : []),
+      "Qué podemos hacer por tu proyecto.",
+      "Cómo trabajamos.",
+      "Preguntas frecuentes.",
+      "Hablemos de tu proyecto.",
+    ]);
+    // The cards of the recent work are there too, with their pictures.
+    if (siteConfig.features.portfolio) await expect(main.locator("article img")).toHaveCount(recentWork.length);
     await expect(main.locator("[data-scene]")).toHaveCount(6);
     await expect(main.locator("details")).toHaveCount(4);
     // A question opens without script: it is a native control.

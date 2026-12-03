@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { homeFaqIds, homeFaqs, homeLines, homeServices, homeTexts, processSteps } from "@/content/home";
+import { homeClosing, homeFaqIds, homeFaqs, homeLines, homeServices, homeTexts, processSteps } from "@/content/home";
 import { linePages } from "@/content/lines";
 import { getPageMeta, getPageName, hasPageMeta } from "@/content/pages";
 import { sceneLabels } from "@/content/scenes";
@@ -172,8 +172,15 @@ test("the home page has a screen for each of the six lines, eight services and f
 // The home page is drawn by a client component, which cannot read the interface messages: the two
 // anchors it needs are written again in its content, and they must be the ones the pages use.
 test("the anchors the home page links to are the ones of the pages", () => {
-  const messages = (locale: AppLocale) => JSON.parse(readFileSync(path.join(webDir, "messages", `${locale}.json`), "utf8")) as { Sections: { servicesId: string }; ContactPage: { quoteId: string } };
+  const messages = (locale: AppLocale) =>
+    JSON.parse(readFileSync(path.join(webDir, "messages", `${locale}.json`), "utf8")) as { Sections: { servicesId: string }; ContactPage: { quoteId: string }; ContactCta: Record<string, string>; Channels: Record<string, string> };
   const [es, en] = [messages("es"), messages("en")];
+  // The closing band of the home page says what the closing band of every other page says.
+  for (const [key, copy] of Object.entries(homeClosing)) {
+    const channel = key.match(/^(whatsapp|discord|email)Channel$/)?.[1];
+    const read = (all: { ContactCta: Record<string, string>; Channels: Record<string, string> }) => (channel ? all.Channels[channel] : key === "pendingChannels" ? all.Channels.pending : all.ContactCta[key]);
+    assert.deepEqual(copy, { es: read(es), en: read(en) }, `homeClosing.${key}`);
+  }
   assert.deepEqual(homeTexts.servicesId, { es: es.Sections.servicesId, en: en.Sections.servicesId });
   assert.deepEqual(homeTexts.quoteId, { es: es.ContactPage.quoteId, en: en.ContactPage.quoteId });
   assert.deepEqual(serviceLines.map((line) => lineAnchor(line, "es")), ["desarrollo", "excel", "diseno", "video", "minecraft", "discord"]);

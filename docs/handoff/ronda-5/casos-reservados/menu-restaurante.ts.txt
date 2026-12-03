@@ -1,0 +1,41 @@
+import type { PortfolioCase } from "../types";
+import { menuRestauranteCard } from "./cards";
+
+/**
+ * Reserved (docs/handoff/ronda-5/contenido/casos.md). The package calls it by the name of the
+ * restaurant; whether that name may be shown is still the founder's to confirm, so the case says
+ * what the piece is and not whose (spec 014, decision 37). The pages of the menu are the piece:
+ * they carry the brand of the restaurant, and the watermark of the studio until the clean file arrives.
+ */
+export const menuRestauranteCase: PortfolioCase = {
+  ...menuRestauranteCard,
+  visibilidad: "reservado",
+  client: { kind: "reserved" },
+  cardText: {
+      es: "Menú de cinco páginas para restaurante",
+      en: "Five-page restaurant menu",
+    },
+  year: 2026,
+  hero: menuRestauranteCard.cover,
+  challenge: { pending: "menu-restaurante.challenge" },
+  work: { pending: "menu-restaurante.work" },
+  result: { pending: "menu-restaurante.result" },
+  pieces: [
+    { kind: "image", image: "menu-restaurante-1", alt: { es: "Menú de restaurante: portada", en: "Restaurant menu: cover" } },
+    { kind: "image", image: "menu-restaurante-2", alt: { es: "Menú de restaurante: tacos", en: "Restaurant menu: tacos" } },
+    { kind: "image", image: "menu-restaurante-3", alt: { es: "Menú de restaurante: hamburguesa y tortas", en: "Restaurant menu: burger and tortas" } },
+    { kind: "image", image: "menu-restaurante-4", alt: { es: "Menú de restaurante: nachos, postre y bebidas", en: "Restaurant menu: nachos, dessert and drinks" } },
+    { kind: "image", image: "menu-restaurante-5", alt: { es: "Menú de restaurante: pizza", en: "Restaurant menu: pizza" } },
+  ],
+  // Provisional, like every title and description until the keywords are validated.
+  meta: {
+    title: {
+      es: "Menú para restaurante: diseño de cinco páginas — Kardenum",
+      en: "Restaurant menu: a five-page design — Kardenum",
+    },
+    description: {
+      es: "Caso del portafolio: menú de cinco páginas para restaurante, con tacos, tortas, nachos, pizza y bebidas. Cotiza el diseño de tu menú.",
+      en: "Portfolio case: a five-page restaurant menu, with tacos, tortas, nachos, pizza and drinks. Get a quote for the design of your menu.",
+    },
+  },
+};

@@ -60,9 +60,10 @@ export default async function Page({ params }: LocalePageProps) {
                       <CaseCover cover={item.cover} locale={locale} />
                       <div className="flex items-baseline justify-between gap-4 font-mono text-[0.6875rem] text-graphite uppercase">
                         <span className="tracking-[0.14em]">{lineNames(item.lines, locale)}</span>
-                        <span className="tracking-[0.1em]">{year.status === "ready" ? year.value : year.note}</span>
+                        {/* A case shows what it has: a year that is still pending is left out. */}
+                        {year.status === "ready" ? <span className="tracking-[0.1em]">{year.value}</span> : null}
                       </div>
-                      <h2 className="title-card group-hover:underline">{item.name}</h2>
+                      <h2 className="title-card group-hover:underline">{item.name[locale]}</h2>
                       <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{`${item.cardText[locale]}. ${clientLabel(item, texts)}.`}</p>
                     </Link>
                   </li>

@@ -183,6 +183,10 @@ export const homeTexts = {
   heroText: { es: "Un estudio para llevar tu proyecto de la idea a algo que puedas mostrar con orgullo. Escuchamos, proponemos y construimos contigo cada parte.", en: "A studio to take your project from an idea to something you can show with pride. We listen, propose and build every part with you." },
   heroScroll: { es: "Desliza para explorar", en: "Scroll to explore" },
   indexLabel: { es: "Líneas de servicio", en: "Service lines" },
+  workLabel: { es: "Proyectos", en: "Projects" },
+  workTitle: { es: "Trabajo reciente.", en: "Recent work." },
+  workAll: { es: "Ver todos los proyectos", en: "View all projects" },
+  viewProject: { es: "Ver proyecto", en: "View project" },
   studioLabel: { es: "El estudio", en: "The studio" },
   studioTitle: { es: "Qué podemos hacer por tu proyecto.", en: "What we can do for your project." },
   studioText: {
@@ -198,6 +202,29 @@ export const homeTexts = {
   faqLink: { es: "Ver todas las preguntas", en: "View all questions" },
   servicesId: { es: "servicios", en: "services" },
   quoteId: { es: "cotizador", en: "quote" },
+} as const satisfies Record<string, Localized<string>>;
+
+/**
+ * The texts of the closing band, as the home page needs them: a copy of the interface messages
+ * (ContactCta and Channels), which never reach the browser, where the home page is drawn.
+ * content.test.ts fails if a copy and its message stop saying the same.
+ */
+export const homeClosing = {
+  id: { es: "contacto", en: "contact" },
+  label: { es: "Contacto", en: "Contact" },
+  title: { es: "Hablemos de tu proyecto.", en: "Let's talk about your project." },
+  titleAccent: { es: "tu proyecto.", en: "your project." },
+  lead: { es: "No necesitas tenerlo todo definido. Cuéntanos la idea y te ayudamos a darle forma.", en: "You don't need to have it all figured out. Tell us the idea and we'll help you shape it." },
+  text: { es: "Elige el canal de tu preferencia. Analizamos tu solicitud y respondemos con una cotización a la medida.", en: "Choose the channel you prefer. We review your request and reply with a quote made to fit." },
+  faq: { es: "¿Tienes dudas? Ver preguntas frecuentes", en: "Any questions? Read the FAQ" },
+  quote: { es: "Cotizar proyecto", en: "Get a quote" },
+  channelsLabel: { es: "¿Prefieres conversar primero?", en: "Prefer to talk first?" },
+  whatsappAction: { es: "Escríbenos por WhatsApp", en: "Message us on WhatsApp" },
+  discordAction: { es: "Únete al servidor del estudio", en: "Join the studio's server" },
+  whatsappChannel: { es: "WhatsApp", en: "WhatsApp" },
+  discordChannel: { es: "Discord", en: "Discord" },
+  emailChannel: { es: "Correo", en: "Email" },
+  pendingChannels: { es: "Canales por activar", en: "Channels coming soon" },
 } as const satisfies Record<string, Localized<string>>;
 
 /** How we work, in four steps (texts approved in docs/handoff/docs/textos-sitio.md). */

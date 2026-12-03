@@ -9,7 +9,7 @@ export const kaelionCase: PortfolioCase = {
   visibilidad: "publico",
   client: { kind: "own" },
   slug: { es: "kaelion", en: "kaelion" },
-  name: "Kaelion",
+  name: { es: "Kaelion", en: "Kaelion" },
   summary: {
     es: "Servidor RPG de Minecraft: plugins y configuración.",
     en: "Minecraft RPG server: plugins and setup.",

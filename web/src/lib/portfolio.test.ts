@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { portfolioCases } from "@/content/cases";
+import { recentWork } from "@/content/cases/cards";
 import { serviceLines } from "@/content/service-lines";
 import type { PortfolioCase, ServiceLineId, ShownCase } from "@/content/types";
 import { getPageMeta } from "@/content/pages";
 import { locales } from "@/i18n/locales";
 import { builtEntries, entryLinks, pathsOfEntry } from "@/lib/entries";
 import {
-  assertPortfolioReady,
   casePendingKeys,
   clientLabel,
   findCase,
@@ -35,7 +35,7 @@ function shown(id: string, lines: readonly ServiceLineId[], visibility: "publico
   const content = {
     id,
     slug: { es: id, en: `${id}-en` },
-    name: `Caso ${id}`,
+    name: both(`Caso ${id}`),
     summary: both(`Resumen ${id}.`),
     cardText: both(`Tarjeta ${id}`),
     lines,
@@ -91,25 +91,48 @@ test("RF-5: a private case is never published: no case, no entry, no address, no
   assert.ok(leaky);
 });
 
-test("RF-7: with the portfolio on, every line needs a published case, and the build names the missing ones", () => {
+// Spec 014, decision 2: since round 5 the portfolio is on while the site is closed, so a line
+// without a case does not stop a build any more: it stops the launch, named.
+test("RF-7: with the portfolio on, every line needs a published case before the launch, and the missing ones are named", () => {
   const twoLines = [shown("a", ["desarrollo", "diseno"]), shown("b", ["minecraft"]), privateCase];
-  assert.throws(() => assertPortfolioReady(withPortfolio(true), twoLines), /video, discord/);
-  assert.doesNotThrow(() => assertPortfolioReady(withPortfolio(false), twoLines));
-  assert.doesNotThrow(() => assertPortfolioReady(withPortfolio(true), [shown("a", allLines)]));
-  assert.doesNotThrow(() => assertPortfolioReady(withPortfolio(true), allLines.map((line) => shown(line, [line], "reservado"))));
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), twoLines), [
+    'features.portfolio is on and the service line "excel" has no published case',
+    'features.portfolio is on and the service line "video" has no published case',
+    'features.portfolio is on and the service line "discord" has no published case',
+  ]);
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(false), twoLines), []);
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [shown("a", allLines)]), []);
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), allLines.map((line) => shown(line, [line], "reservado"))), []);
   // The real cases today.
   assert.deepEqual(linesWithoutCases(), allLines.filter((line) => !portfolioCases.some((item) => item.visibilidad !== "privado" && item.lines.includes(line))));
 });
 
 test("RF-7: pending data of the published cases blocks the launch only with the portfolio on", () => {
-  const pending: ShownCase = { ...shown("p", ["video"]), year: { pending: "kaelion.year" }, pieces: [{ kind: "pending", ref: { pending: "kardenum.siteScreenshot" } }] };
+  const pending: ShownCase = { ...shown("p", allLines), year: { pending: "kaelion.year" }, pieces: [{ kind: "pending", ref: { pending: "kardenum.siteScreenshot" } }] };
   assert.deepEqual(casePendingKeys(pending), ["kaelion.year", "kardenum.siteScreenshot"]);
   assert.deepEqual(portfolioLaunchBlockers(withPortfolio(false), [pending]), []);
   assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [pending]), [
     "site.config.ts portfolio.kaelion.year is still pending",
     "site.config.ts portfolio.kardenum.siteScreenshot is still pending",
   ]);
-  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [shown("ready", ["video"])]), []);
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [shown("ready", allLines)]), []);
+});
+
+// Spec 014, RF-60 and RF-64: the cards of "Trabajo reciente" are the heads of published cases.
+test("every card of the recent work is a published case with a picture, and a reserved one never names its client", () => {
+  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel"]);
+  for (const card of recentWork) {
+    const item = visibleCases().find((candidate) => candidate.id === card.id);
+    assert.ok(item, `${card.id} is a published case`);
+    // The case is its card and the rest: the card cannot say one thing and the page another.
+    for (const field of ["slug", "name", "summary", "lines", "cover"] as const) assert.deepEqual(item[field], card[field], `${card.id} ${field}`);
+    assert.ok(!("pending" in card.cover) && card.cover.kind === "image", `${card.id} has a picture`);
+  }
+  // In a reserved case every text and every file name is generic (spec 005): the id is the prefix of its pictures.
+  for (const item of visibleCases().filter((candidate) => candidate.visibilidad === "reservado")) {
+    const pictures = [item.cover, item.hero, ...item.pieces].flatMap((visual) => ("kind" in visual && visual.kind === "image" ? [visual.image] : []));
+    for (const picture of pictures) assert.ok(picture.startsWith(`${item.id}-`), `${item.id}: ${picture}`);
+  }
 });
 
 test("every pending note of site.config.ts belongs to a case that points to it, and says what is missing in brackets", () => {

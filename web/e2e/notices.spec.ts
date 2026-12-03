@@ -1,7 +1,9 @@
 import en from "../messages/en.json";
 import es from "../messages/es.json";
 import { locales } from "../src/i18n/locales";
+import type { ShownCase } from "../src/content/types";
 import { getWrittenEmail } from "../src/lib/contact";
+import { nextCase, visibleCases } from "../src/lib/portfolio";
 import { entryPath, isGenerated, localizedPath } from "../src/routes";
 import { expect, test } from "./helpers";
 
@@ -152,9 +154,13 @@ test("from a case to the next one, the notice follows the case on screen, withou
   await expect(page).toHaveURL(new RegExp(`${toKaelion}$`));
   await expect(footer).toContainText(es.Footer.minecraftNotice);
 
-  await page.getByRole("main").locator(`a[href="${toKardenum}"]`).click();
-  await expect(page).toHaveURL(new RegExp(`${toKardenum}$`));
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kardenum");
+  // And on to the one after it, which is not about Minecraft: the notice leaves with the case.
+  const after = nextCase(visibleCases().find((item) => item.id === "kaelion") as ShownCase);
+  if (!after || after.lines.includes("minecraft")) throw new Error("the case after Kaelion should be one that is not about Minecraft");
+  const toNext = entryPath(CASES, after.slug, "es");
+  await page.getByRole("main").locator(`a[href="${toNext}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`${toNext}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(after.name.es);
   await expect(footer).not.toContainText(es.Footer.minecraftNotice);
 
   expect(documents, "documents requested during the navigation").toEqual([]);

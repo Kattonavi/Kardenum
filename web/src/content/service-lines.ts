@@ -1,6 +1,6 @@
 import type { AppLocale, Localized } from "../i18n/locales";
 import { localizedPath } from "../routes";
-import type { ServiceLine } from "./types";
+import type { ServiceLine, ServiceLineId } from "./types";
 
 /** The word before the numeral in the label of a line screen ("Línea II · Excel"). */
 export const lineWord: Localized<string> = { es: "Línea", en: "Line" };
@@ -98,4 +98,9 @@ export const serviceLines: readonly ServiceLine[] = [
  */
 export function lineAnchor(line: ServiceLine, locale: AppLocale): string {
   return localizedPath(line.pathname, locale).split("/").pop() ?? line.id;
+}
+
+/** Lines by their short names, in the order given: "Diseño · Desarrollo" (the label of a case). */
+export function lineNames(lines: readonly ServiceLineId[], locale: AppLocale): string {
+  return lines.map((id) => serviceLines.find((line) => line.id === id)?.shortName[locale] ?? id).join(" · ");
 }

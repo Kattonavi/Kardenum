@@ -85,7 +85,7 @@ export type SiteConfig = {
   readonly profiles: readonly string[];
   /** Sections that are built but stay out of menus and the sitemap, with noindex, until they have real content. */
   readonly features: {
-    /** Goes public with at least one piece per service line. */
+    /** The portfolio and its cases. With it on, the site is not launched without a piece per service line. */
     readonly portfolio: boolean;
     readonly guides: boolean;
     /** The service sub-pages (online stores, custom software, plugins, servers, Tebex, bots). */
@@ -188,7 +188,9 @@ export const siteConfig: SiteConfig = {
   },
   profiles: [],
   features: {
-    portfolio: false,
+    // On since round 5 (founder's decision, 2026-12-03): the real projects are shown on the home page.
+    // The site cannot be opened to search engines until every line has a published case (src/lib/portfolio.ts).
+    portfolio: true,
     guides: false,
     serviceSubpages: false,
   },

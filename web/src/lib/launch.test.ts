@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { assertLaunchReady, findPending, findUnfilled, getLaunchBlockers } from "@/lib/launch";
 import { portfolioCases } from "@/content/cases";
 import type { PortfolioCase, ShownCase } from "@/content/types";
-import { casePendingKeys, visibleCases } from "@/lib/portfolio";
+import { casePendingKeys, linesWithoutCases, visibleCases } from "@/lib/portfolio";
 import { type SiteConfig, siteConfig } from "@/site.config";
 
 /** The same configuration with every pending value filled in: what the launch needs. */
@@ -163,8 +163,8 @@ test("SITE_LAUNCH_CHECK=off cannot skip the check on Railway or in CI", () => {
 const portfolioOn = (config: SiteConfig): SiteConfig => ({ ...config, features: { ...config.features, portfolio: true } });
 const portfolioOff = (config: SiteConfig): SiteConfig => ({ ...config, features: { ...config.features, portfolio: false } });
 
-/** The real cases with every pending value replaced by a ready one: what the launch with the portfolio needs. */
-const readyCases: PortfolioCase[] = visibleCases(portfolioCases).map(
+/** The real cases with every pending value replaced by a ready one. */
+const filledCases: PortfolioCase[] = visibleCases(portfolioCases).map(
   (item): ShownCase => ({
     ...item,
     year: 2026,
@@ -176,6 +176,10 @@ const readyCases: PortfolioCase[] = visibleCases(portfolioCases).map(
     pieces: item.pieces.filter((piece) => piece.kind !== "pending"),
   }),
 );
+/** What the launch with the portfolio needs: no pending data and a case for every line (today some lines have no real case: Video is one). */
+const [anyCase] = filledCases;
+if (!anyCase || anyCase.visibilidad === "privado") throw new Error("the portfolio has no published case to copy");
+const readyCases: PortfolioCase[] = [...filledCases, ...linesWithoutCases(filledCases).map((line): PortfolioCase => ({ ...anyCase, id: `prueba-${line}`, slug: { es: `prueba-${line}`, en: `test-${line}` }, lines: [line] }))];
 
 test("with the portfolio on, an indexable build fails while a published case has pending data, naming each one", () => {
   const pending = visibleCases(portfolioCases).flatMap(casePendingKeys);
@@ -185,6 +189,13 @@ test("with the portfolio on, an indexable build fails while a published case has
     (error: Error) => pending.every((key) => error.message.includes(`site.config.ts portfolio.${key} is still pending`)),
   );
   assert.doesNotThrow(() => assertLaunchReady(open, portfolioOn(readyConfig), readyCases));
+});
+
+// Spec 014, decision 2: the portfolio is on while the site is closed; a line without a case stops the launch.
+test("with the portfolio on, an indexable build fails while a service line has no published case, naming it", () => {
+  assert.throws(() => assertLaunchReady(open, portfolioOn(readyConfig), filledCases), /the service line "video" has no published case/);
+  // The site as it is today builds closed, with the portfolio on.
+  assert.doesNotThrow(() => assertLaunchReady(closed, portfolioOn(readyConfig), portfolioCases));
 });
 
 test("with the portfolio off, the pending data of the cases does not stop the launch", () => {

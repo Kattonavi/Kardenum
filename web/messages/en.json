@@ -68,7 +68,8 @@
     "related": "Related services",
     "otherChannels": "Other channels",
     "works": "Work",
-    "viewPortfolio": "See all our work"
+    "viewPortfolio": "See all our work",
+    "lineWork": "Work from this line."
   },
   "Home": {
     "viewLine": "View {name}"

@@ -86,6 +86,8 @@ const confidentialTerms = (process.env.CONFIDENTIAL_TERMS ?? "")
   .filter(Boolean);
 const confidentialHits = new Set();
 let responsesSearched = 0;
+/** The scripts the pages load: a page drawn in the browser (the home page and its cards) carries its texts in them, and they are searched too. */
+const scriptsSeen = new Set();
 // Every picture of every page fetched: srcset, sizes, width, height and alt (src/lib/html-images.ts).
 const pictureProblems = new Set();
 let picturesSeen = 0;
@@ -99,6 +101,7 @@ async function get(pathname, headers = {}) {
   if ((res.headers.get("content-type") ?? "").includes("text/html")) {
     picturesSeen += countImages(body);
     for (const problem of imageProblems(body)) pictureProblems.add(`${pathname} ${problem}`);
+    for (const [, src] of body.matchAll(/<script[^>]*src="([^"]+)"/g)) if (src.startsWith("/_next/")) scriptsSeen.add(src);
     if (!optimizerSample) {
       const candidate = body.match(/<img\b[^>]*\bsrcset="([^"]+)"/i)?.[1]?.split(",")[0]?.trim().split(/\s+/)[0] ?? "";
       if (candidate.startsWith("/_next/image?")) optimizerSample = decode(candidate);
@@ -911,6 +914,12 @@ for (const [what, query] of [
 
 // The terms themselves are never printed: this output ends up in logs and evidence files.
 if (confidentialTerms.length > 0) {
+  // What a page draws in the browser arrives in its scripts, not in its HTML: the same search, on each script once.
+  for (const src of scriptsSeen) {
+    const script = (await (await fetch(new URL(src, base))).text()).toLowerCase();
+    responsesSearched += 1;
+    for (const term of confidentialTerms) if (script.includes(term)) confidentialHits.add(`${src.split("/").pop()} (term ${confidentialTerms.indexOf(term) + 1})`);
+  }
   check(
     `none of the ${confidentialTerms.length} confidential terms is served (${responsesSearched} responses searched)`,
     confidentialHits.size === 0,

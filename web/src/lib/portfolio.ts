@@ -38,24 +38,18 @@ export function linesWithoutCases(cases: readonly PortfolioCase[] = portfolioCas
 }
 
 /**
- * RF-7, first half: the portfolio goes public with at least one piece per line. Checked on every
- * build with the portfolio on, open to search engines or not.
- */
-export function assertPortfolioReady(config: SiteConfig = siteConfig, cases: readonly PortfolioCase[] = portfolioCases): void {
-  if (!config.features.portfolio) return;
-  const missing = linesWithoutCases(cases);
-  if (missing.length > 0) {
-    throw new Error(`features.portfolio is on but these service lines have no published case: ${missing.join(", ")}. Add their cases or keep the portfolio off.`);
-  }
-}
-
-/**
- * RF-7, second half: pending data of the published cases, named one by one. They only block the
- * launch while the portfolio is on; with it off, nobody can reach a case from the site.
+ * RF-7 (spec 005; spec 014, decision 2): what the portfolio still owes before the site can be
+ * opened to search engines, named one by one. First, a piece per line: since round 5 the
+ * portfolio is on while the site is closed, so a line without a case no longer stops a build, it
+ * stops the launch. Then the pending data of the published cases. With the portfolio off nobody
+ * can reach a case from the site, and nothing blocks.
  */
 export function portfolioLaunchBlockers(config: SiteConfig = siteConfig, cases: readonly PortfolioCase[] = portfolioCases): string[] {
   if (!config.features.portfolio) return [];
-  return visibleCases(cases).flatMap((item) => casePendingKeys(item).map((key) => `site.config.ts portfolio.${key} is still pending`));
+  return [
+    ...linesWithoutCases(cases).map((line) => `features.portfolio is on and the service line "${line}" has no published case`),
+    ...visibleCases(cases).flatMap((item) => casePendingKeys(item).map((key) => `site.config.ts portfolio.${key} is still pending`)),
+  ];
 }
 
 /** A value of a case for the page: the value itself, or its note while it is pending. */
@@ -91,6 +85,4 @@ export function clientLabel(item: ShownCase, texts: { readonly ownProject: strin
 }
 
 /** The lines of a case by their short names: "Diseño · Desarrollo". */
-export function lineNames(lines: readonly ServiceLineId[], locale: AppLocale): string {
-  return lines.map((id) => serviceLines.find((line) => line.id === id)?.shortName[locale] ?? id).join(" · ");
-}
+export { lineNames } from "../content/service-lines";

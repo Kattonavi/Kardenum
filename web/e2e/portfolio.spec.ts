@@ -20,8 +20,8 @@ const cases = visibleCases();
 // The portfolio pages exist in this build (hidden on the open site they are a 404: see playwright.config.ts).
 const generated = isGenerated("/portafolio");
 const casePath = (item: ShownCase, locale: AppLocale) => entryPath(COLLECTION, item.slug, locale);
-const show = <T,>(value: T | { pending: keyof typeof portfolioPending }, locale: AppLocale, format: (ready: T) => string) =>
-  value && typeof value === "object" && "pending" in value ? portfolioPending[value.pending].placeholder[locale] : format(value as T);
+/** A value that is still pending: a case shows what it has and leaves the rest out (spec 014, RF-60). */
+const isPending = (value: unknown): value is { pending: keyof typeof portfolioPending } => Boolean(value) && typeof value === "object" && "pending" in (value as object);
 
 /** Cards of the index that are on screen, by case name. */
 async function visibleCards(page: Page): Promise<string[]> {
@@ -34,7 +34,7 @@ for (const locale of generated ? locales : []) {
   // The filter offers "Todos" and the lines with at least one case; with a single line it is not drawn.
   const lines = filterLines(cases.map((item) => item.lines));
   const options = [{ id: "all", label: t.all }, ...serviceLines.filter((line) => lines.includes(line.id)).map((line) => ({ id: line.id, label: line.shortName[locale] }))];
-  const expectedFor = (option: string) => cases.filter((item) => option === "all" || item.lines.some((line) => line === option)).map((item) => item.name);
+  const expectedFor = (option: string) => cases.filter((item) => option === "all" || item.lines.some((line) => line === option)).map((item) => item.name[locale]);
 
   test(`${index} shows the rule, the filters and one card per published case (RF-1)`, async ({ page }) => {
     await page.goto(index);
@@ -55,11 +55,13 @@ for (const locale of generated ? locales : []) {
     const projects = page.getByRole("region", { name: t.projects });
     await expect(projects.getByRole("link")).toHaveCount(cases.length);
     for (const item of cases) {
-      const card = projects.getByRole("link", { name: new RegExp(item.name) });
-      await expect(card).toHaveAttribute("href", casePath(item, locale));
-      await expect(card.getByRole("heading", { level: 2 })).toHaveText(item.name);
+      const card = projects.locator(`a[href="${casePath(item, locale)}"]`);
+      await expect(card).toHaveCount(1);
+      await expect(card.getByRole("heading", { level: 2 })).toHaveText(item.name[locale]);
       await expect(card).toContainText(lineNames(item.lines, locale), { ignoreCase: true });
-      await expect(card).toContainText(show(item.year, locale, String));
+      // The year when the case has it; a pending one is left out, with no note in its place.
+      if (isPending(item.year)) await expect(card).not.toContainText(portfolioPending[item.year.pending].placeholder[locale]);
+      else await expect(card).toContainText(String(item.year));
       await expect(card).toContainText(`${item.cardText[locale]}. ${clientLabel(item, t)}.`);
     }
   });
@@ -102,23 +104,32 @@ for (const locale of generated ? locales : []) {
 
     test(`${path} shows the case in the order of the mockup (RF-3, RF-4)`, async ({ page }) => {
       await page.goto(path);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.name);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.name[locale]);
       await expect(page.getByText(item.summary[locale], { exact: true })).toBeVisible();
 
       // Home › Portfolio › case: the way back to the portfolio.
       const crumbs = page.getByRole("navigation", { name: MESSAGES[locale].Sections.breadcrumb }).getByRole("listitem");
       await expect(crumbs).toHaveCount(3);
       await expect(page.getByRole("navigation", { name: MESSAGES[locale].Sections.breadcrumb }).getByRole("link", { name: t.label })).toHaveAttribute("href", index);
-      await expect(crumbs.last().locator("[aria-current=page]")).toHaveText(item.name);
+      await expect(crumbs.last().locator("[aria-current=page]")).toHaveText(item.name[locale]);
 
+      // What is still pending (a year, a challenge, a list, a result) is left out: no heading and no bracketed note.
+      const yearReady = !isPending(item.year);
       const facts = page.locator("main dl");
-      await expect(facts.locator("dt")).toHaveText([t.lines, t.year, t.client], { ignoreCase: true });
-      await expect(facts.locator("dd")).toHaveText([lineNames(item.lines, locale), show(item.year, locale, String), clientLabel(item, t)]);
+      await expect(facts.locator("dt")).toHaveText(yearReady ? [t.lines, t.year, t.client] : [t.lines, t.client], { ignoreCase: true });
+      await expect(facts.locator("dd")).toHaveText([lineNames(item.lines, locale), ...(yearReady ? [String(item.year)] : []), clientLabel(item, t)]);
 
+      const told = [
+        ...(isPending(item.challenge) ? [] : [t.challenge]),
+        ...(isPending(item.result) ? [] : [t.result]),
+        ...(isPending(item.work) ? [] : [t.work]),
+      ];
       const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
-      expect(headings.map((heading) => heading.toLowerCase())).toEqual(
-        [t.challenge, t.result, t.work, t.pieces, MESSAGES[locale].ContactCta.title].map((heading) => heading.toLowerCase()),
-      );
+      expect(headings.map((heading) => heading.toLowerCase())).toEqual([...told, t.pieces, MESSAGES[locale].ContactCta.title].map((heading) => heading.toLowerCase()));
+      for (const value of [item.year, item.challenge, item.result, item.work]) {
+        if (isPending(value)) await expect(page.getByRole("main")).not.toContainText(portfolioPending[value.pending].placeholder[locale]);
+      }
+      if (item.picturesNote) await expect(page.getByRole("region", { name: t.pieces }).getByText(item.picturesNote[locale], { exact: true })).toBeVisible();
       // One item per piece (a palette is a list of its own inside its piece).
       await expect(page.getByRole("region", { name: t.pieces }).locator(":scope > ul > li")).toHaveCount(item.pieces.length);
     });
@@ -127,11 +138,11 @@ for (const locale of generated ? locales : []) {
     if (next) {
       test(`${path} leads to the next project (RF-3)`, async ({ page }) => {
         await page.goto(path);
-        const link = page.getByRole("link", { name: new RegExp(`${t.next}.*${next.name}`, "i") });
+        const link = page.getByRole("link", { name: new RegExp(`${t.next}.*${next.name[locale]}`, "i") });
         await expect(link).toHaveAttribute("href", casePath(next, locale));
         await link.click();
         await expect(page).toHaveURL(new RegExp(`${casePath(next, locale)}$`));
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(next.name);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(next.name[locale]);
       });
     }
 
@@ -155,7 +166,7 @@ for (const locale of generated ? locales : []) {
         await option.click();
       }
       await expect(page).toHaveURL(new RegExp(`${target}$`));
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.name);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.name[other]);
       await expect(page.locator("html")).toHaveAttribute("lang", other);
     });
   }

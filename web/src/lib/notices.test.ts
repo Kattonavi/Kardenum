@@ -38,7 +38,7 @@ function publishedCase(id: string, lines: readonly ServiceLineId[]): PortfolioCa
   return {
     id,
     slug: { es: id, en: `${id}-en` },
-    name: `Caso ${id}`,
+    name: both(`Caso ${id}`),
     summary: both(`Resumen ${id}.`),
     cardText: both(`Tarjeta ${id}`),
     lines,
@@ -107,9 +107,16 @@ test("RF-3: a guide follows its line and a case any of its lines", () => {
 });
 
 test("the footer only learns of the entries this build generates", () => {
-  // Portfolio and guides are off: on the open site their entries have no page, so nothing about them goes to the browser.
-  assert.deepEqual(entryNotices(openSite), {});
-  assert.deepEqual(entryNotices(closedSite), { "es/kaelion": ["minecraft"], "en/kaelion": ["minecraft"] });
+  // The portfolio is on (round 5), so its cases have a page on the open site and on the closed one; the guides
+  // are off, and nothing about them goes to the browser. Only the cases with a notice are listed.
+  const cases = {
+    "es/sistema-excel": ["excel"],
+    "en/excel-system": ["excel"],
+    "es/kaelion": ["minecraft"],
+    "en/kaelion": ["minecraft"],
+  };
+  assert.deepEqual(entryNotices(openSite), cases);
+  assert.deepEqual(entryNotices(closedSite), cases);
   // A private case never has an entry, whatever its lines.
   const secret: PortfolioCase = { visibilidad: "privado", id: "secreto", lines: ["minecraft"], year: 2026 };
   assert.deepEqual(entryNotices(closedSite, [secret], []), {});

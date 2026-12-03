@@ -9,7 +9,7 @@ export const kardenumCase: PortfolioCase = {
   visibilidad: "publico",
   client: { kind: "own" },
   slug: { es: "kardenum", en: "kardenum" },
-  name: "Kardenum",
+  name: { es: "Kardenum", en: "Kardenum" },
   summary: {
     es: "Identidad visual y sitio web del estudio.",
     en: "Visual identity and website for the studio.",

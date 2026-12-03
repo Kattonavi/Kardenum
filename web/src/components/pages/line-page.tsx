@@ -8,7 +8,10 @@ import { Container } from "@/components/layout/container";
 import { ChooserGrid, MarkedList, NumberedList, SplitSection, StackedSection, StepsSection } from "@/components/sections/content";
 import { LineScreen, lineButtonClass } from "@/components/sections/line-screen";
 import { HeroStrip } from "@/components/sections/page-hero";
+import { getCaseImage } from "@/components/portfolio/case-images";
+import { WorkCard } from "@/components/portfolio/work-card";
 import { JsonLd } from "@/components/seo/json-ld";
+import { AppLink } from "@/components/ui/app-link";
 import { buttonClass } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
 import { WrittenTitle } from "@/components/ui/title-lines";
@@ -19,6 +22,7 @@ import { serviceLines } from "@/content/service-lines";
 import type { ServiceLineId } from "@/content/types";
 import { isAppLocale } from "@/i18n/locales";
 import { getChannelHref } from "@/lib/contact";
+import { isPendingRef, visibleCases } from "@/lib/portfolio";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbTrail, isListed } from "@/routes";
@@ -57,6 +61,9 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
   // On community lines the main button goes straight to Discord once the invitation exists.
   const primaryHref = community ? (getChannelHref("discord") ?? contactAnchor) : contactAnchor;
   const externalPrimary = primaryHref.startsWith("http");
+  const works = isListed("/portafolio")
+    ? visibleCases().flatMap((item) => (item.lines.includes(id) && !isPendingRef(item.cover) && item.cover.kind === "image" ? [{ ...item, cover: item.cover }] : []))
+    : [];
   const steps = processSteps.map((step, index) => ({
     number: step.number,
     title: step.title[locale],
@@ -106,6 +113,22 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
           </div>
         </div>
       </SplitSection>
+    ) : null,
+    // The cases of the line that have a picture, with the card of the home page (spec 014, RF-65).
+    works.length > 0 ? (
+      <StackedSection key="works" band label={sections("works")} title={sections("lineWork")} titleId="works-title">
+        <ul className="work-grid">
+          {works.map((item) => (
+            <li key={item.id}>
+              <WorkCard item={item} picture={getCaseImage(item.cover.image)} locale={locale} viewLabel={homeTexts.viewProject[locale]} />
+            </li>
+          ))}
+        </ul>
+        <AppLink href="/portafolio" className={`${buttonClass.line} self-start`}>
+          {sections("viewPortfolio")}
+          <ArrowIcon size={16} />
+        </AppLink>
+      </StackedSection>
     ) : null,
     // The questions of the line live on the questions page (spec 012, RF-43): the closing band links to its group.
     <StepsSection key="process" variant="band" label={homeTexts.processLabel[locale]} title={homeTexts.processTitle[locale]} titleId="process-title" steps={steps} />,

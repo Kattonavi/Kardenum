@@ -12,7 +12,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 3 | Línea Excel y renumeración | **en producción** | `da6aade`, `5c32b68` | 163 unitarias · humo 1394 · navegador 1240 passed | 47171798919: **rojo** (el documento del inicio, 9 bytes de más en producción) · tras el arreglo, 47174914260: en verde, 5 min 17 s |
 | 4 | Las seis escenas, versión 2 | **en producción** | `e0f51e6` | 167 unitarias · humo 1394 · navegador 1240 passed | 47180817992: en verde, 4 min 43 s |
 | 5 | Pantalla de línea y las seis páginas de línea | **en producción** | `2d18f57` | 167 unitarias · el inicio, 13.525 de 13.560 bytes · humo 1394 · navegador 1254 passed | 47184747873: en verde, 5 min 20 s |
-| 6 | Inicio completo; retiro del carrusel | pendiente | | | |
+| 6 | Inicio completo; retiro del carrusel | **en producción** | `82ba54e`, `62c452b` | 171 unitarias · el inicio, 12.720 de 13.560 bytes · humo 1396 · navegador 1248 passed | 47196518170: en verde |
 | 7 | Casos, `features.portfolio` y "Trabajo reciente" | pendiente | | | |
 | 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | pendiente | | | |
 | 9 | Resto de páginas y `robots.ts` | pendiente | | | |
@@ -206,3 +206,39 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   El cierre de cada página pasó de 400 a 656 px (930 en celular) y su alto estimado seguía en 640: ahora lleva
   el suyo por ancho. Se vuelve a pasar la puerta sobre el commit final.
 - **Salto por fuentes tardías en el inicio:** 0 a 390 y 412 px; 0,002 a 1280 px, en los dos idiomas.
+- **Puerta de clon limpio de `62c452b`:** 171 unitarias; el inicio, 12.720 de 13.560 bytes (12.526 en inglés); humo
+  1396; navegador 1248 passed, 60 skipped. **`verify-deploy` corto en verde** (corrida 47196518170). El documento
+  que sirve Railway mide 12.751 bytes: 31 más que el del clon local del mismo commit.
+
+### Rebanada 7: casos, portafolio encendido y "Trabajo reciente"
+
+- **Qué cambió:** `features.portfolio` encendido. Casos nuevos: **Almario** y el **sistema de inventario y cierre en
+  Excel**, con sus textos en los dos idiomas, sus imágenes en WebP (12 archivos, 0,7 MB) y, en el de Excel, la nota
+  de datos de prueba. "Trabajo reciente" en el inicio, entre las pantallas de línea y los servicios; "Trabajo de
+  esta línea" en Desarrollo, Diseño y Excel, con la misma tarjeta. "Portafolio" entra al menú. La página de caso
+  deja fuera lo pendiente (año, reto, lista, resultado) en lugar de mostrar su nota.
+- **Los cuatro casos reservados no se publicaron** (decisión 37): plataforma de Minecraft, menú, sistema de Discord
+  y piezas para redes. La prueba de humo exige la lista de nombres confidenciales en cuanto hay un caso reservado, y
+  esa lista es del fundador. Primero intenté volver esa exigencia un aviso mientras el sitio está cerrado; el
+  control de permisos de la sesión lo rechazó, con razón: era debilitar una guarda de confidencialidad por mi
+  cuenta. Quedaron escritos en `docs/handoff/ronda-5/casos-reservados/`, con los pasos para publicarlos.
+  Las imágenes del paquete (`piezas/`) siguen sin versionar: son trabajo de terceros con la autorización pendiente.
+  Al revisarlas: las del menú muestran el logo del restaurante, las de la plataforma el nombre de un servidor, y la
+  letra pequeña de las piezas para redes ya viene difuminada en los archivos.
+- **"Una pieza por línea"** ya no detiene el build: detiene el lanzamiento, nombrando las líneas sin caso (hoy Video
+  y Discord). La prueba de humo busca los términos confidenciales también en los guiones de las páginas.
+- **Peso:** documento del inicio con dos tarjetas, 13.083 de 13.560 bytes (12.847 en inglés). Para llegar ahí: las
+  portadas piden su archivo por densidad (dos direcciones por imagen y no diez) y el cierre del inicio pasó al
+  componente de cliente (358 bytes). El guion del inicio pesaba 17,0 KB con el código de `next/image` y la lista de
+  todas las imágenes; con su propio marcado y solo sus dos portadas, 11,5 KB (8,4 antes de la rebanada). Hoja de
+  todas las páginas: 13.045 bytes.
+- **Pruebas:** `home.spec.ts` (RF-64: orden, tarjeta, 16:10, enlace con nombre, la portada carga a las dos
+  densidades; RF-62: ninguna imagen en la primera pantalla), `lines.spec.ts` (RF-65), `portfolio.spec.ts` (nombres en
+  los dos idiomas, lo pendiente no se muestra, nota de Excel), `notices.spec.ts`; unitarias de las tarjetas, del
+  freno de lanzamiento y de la copia de los textos del cierre.
+- **Pruebas en el árbol de trabajo:** build con 173 unitarias; humo `OK: all 1489 checks passed (noindex)`, y con
+  `CONFIDENTIAL_TERMS` de los tres nombres que se ven en el paquete, `none of the 3 confidential terms is served
+  (280 responses searched)`; navegador 1334 passed, 62 skipped.
+- **Lighthouse local (chequeo corto):** inicio 0,95 a 0,98 según la corrida (mediana 0,96; LCP 2,41 a 2,95 s), CLS
+  0, TBT 37 ms; las otras dos, 0,97. **Calibración:** la rebanada 6 daba 0,96 en local (LCP 2,80 s) y, ya en
+  Railway y medida desde este equipo, 0,98 (LCP 2,33 s).

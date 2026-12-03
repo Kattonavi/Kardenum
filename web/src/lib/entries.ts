@@ -41,7 +41,7 @@ export type Entry = {
 type Content = { readonly cases: readonly PortfolioCase[]; readonly guides: readonly GuideContent[] };
 
 const sources: Readonly<Record<CollectionPathname, (content: Content) => readonly Omit<Entry, "collection">[]>> = {
-  "/portafolio/[slug]": ({ cases }) => visibleCases(cases).map(({ id, slug, name, meta, lines }) => ({ id, slug, name: { es: name, en: name }, meta, lines })),
+  "/portafolio/[slug]": ({ cases }) => visibleCases(cases).map(({ id, slug, name, meta, lines }) => ({ id, slug, name, meta, lines })),
   "/guias/[slug]": ({ guides }) => sortedGuides(guides).map(({ meta: guide }) => ({ id: guide.id, slug: guide.slug, name: guide.shortName, meta: guide.meta, lines: [guide.line] })),
 };
 
