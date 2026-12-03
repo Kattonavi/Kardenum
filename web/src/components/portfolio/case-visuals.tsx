@@ -13,7 +13,7 @@ const placeholderFill = "border border-mist bg-[#e4e3dd]";
 const noteClass = "font-mono text-[0.6875rem] leading-normal tracking-[0.14em] text-graphite uppercase";
 const pieceLabelClass = "font-mono text-[0.6875rem] tracking-[0.14em] text-graphite uppercase";
 
-function PendingBox({ note, ratio }: { note: string; ratio: "aspect-4/3" | "aspect-video" }) {
+function PendingBox({ note, ratio }: { note: string; ratio: "aspect-4/3" | "aspect-16/10" | "aspect-video" }) {
   return (
     <div className={`flex ${ratio} items-center justify-center p-6 text-center ${placeholderFill}`}>
       <span className={noteClass}>{note}</span>
@@ -25,9 +25,9 @@ function CaseImage({ visual, locale, sizes, priority = false, whole = false }: {
   return <PlainImage src={getCaseImage(visual.image)} alt={visual.alt[locale]} sizes={sizes} priority={priority} className={whole ? "size-full object-contain" : "size-full object-cover"} />;
 }
 
-/** Picture of a card in the index: 16:10 when it is an image (the cover of round 5), 4:3 for a composition or a pending one. */
+/** Picture of a card in the index, 16:10 like the covers of round 5 whatever it is: an image, the mark of a brand case or a pending one. */
 export function CaseCover({ cover, locale }: { cover: CaseValue<CaseVisual>; locale: AppLocale }) {
-  if (isPendingRef(cover)) return <PendingBox note={pendingNote(cover, locale)} ratio="aspect-4/3" />;
+  if (isPendingRef(cover)) return <PendingBox note={pendingNote(cover, locale)} ratio="aspect-16/10" />;
   if (cover.kind === "image") {
     return (
       <div className="aspect-16/10 overflow-hidden bg-[#22211f]">
@@ -36,7 +36,7 @@ export function CaseCover({ cover, locale }: { cover: CaseValue<CaseVisual>; loc
     );
   }
   return (
-    <div className="flex aspect-4/3 items-center justify-center bg-ink">
+    <div className="flex aspect-16/10 items-center justify-center bg-ink">
       <div role="img" aria-label={cover.alt[locale]}>
         <KardenumSymbol size={96} variant="negative" className="size-24" />
       </div>

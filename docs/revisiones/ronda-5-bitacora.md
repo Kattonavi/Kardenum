@@ -242,3 +242,15 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Lighthouse local (chequeo corto):** inicio 0,95 a 0,98 según la corrida (mediana 0,96; LCP 2,41 a 2,95 s), CLS
   0, TBT 37 ms; las otras dos, 0,97. **Calibración:** la rebanada 6 daba 0,96 en local (LCP 2,80 s) y, ya en
   Railway y medida desde este equipo, 0,98 (LCP 2,33 s).
+- **Puerta de clon limpio de `2fa7d1c` (primer commit de la rebanada): en verde** (173 unitarias; el inicio, 13.082
+  de 13.560; humo 1489; navegador 1334 passed). Antes del push, tres comprobaciones más, porque esta rebanada hace
+  públicas por primera vez las páginas del portafolio:
+  - **A ojo:** el índice del portafolio mezclaba portadas de 16:10 con el símbolo y la caja pendiente en 4:3 en la
+    misma fila; ahora las tres van en 16:10. La tarjeta ancha invertida, "Trabajo de esta línea" y la cabecera a
+    1040 px con "Portafolio" en el menú se ven bien. La página de Kaelion queda con sus dos cajas pendientes y nada
+    más: es lo que hay de ese caso.
+  - **Lighthouse local en las páginas con imágenes:** `/portafolio` 0,96 (CLS 0,03), `/portafolio/almario` 0,96,
+    `/portafolio/sistema-excel` 0,95; accesibilidad y buenas prácticas 1,00 en las tres.
+  - **Imágenes de Excel:** son recortes de las hojas; el ícono "K" verde de las imágenes de promoción no aparece.
+  - **Control positivo de la búsqueda en los guiones:** con un término que solo está en el JavaScript del inicio,
+    la prueba de humo falla nombrando el archivo `.js`.

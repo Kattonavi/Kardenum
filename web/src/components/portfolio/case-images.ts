@@ -23,7 +23,8 @@ import sistemaExcelPortada from "@/assets/cases/sistema-excel/sistema-excel-port
  * work is: the name of a file is part of the address of its picture.
  *
  * "<case>-portada" is the cover of a card when it shows several pictures together: one file,
- * composed by scripts/compose-case-covers.mjs from the pictures beside it.
+ * composed from the pictures beside it (the script is kept with the round 5 package:
+ * docs/handoff/ronda-5/casos-reservados/compose-case-covers.mjs.txt).
  */
 export const caseImages: Readonly<Record<string, StaticImageData>> = {
   "almario-abrir": almarioAbrir,

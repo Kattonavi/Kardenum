@@ -151,7 +151,10 @@ test("RF-64: the recent work, after the line screens: a card per case with its p
     await expect(picture).toHaveAttribute("alt", /\S/);
     const box = await picture.locator("xpath=..").boundingBox();
     expect((box?.width ?? 0) / (box?.height ?? 1), `${card.id}: 16:10`).toBeCloseTo(1.6, 1);
-    // The optimizer serves the file the browser asks for at this pixel density (a width it does not know is refused).
+    // The optimizer serves the file of each pixel density (it refuses a width it does not know), and the cover loads.
+    const files = ((await picture.getAttribute("srcset")) ?? "").split(", ").map((candidate) => candidate.split(" ")[0] ?? "");
+    expect(files, `${card.id}: one file at 1x and one at 2x`).toHaveLength(2);
+    for (const file of files) expect((await page.request.get(file)).status(), `${card.id}: ${file}`).toBe(200);
     await article.scrollIntoViewIfNeeded();
     await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth), `${card.id}: its cover loads`).toBeGreaterThan(0);
     // Declared size: the page does not move while the picture loads.
