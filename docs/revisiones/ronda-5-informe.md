@@ -36,7 +36,9 @@ sección manda sobre los puntos 1, 2, 4 y 5 de la lista de abajo, que quedan com
   nuevos, que hoy sus páginas omiten.
 - **El punto 2 de abajo (el repositorio público nombra al restaurante) ya no es un problema:** el menú es público.
 
-## Lo que necesita tu decisión
+## Lo que necesitaba tu decisión al cerrar la ronda (2026-12-03)
+
+Los puntos 1, 2, 4 y 5 quedaron resueltos el 2026-12-04 (sección de arriba). Siguen abiertos el 6 y el 7.
 
 1. **Se publicaron dos de los seis casos: Almario y el sistema de Excel, los propios.** Los cuatro reservados
    (plataforma de Minecraft, menú, sistema de Discord y piezas para redes) están escritos y sin publicar. La prueba
@@ -85,7 +87,9 @@ Ninguna rebanada se revirtió. Los dos flags del brief quedaron encendidos (`fea
 `features.serviceSubpages`); `features.guides` sigue apagado; `SITE_INDEXABLE` y las variables de Railway no se
 tocaron: el sitio sigue cerrado a buscadores.
 
-## Evidencia del estado final (`8d42368`, en Railway)
+## Evidencia al cerrar la ronda (`8d42368`, en Railway, 2026-12-03)
+
+La del estado de hoy, con los seis casos (`bf4fb5d`), está en la actualización de arriba y en la bitácora.
 
 - **Lighthouse en celular, medido desde este equipo contra Railway** (rendimiento · accesibilidad · buenas prácticas):
   inicio 1,00 · 1,00 · 1,00 (LCP 1,75 s, CLS 0, TBT 34 ms); `/servicios` 1,00 · 1,00 · 0,96;
@@ -133,7 +137,7 @@ Las 40 están en la spec. Las que cambian algo de fondo:
   por contenido. Cada escena guarda su caja hasta que llega. El Lighthouse simulado no premia esto: la mejora es
   para el navegador real.
 - **37 · Dos casos de seis** (arriba).
-- **2 y 38g · "Una pieza por línea" frena el lanzamiento, no el build.** Hoy faltan Video y Discord.
+- **2 y 38g · "Una pieza por línea" frena el lanzamiento, no el build.** Hoy falta Video (Discord quedó cubierto el 2026-12-04).
 - **38c y 38d · Portadas compuestas en un solo archivo y pedidas por densidad de pantalla**, para que seis tarjetas
   quepan en el documento.
 - **36f · El pie ya no lista las líneas**; conserva los avisos de marca en sus páginas.
@@ -152,12 +156,12 @@ prisa, 0 en 280 esperando). Se corrigió la prueba; el sitio no cambió.
 
 En `docs/BACKLOG.md`, pendientes 87 a 99. Los que pesan:
 
-- **91 (Alto) · Los cuatro casos reservados.** De ti: la lista de nombres como secreto en Actions, la autorización
-  de cada dueño y el nombre del menú.
-- **97 (Alto) · Repositorio público con el nombre del restaurante.**
-- **93 (Alto) · Video y Discord sin caso.** Con el portafolio encendido el sitio no abre sin una pieza por línea.
-- **92 (Medio) · Margen del documento del inicio:** quedan 330 bytes y cada tarjeta nueva suma unos 150. Antes de
-  publicar los cuatro casos hay que recortar la cabecera y el pie (unos 2.100 bytes de datos repetidos).
+- **91 · Cerrado el 2026-12-04:** los seis casos están publicados.
+- **97 (Bajo) · Repositorio público:** el nombre del restaurante ya no es problema; queda como regla para el primer
+  caso reservado que llegue.
+- **93 (Alto) · Video sin caso.** Con el portafolio encendido el sitio no abre sin una pieza por línea.
+- **92 (Bajo) · Margen del documento del inicio:** resuelto para las seis tarjetas (13.394 de 13.560 bytes); una
+  séptima vuelve a necesitar sitio.
 - **87 (Medio) · Margen de la hoja de todas las páginas:** 13.116 bytes; quedan unos 500 hasta la primera ráfaga.
 - **95 (Medio) · Diferencias de pocos píxeles con las maquetas** y el proceso y las listas de las páginas de línea,
   que siguen con el lenguaje anterior.
