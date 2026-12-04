@@ -1,0 +1,8 @@
+{
+  "about": "Words no text of the site may use (docs/handoff/BRIEF.md, rules that are not negotiated): never \"plan\" or \"mensualidad\", and the country is not mentioned. Each pattern is a regular expression, matched with the flags below, against every text in its language: interface messages, content modules and published cases (src/content/content.test.ts).",
+  "flags": "i",
+  "patterns": {
+    "es": ["\\bplan(es)?\\b", "\\bmensualidad(es)?\\b", "\\bcolombi"],
+    "en": ["\\bplans?\\b", "\\bmonthly\\b", "\\bsubscriptions?\\b", "\\bcolombi"]
+  }
+}

@@ -56,10 +56,15 @@ function allTexts(locale: AppLocale): string[] {
 }
 
 // BRIEF.md, "Reglas que no se negocian": never "plan" or "mensualidad", and the country is not mentioned.
-const FORBIDDEN: Record<AppLocale, RegExp[]> = {
-  es: [/\bplan(es)?\b/i, /\bmensualidad(es)?\b/i, /\bcolombi/i],
-  en: [/\bplans?\b/i, /\bmonthly\b/i, /\bsubscriptions?\b/i, /\bcolombi/i],
-};
+// The list is data, in one file (spec 015, RF-9): src/content/rules/forbidden-words.json.
+const forbiddenWords = JSON.parse(readFileSync(path.join(contentDir, "rules", "forbidden-words.json"), "utf8")) as { flags: string; patterns: Record<AppLocale, string[]> };
+const FORBIDDEN = Object.fromEntries(
+  locales.map((locale) => {
+    const patterns = forbiddenWords.patterns[locale] ?? [];
+    if (patterns.length === 0) throw new Error(`src/content/rules/forbidden-words.json has no forbidden words for "${locale}"`);
+    return [locale, patterns.map((pattern) => new RegExp(pattern, forbiddenWords.flags))];
+  }),
+) as Record<AppLocale, RegExp[]>;
 
 test("the content scan reaches the texts of every content module", () => {
   const es = allTexts("es");
