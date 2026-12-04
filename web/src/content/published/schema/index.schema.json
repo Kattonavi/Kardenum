@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kardenum.com/schema/published/1/index.schema.json",
+  "title": "The order of the published cases, version 1",
+  "description": "src/content/published/index.json: one index for the portfolio and the home page, so both orders change in the same commit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["portfolio", "home"],
+  "properties": {
+    "portfolio": {
+      "description": "Every published case, by its id, in the order of the portfolio. The next project of a case page follows it, going round.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "case.schema.json#/$defs/name" }
+    },
+    "home": {
+      "description": "The cards of \"Trabajo reciente\" on the home page, by case id, in their order. Exactly six: the section is measured for that number.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 6,
+      "maxItems": 6,
+      "items": { "$ref": "case.schema.json#/$defs/name" }
+    }
+  }
+}

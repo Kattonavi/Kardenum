@@ -1,0 +1,66 @@
+{
+  "id": "feria-de-pensiones",
+  "slug": {
+    "es": "feria-de-pensiones",
+    "en": "pension-fair"
+  },
+  "name": {
+    "es": "Feria de pensiones",
+    "en": "Pension fair"
+  },
+  "summary": {
+    "es": "Publicación para redes que invita a una feria de fondos de pensiones.",
+    "en": "Social media post inviting people to a pension fund fair."
+  },
+  "cardText": {
+    "es": "Publicación para redes, trabajo previo del equipo",
+    "en": "Social media post, earlier work by the team"
+  },
+  "lines": [
+    "diseno"
+  ],
+  "label": {
+    "es": "Diseño · Pieza para redes",
+    "en": "Design · Social media piece"
+  },
+  "client": {
+    "kind": "named",
+    "name": "Universidad Pontificia Bolivariana"
+  },
+  "cover": {
+    "kind": "image",
+    "image": "feria-de-pensiones-portada",
+    "alt": {
+      "es": "La publicación de la feria de pensiones, sobre fondo oscuro",
+      "en": "The pension fair post, on a dark background"
+    }
+  },
+  "hero": {
+    "kind": "image",
+    "image": "feria-de-pensiones-portada",
+    "alt": {
+      "es": "La publicación de la feria de pensiones, sobre fondo oscuro",
+      "en": "The pension fair post, on a dark background"
+    }
+  },
+  "pieces": [
+    {
+      "kind": "image",
+      "image": "piezas-redes-feria-pensiones",
+      "alt": {
+        "es": "Pieza para redes: publicación para una feria de pensiones",
+        "en": "Social media piece: post for a pension fair"
+      }
+    }
+  ],
+  "meta": {
+    "title": {
+      "es": "Feria de pensiones: publicación para redes — Kardenum",
+      "en": "Pension fair: social media post — Kardenum"
+    },
+    "description": {
+      "es": "Caso del portafolio: publicación para redes que invita a una feria de fondos de pensiones, para la Universidad Pontificia Bolivariana. Cotiza la tuya.",
+      "en": "Portfolio case: a social media post inviting people to a pension fund fair, for Universidad Pontificia Bolivariana. Get a quote for yours."
+    }
+  }
+}

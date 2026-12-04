@@ -11,7 +11,6 @@ import { getPageMeta } from "@/content/pages";
 import { locales } from "@/i18n/locales";
 import { builtEntries, entriesIn, entryLinks, pathsOfEntry } from "@/lib/entries";
 import {
-  casePendingKeys,
   clientLabel,
   findCase,
   linesWithoutCases,
@@ -21,7 +20,7 @@ import {
 } from "@/lib/portfolio";
 import { buildSitemapEntries } from "@/lib/seo/sitemap";
 import { appPathnames, entryPath, isBuilt } from "@/routes";
-import { portfolioPending, type SiteConfig, siteConfig } from "@/site.config";
+import { type SiteConfig, siteConfig } from "@/site.config";
 
 // docs/specs/005-portafolio-y-casos.md. The cases below are built here: the real ones are not touched.
 delete process.env.SITE_URL;
@@ -114,15 +113,15 @@ test("RF-7: with the portfolio on, every line needs a published case before the 
   assert.deepEqual(linesWithoutCases(), allLines.filter((line) => !portfolioCases.some((item) => item.visibilidad !== "privado" && item.lines.includes(line))));
 });
 
-test("RF-7: pending data of the published cases blocks the launch only with the portfolio on", () => {
-  const pending: ShownCase = { ...shown("p", allLines), year: { pending: "sistema-discord.year" }, pieces: [{ kind: "pending", ref: { pending: "menu-la-gran-taquiza.work" } }] };
-  assert.deepEqual(casePendingKeys(pending), ["sistema-discord.year", "menu-la-gran-taquiza.work"]);
-  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(false), [pending]), []);
-  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [pending]), [
-    "site.config.ts portfolio.sistema-discord.year is still pending",
-    "site.config.ts portfolio.menu-la-gran-taquiza.work is still pending",
-  ]);
+// Spec 015, RF-7 (founder's decision, 2026-12-04): the notes of the cases are retired; what a case
+// does not have is left out and blocks nothing, with the portfolio on or off.
+test("RF-7: a case without a year, a challenge, a list or a result does not block the launch", () => {
+  const bare: ShownCase = { ...shown("p", allLines), year: undefined, challenge: undefined, work: undefined, result: undefined, cardText: undefined };
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(false), [bare]), []);
+  assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [bare]), []);
   assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [shown("ready", allLines)]), []);
+  // A line without a case still does.
+  assert.equal(portfolioLaunchBlockers(withPortfolio(true), [{ ...bare, lines: ["desarrollo"] }]).length, allLines.length - 1);
 });
 
 // Spec 014, RF-60 and RF-64: the cards of "Trabajo reciente" are the heads of published cases.
@@ -140,15 +139,6 @@ test("every card of the recent work is a published case with a picture, and a re
   for (const item of visibleCases().filter((candidate) => candidate.visibilidad === "reservado")) {
     const pictures = [item.cover, item.hero, ...item.pieces].flatMap((visual) => ("kind" in visual && visual.kind === "image" ? [visual.image] : []));
     for (const picture of pictures) assert.ok(picture.startsWith(`${item.id}-`), `${item.id}: ${picture}`);
-  }
-});
-
-test("every pending note of site.config.ts belongs to a case that points to it, and says what is missing in brackets", () => {
-  const referenced = visibleCases().flatMap((item) => casePendingKeys(item).map((key) => [key, item.id] as const));
-  assert.deepEqual(referenced.map(([key]) => key).sort(), Object.keys(portfolioPending).sort());
-  for (const [key, id] of referenced) {
-    assert.ok(key.startsWith(`${id}.`), `${key} is used by ${id}`);
-    for (const locale of locales) assert.match(portfolioPending[key].placeholder[locale], /^\[.+\]$/, `${key} ${locale}`);
   }
 });
 

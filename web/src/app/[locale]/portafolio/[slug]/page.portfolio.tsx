@@ -10,7 +10,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { getPageName } from "@/content/pages";
 import { type AppLocale, isAppLocale } from "@/i18n/locales";
 import { builtEntries, type Entry, generatedEntries, pathsOfEntry } from "@/lib/entries";
-import { clientLabel, findCase, lineNames, nextCase, showCaseValue } from "@/lib/portfolio";
+import { clientLabel, findCase, lineNames, nextCase } from "@/lib/portfolio";
 import { breadcrumbJsonLd, creativeWorkJsonLd } from "@/lib/seo/json-ld";
 import { buildEntryMetadata, ogImagePath } from "@/lib/seo/metadata";
 import { type EntryPageProps, breadcrumbTrail, entryPath } from "@/routes";
@@ -54,21 +54,18 @@ export default async function Page({ params }: EntryPageProps) {
     getTranslations({ locale, namespace: "Portfolio" }),
     getTranslations({ locale, namespace: "Sections" }),
   ]);
-  const year = showCaseValue(item.year, locale);
-  const challenge = showCaseValue(item.challenge, locale);
-  const work = showCaseValue(item.work, locale);
-  const result = showCaseValue(item.result, locale);
+  const { year, challenge, work, result } = item;
   const next = nextCase(item);
-  // A case shows what it has (round 5 brief): a year, a challenge, a list or a result that is still
-  // pending is left out, not filled in. Pending pictures keep their box: the page is built around them.
+  // A case shows what it has (round 5 brief; spec 015, RF-7): a year, a challenge, a list or a result
+  // it does not have is left out, not filled in.
   const client = clientLabel(item, { ownProject: t("ownProject"), reservedClient: t("reservedClient") });
   const facts = [
     { term: t("lines"), value: lineNames(item.lines, locale) },
-    ...(year.status === "ready" ? [{ term: t("year"), value: String(year.value) }] : []),
+    ...(year !== undefined ? [{ term: t("year"), value: String(year) }] : []),
     // A case that goes by its project alone has no client line.
     ...(client === null ? [] : [{ term: t("client"), value: client }]),
   ];
-  const told = challenge.status === "ready" || result.status === "ready";
+  const told = challenge !== undefined || result !== undefined;
 
   return (
     <>
@@ -85,7 +82,7 @@ export default async function Page({ params }: EntryPageProps) {
             path: pathsOfEntry(entry)[locale],
             // The social image of the portfolio, until each case has its own (spec 005).
             image: ogImagePath(INDEX, locale),
-            year: year.status === "ready" ? year.value : undefined,
+            year,
           }),
         ]}
       />
@@ -114,29 +111,29 @@ export default async function Page({ params }: EntryPageProps) {
             <CaseHeroVisual hero={item.hero} name={item.name[locale]} locale={locale} />
           </div>
 
-          {told || work.status === "ready" ? (
+          {told || work !== undefined ? (
             <section aria-label={t("about")} className="grid grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),1fr))] gap-x-16 gap-y-12 py-18">
               {told ? (
                 <div className="flex flex-col gap-10">
-                  {challenge.status === "ready" ? (
+                  {challenge !== undefined ? (
                     <div className="flex flex-col gap-4">
                       <h2 className={sectionTitleClass}>{t("challenge")}</h2>
-                      <p className="text-lg leading-[1.6]">{challenge.value[locale]}</p>
+                      <p className="text-lg leading-[1.6]">{challenge[locale]}</p>
                     </div>
                   ) : null}
-                  {result.status === "ready" ? (
+                  {result !== undefined ? (
                     <div className="flex flex-col gap-4">
                       <h2 className={sectionTitleClass}>{t("result")}</h2>
-                      <p className="text-lg leading-[1.6]">{result.value[locale]}</p>
+                      <p className="text-lg leading-[1.6]">{result[locale]}</p>
                     </div>
                   ) : null}
                 </div>
               ) : null}
-              {work.status === "ready" ? (
+              {work !== undefined ? (
                 <div className="flex flex-col gap-4">
                   <h2 className={sectionTitleClass}>{t("work")}</h2>
                   <ul className="border-t border-ink">
-                    {work.value.map((line) => (
+                    {work.map((line) => (
                       <li key={line[locale]} className="flex items-baseline gap-4 border-b border-ink py-4 text-[1.0625rem] leading-normal">
                         <span aria-hidden="true" className="size-2 shrink-0 bg-bronze" />
                         {line[locale]}

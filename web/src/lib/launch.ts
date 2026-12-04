@@ -64,8 +64,8 @@ export function getLaunchBlockers(config: SiteConfig = siteConfig, env: Env = pr
  * Lighthouse on it (.github/workflows/verify-deploy.yml deploys nothing). On Railway, or in any
  * other CI, the switch itself fails the build, so copying it there cannot publish an indexable
  * site with placeholders.
- * With the portfolio on, the pending data of its published cases blocks the launch too
- * (spec 005, RF-7); with it off, it does not.
+ * With the portfolio on, a service line without a published case blocks the launch too
+ * (spec 014, decision 2); with it off, it does not. What a case does not have blocks nothing (spec 015).
  */
 export function assertLaunchReady(env: Env = process.env, config: SiteConfig = siteConfig, cases: readonly PortfolioCase[] = portfolioCases): void {
   if (!isSiteIndexable(env)) return;

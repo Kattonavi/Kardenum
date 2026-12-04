@@ -7,7 +7,7 @@ import type { ShownCase } from "../src/content/types";
 import { type AppLocale, locales, otherLocale } from "../src/i18n/locales";
 import { clientLabel, lineNames, nextCase, visibleCases } from "../src/lib/portfolio";
 import { entryPath, isGenerated, isListed, localizedPath } from "../src/routes";
-import { portfolioPending, siteConfig } from "../src/site.config";
+import { siteConfig } from "../src/site.config";
 import { expect, test } from "./helpers";
 
 // docs/specs/005-portafolio-y-casos.md, RF-1 to RF-4, RF-6 and RF-9 in the browser. Metadata,
@@ -20,8 +20,10 @@ const cases = visibleCases();
 // The portfolio pages exist in this build (hidden on the open site they are a 404: see playwright.config.ts).
 const generated = isGenerated("/portafolio");
 const casePath = (item: ShownCase, locale: AppLocale) => entryPath(COLLECTION, item.slug, locale);
-/** A value that is still pending: a case shows what it has and leaves the rest out (spec 014, RF-60). */
-const isPending = (value: unknown): value is { pending: keyof typeof portfolioPending } => Boolean(value) && typeof value === "object" && "pending" in (value as object);
+/** A value the case does not have: a case shows what it has and leaves the rest out (spec 014, RF-60; spec 015, RF-7). */
+const isMissing = (value: unknown): value is undefined => value === undefined;
+/** A note in brackets: what used to stand for a missing value, and never does now. */
+const BRACKETED_NOTE = /\[[^\]]+\]/;
 
 /** Cards of the index that are on screen, by case name. */
 async function visibleCards(page: Page): Promise<string[]> {
@@ -60,10 +62,10 @@ for (const locale of generated ? locales : []) {
       await expect(card.getByRole("heading", { level: 2 })).toHaveText(item.name[locale]);
       await expect(card).toContainText(lineNames(item.lines, locale), { ignoreCase: true });
       // The year when the case has it; a pending one is left out, with no note in its place.
-      if (isPending(item.year)) await expect(card).not.toContainText(portfolioPending[item.year.pending].placeholder[locale]);
+      if (isMissing(item.year)) await expect(card).not.toContainText(BRACKETED_NOTE);
       else await expect(card).toContainText(String(item.year));
       const client = clientLabel(item, t);
-      await expect(card).toContainText(client === null ? `${item.cardText[locale]}.` : `${item.cardText[locale]}. ${client}.`);
+      await expect(card).toContainText(client === null ? `${(item.cardText ?? item.summary)[locale]}.` : `${(item.cardText ?? item.summary)[locale]}. ${client}.`);
     }
   });
 
@@ -115,7 +117,7 @@ for (const locale of generated ? locales : []) {
       await expect(crumbs.last().locator("[aria-current=page]")).toHaveText(item.name[locale]);
 
       // What is still pending (a year, a challenge, a list, a result) is left out: no heading and no bracketed note.
-      const yearReady = !isPending(item.year);
+      const yearReady = !isMissing(item.year);
       const facts = page.locator("main dl");
       // A case that goes by its project alone (the two of Dracon) has no client line.
       const client = clientLabel(item, t);
@@ -123,14 +125,14 @@ for (const locale of generated ? locales : []) {
       await expect(facts.locator("dd")).toHaveText([lineNames(item.lines, locale), ...(yearReady ? [String(item.year)] : []), ...(client === null ? [] : [client])]);
 
       const told = [
-        ...(isPending(item.challenge) ? [] : [t.challenge]),
-        ...(isPending(item.result) ? [] : [t.result]),
-        ...(isPending(item.work) ? [] : [t.work]),
+        ...(isMissing(item.challenge) ? [] : [t.challenge]),
+        ...(isMissing(item.result) ? [] : [t.result]),
+        ...(isMissing(item.work) ? [] : [t.work]),
       ];
       const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
       expect(headings.map((heading) => heading.toLowerCase())).toEqual([...told, t.pieces, MESSAGES[locale].ContactCta.title].map((heading) => heading.toLowerCase()));
       for (const value of [item.year, item.challenge, item.result, item.work]) {
-        if (isPending(value)) await expect(page.getByRole("main")).not.toContainText(portfolioPending[value.pending].placeholder[locale]);
+        if (isMissing(value)) await expect(page.getByRole("main")).not.toContainText(BRACKETED_NOTE);
       }
       if (item.picturesNote) await expect(page.getByRole("region", { name: t.pieces }).getByText(item.picturesNote[locale], { exact: true })).toBeVisible();
       // One item per piece (a palette is a list of its own inside its piece).

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { assertLaunchReady, findPending, findUnfilled, getLaunchBlockers } from "@/lib/launch";
 import { portfolioCases } from "@/content/cases";
 import type { PortfolioCase, ShownCase } from "@/content/types";
-import { casePendingKeys, linesWithoutCases, visibleCases } from "@/lib/portfolio";
+import { linesWithoutCases, visibleCases } from "@/lib/portfolio";
 import { type SiteConfig, siteConfig } from "@/site.config";
 
 /** The same configuration with every pending value filled in: what the launch needs. */
@@ -163,7 +163,7 @@ test("SITE_LAUNCH_CHECK=off cannot skip the check on Railway or in CI", () => {
 const portfolioOn = (config: SiteConfig): SiteConfig => ({ ...config, features: { ...config.features, portfolio: true } });
 const portfolioOff = (config: SiteConfig): SiteConfig => ({ ...config, features: { ...config.features, portfolio: false } });
 
-/** The real cases with every pending value replaced by a ready one. */
+/** The real cases with every optional value filled in. */
 const filledCases: PortfolioCase[] = visibleCases(portfolioCases).map(
   (item): ShownCase => ({
     ...item,
@@ -173,7 +173,7 @@ const filledCases: PortfolioCase[] = visibleCases(portfolioCases).map(
     challenge: { es: "Reto.", en: "Challenge." },
     work: [{ es: "Algo.", en: "Something." }],
     result: { es: "Resultado.", en: "Result." },
-    pieces: item.pieces.filter((piece) => piece.kind !== "pending"),
+    pieces: item.pieces,
   }),
 );
 /** What the launch with the portfolio needs: no pending data and a case for every line (today some lines have no real case: Video is one). */
@@ -181,13 +181,10 @@ const [anyCase] = filledCases;
 if (!anyCase || anyCase.visibilidad === "privado") throw new Error("the portfolio has no published case to copy");
 const readyCases: PortfolioCase[] = [...filledCases, ...linesWithoutCases(filledCases).map((line): PortfolioCase => ({ ...anyCase, id: `prueba-${line}`, slug: { es: `prueba-${line}`, en: `test-${line}` }, lines: [line] }))];
 
-test("with the portfolio on, an indexable build fails while a published case has pending data, naming each one", () => {
-  const pending = visibleCases(portfolioCases).flatMap(casePendingKeys);
-  if (pending.length === 0) return;
-  assert.throws(
-    () => assertLaunchReady(open, portfolioOn(readyConfig), portfolioCases),
-    (error: Error) => pending.every((key) => error.message.includes(`site.config.ts portfolio.${key} is still pending`)),
-  );
+// Spec 015 (founder's decision, 2026-12-04): what a case does not have is left out and no longer stops the launch.
+test("with the portfolio on, a published case without a year, a challenge, a list or a result does not stop the launch", () => {
+  const bare: PortfolioCase[] = visibleCases(readyCases).map((item): ShownCase => ({ ...item, year: undefined, challenge: undefined, work: undefined, result: undefined }));
+  assert.doesNotThrow(() => assertLaunchReady(open, portfolioOn(readyConfig), bare));
   assert.doesNotThrow(() => assertLaunchReady(open, portfolioOn(readyConfig), readyCases));
 });
 

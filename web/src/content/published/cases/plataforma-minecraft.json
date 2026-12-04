@@ -1,0 +1,116 @@
+{
+  "id": "plataforma-minecraft",
+  "slug": {
+    "es": "plataforma-minecraft",
+    "en": "minecraft-store-platform"
+  },
+  "name": {
+    "es": "Plataforma de tiendas de Dracon",
+    "en": "Dracon store platform"
+  },
+  "summary": {
+    "es": "Tienda en línea, página web y panel de control en un solo lugar, con entrega automática dentro del juego.",
+    "en": "Online store, website and control panel in one place, with automatic delivery inside the game."
+  },
+  "cardText": {
+    "es": "Tienda, página web y panel para servidores de Minecraft",
+    "en": "Store, website and panel for Minecraft servers"
+  },
+  "lines": [
+    "minecraft",
+    "desarrollo"
+  ],
+  "client": {
+    "kind": "project"
+  },
+  "cover": {
+    "kind": "image",
+    "image": "plataforma-minecraft-portada",
+    "alt": {
+      "es": "Página web de un servidor de Minecraft hecha con la plataforma y, encima, su panel de control con ventas y pedidos",
+      "en": "Website of a Minecraft server built with the platform and, over it, its control panel with sales and orders"
+    }
+  },
+  "hero": {
+    "kind": "image",
+    "image": "plataforma-minecraft-portada",
+    "alt": {
+      "es": "Página web de un servidor de Minecraft hecha con la plataforma y, encima, su panel de control con ventas y pedidos",
+      "en": "Website of a Minecraft server built with the platform and, over it, its control panel with sales and orders"
+    }
+  },
+  "work": [
+    {
+      "es": "Tienda con catálogo, categorías y ofertas.",
+      "en": "Store with catalog, categories and offers."
+    },
+    {
+      "es": "Entrega automática de las compras en el juego.",
+      "en": "Automatic in-game delivery of purchases."
+    },
+    {
+      "es": "Varios métodos de pago.",
+      "en": "Several payment methods."
+    },
+    {
+      "es": "Panel con ventas, pedidos, productos y servidores conectados.",
+      "en": "Panel with sales, orders, products and connected servers."
+    },
+    {
+      "es": "Editor visual de la página web por bloques.",
+      "en": "Block-based visual editor for the website."
+    }
+  ],
+  "pieces": [
+    {
+      "kind": "image",
+      "image": "plataforma-minecraft-web-servidor",
+      "alt": {
+        "es": "Página web de un servidor de Minecraft hecha con la plataforma",
+        "en": "Website of a Minecraft server built with the platform"
+      }
+    },
+    {
+      "kind": "image",
+      "image": "plataforma-minecraft-panel-inicio",
+      "alt": {
+        "es": "Panel de control con ventas, pedidos y servidores conectados",
+        "en": "Control panel with sales, orders and connected servers"
+      }
+    },
+    {
+      "kind": "image",
+      "image": "plataforma-minecraft-tienda-catalogo",
+      "alt": {
+        "es": "Catálogo de la tienda con productos y precios",
+        "en": "Store catalog with products and prices"
+      }
+    },
+    {
+      "kind": "image",
+      "image": "plataforma-minecraft-productos",
+      "alt": {
+        "es": "Administración de productos y categorías",
+        "en": "Product and category management"
+      }
+    },
+    {
+      "kind": "image",
+      "image": "plataforma-minecraft-editor-web",
+      "alt": {
+        "es": "Editor visual de la página web por bloques",
+        "en": "Block-based visual website editor"
+      }
+    }
+  ],
+  "meta": {
+    "title": {
+      "es": "Dracon: plataforma de tiendas para Minecraft — Kardenum",
+      "en": "Dracon: store platform for Minecraft servers — Kardenum"
+    },
+    "description": {
+      "es": "Caso del portafolio: Dracon, tienda en línea, página web y panel de control para servidores de Minecraft, con entrega automática en el juego.",
+      "en": "Portfolio case: Dracon, an online store, website and control panel for Minecraft servers, with automatic delivery of purchases in the game."
+    }
+  }
+}

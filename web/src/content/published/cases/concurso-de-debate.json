@@ -1,0 +1,66 @@
+{
+  "id": "concurso-de-debate",
+  "slug": {
+    "es": "concurso-de-debate",
+    "en": "debate-contest"
+  },
+  "name": {
+    "es": "Concurso de debate",
+    "en": "Debate contest"
+  },
+  "summary": {
+    "es": "Historia para redes que convoca a un concurso de debate.",
+    "en": "Social media story calling for entries to a debate contest."
+  },
+  "cardText": {
+    "es": "Historia para redes, trabajo previo del equipo",
+    "en": "Social media story, earlier work by the team"
+  },
+  "lines": [
+    "diseno"
+  ],
+  "label": {
+    "es": "Diseño · Pieza para redes",
+    "en": "Design · Social media piece"
+  },
+  "client": {
+    "kind": "named",
+    "name": "Universidad Pontificia Bolivariana"
+  },
+  "cover": {
+    "kind": "image",
+    "image": "concurso-de-debate-portada",
+    "alt": {
+      "es": "La historia del concurso de debate, sobre fondo oscuro",
+      "en": "The debate contest story, on a dark background"
+    }
+  },
+  "hero": {
+    "kind": "image",
+    "image": "concurso-de-debate-portada",
+    "alt": {
+      "es": "La historia del concurso de debate, sobre fondo oscuro",
+      "en": "The debate contest story, on a dark background"
+    }
+  },
+  "pieces": [
+    {
+      "kind": "image",
+      "image": "piezas-redes-concurso-debate",
+      "alt": {
+        "es": "Pieza para redes: historia para un concurso de debate",
+        "en": "Social media piece: story for a debate contest"
+      }
+    }
+  ],
+  "meta": {
+    "title": {
+      "es": "Concurso de debate: historia para redes — Kardenum",
+      "en": "Debate contest: social media story — Kardenum"
+    },
+    "description": {
+      "es": "Caso del portafolio: historia para redes que convoca a un concurso de debate, para la Universidad Pontificia Bolivariana. Cotiza las piezas de tu evento.",
+      "en": "Portfolio case: a social media story calling for entries to a debate contest, for Universidad Pontificia Bolivariana. Get a quote for your event's pieces."
+    }
+  }
+}

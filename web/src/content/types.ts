@@ -1,6 +1,5 @@
 import type { Localized } from "../i18n/locales";
 import type { AppPathname } from "../routes";
-import type { PortfolioPendingKey } from "../site.config";
 import type { MDXModule } from "mdx/types";
 
 /**
@@ -185,24 +184,15 @@ export type CaseClient =
   | { readonly kind: "project" };
 
 /**
- * A value of a case that does not exist yet. Its bracketed note lives in site.config.ts
- * (`portfolioPending`, regla 6 de la Constitución): content files never carry brackets.
- */
-export type PendingRef = { readonly pending: PortfolioPendingKey };
-
-/** A value of a case, or the reference to its note while it is pending. */
-export type CaseValue<T> = T | PendingRef;
-
-/**
  * Picture of a case: one of its own compositions or an image.
  * - mark: the brand symbol of the case, drawn by the site (Kardenum).
- * - image: a file of src/assets/cases, by its id in src/components/portfolio/case-images.ts.
+ * - image: a file of src/assets/cases/<case id>/, by its name (the registry is generated: scripts/build-content.mjs).
  */
 export type CaseVisual =
   | { readonly kind: "mark"; readonly alt: Localized<string> }
   | { readonly kind: "image"; readonly image: string; readonly alt: Localized<string> };
 
-/** One piece of the gallery (4:3): a picture, a composition of the case, or a pending one. */
+/** One piece of the gallery (4:3): a picture or a composition of the case. Published cases only have pictures (spec 015). */
 export type CasePiece =
   | CaseVisual
   | { readonly kind: "palette"; readonly title: Localized<string>; readonly colors: readonly string[] }
@@ -214,17 +204,16 @@ export type CasePiece =
       readonly sample: string;
       /** Second face, with its sample, in the mono face. */
       readonly secondary: string;
-    }
-  | { readonly kind: "pending"; readonly ref: PendingRef };
+    };
 
 /**
  * What a card of a case shows (round 5 mockups, "Trabajo reciente"): its picture, the lines it
  * belongs to, its name and one sentence. It is a type of its own because the home page draws its
- * cards from a client component: the cards it shows live in src/content/cases/cards.ts, and only
+ * cards from a client component: the cards it shows are generated in src/content/cases/cards.ts, and only
  * they travel with the code of the page, never the registry of cases.
  */
 export type CaseCard = {
-  /** Internal id: the file name and the prefix of its pending data in site.config.ts. */
+  /** Internal id: the name of its data file (src/content/published/cases/<id>.json) and of the folder of its pictures. */
   readonly id: string;
   readonly slug: Localized<string>;
   /** A proper name is the same in both languages ("Almario"); a name that describes the work is translated. */
@@ -235,23 +224,26 @@ export type CaseCard = {
   /** The label of the card when the names of its lines do not say enough ("Diseño · Piezas para redes"). */
   readonly label?: Localized<string>;
   /** Picture of the card (16:10). */
-  readonly cover: CaseValue<CaseVisual>;
+  readonly cover: CaseVisual;
 };
 
 /** A card whose cover is a picture: the only kind "Trabajo reciente" and "Trabajo de esta línea" show. */
 export type PictureCard = CaseCard & { readonly cover: Extract<CaseVisual, { readonly kind: "image" }> };
 
-/** What every published case carries (maquetas B-Portafolio and B-Caso). */
+/**
+ * What every published case carries (maquetas B-Portafolio and B-Caso). What a case does not have
+ * is left out, and its page leaves it out too, with no note in its place (spec 015, RF-7).
+ */
 type CaseContent = CaseCard & {
-  /** What was done, for the card of the index; the card adds who it was for ("Proyecto propio"). */
-  readonly cardText: Localized<string>;
-  readonly year: CaseValue<number>;
+  /** What was done, for the card of the index; the card adds who it was for ("Proyecto propio"). Without it, the summary. */
+  readonly cardText?: Localized<string>;
+  readonly year?: number;
   /** Main picture of the case page (16:9). */
-  readonly hero: CaseValue<CaseVisual>;
-  readonly challenge: CaseValue<Localized<string>>;
+  readonly hero: CaseVisual;
+  readonly challenge?: Localized<string>;
   /** "Qué hicimos". */
-  readonly work: CaseValue<readonly Localized<string>[]>;
-  readonly result: CaseValue<Localized<string>>;
+  readonly work?: readonly Localized<string>[];
+  readonly result?: Localized<string>;
   /** A sentence about the pictures of the case, shown over them ("Las imágenes usan datos de prueba ficticios."). */
   readonly picturesNote?: Localized<string>;
   readonly pieces: readonly CasePiece[];

@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/container";
 import { ChooserGrid, MarkedList, NumberedList, SplitSection, StackedSection, StepsSection } from "@/components/sections/content";
 import { LineScreen, lineButtonClass } from "@/components/sections/line-screen";
 import { HeroStrip } from "@/components/sections/page-hero";
-import { getCaseImage } from "@/components/portfolio/case-images";
+import { getCaseImage } from "@/components/portfolio/case-visuals";
 import { WorkCard } from "@/components/portfolio/work-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AppLink } from "@/components/ui/app-link";
@@ -22,7 +22,7 @@ import { serviceLines } from "@/content/service-lines";
 import type { ServiceLineId } from "@/content/types";
 import { isAppLocale } from "@/i18n/locales";
 import { getChannelHref } from "@/lib/contact";
-import { isPendingRef, visibleCases } from "@/lib/portfolio";
+import { visibleCases } from "@/lib/portfolio";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbTrail, isListed } from "@/routes";
@@ -62,7 +62,7 @@ export async function LinePage({ id, params }: { id: ServiceLineId; params: Loca
   const primaryHref = community ? (getChannelHref("discord") ?? contactAnchor) : contactAnchor;
   const externalPrimary = primaryHref.startsWith("http");
   const works = isListed("/portafolio")
-    ? visibleCases().flatMap((item) => (item.lines.includes(id) && !isPendingRef(item.cover) && item.cover.kind === "image" ? [{ ...item, cover: item.cover }] : []))
+    ? visibleCases().flatMap((item) => (item.lines.includes(id) && item.cover.kind === "image" ? [{ ...item, cover: item.cover }] : []))
     : [];
   const steps = processSteps.map((step, index) => ({
     number: step.number,

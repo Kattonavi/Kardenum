@@ -1,33 +1,31 @@
+import type { StaticImageData } from "next/image";
 import { KardenumSymbol } from "@/components/brand/kardenum-symbol";
 import { PlainImage } from "@/components/ui/plain-image";
-import type { CasePiece, CaseValue, CaseVisual } from "@/content/types";
+import type { CasePiece, CaseVisual } from "@/content/types";
 import type { AppLocale } from "@/i18n/locales";
-import { isPendingRef, pendingNote } from "@/lib/portfolio";
-import { getCaseImage } from "./case-images";
+import { caseImages } from "./case-images";
 
-// Pictures of the portfolio (maquetas B-Portafolio and B-Caso). A pending picture is a box with
-// its note, as the mockups draw the ones that do not exist yet. No rounded corners, no inline
+// Pictures of the portfolio (maquetas B-Portafolio and B-Caso). No rounded corners, no inline
 // styles (the content policy is style-src 'self'): colors of a palette are SVG fills.
 
-const placeholderFill = "border border-mist bg-[#e4e3dd]";
-const noteClass = "font-mono text-[0.6875rem] leading-normal tracking-[0.14em] text-graphite uppercase";
 const pieceLabelClass = "font-mono text-[0.6875rem] tracking-[0.14em] text-graphite uppercase";
 
-function PendingBox({ note, ratio }: { note: string; ratio: "aspect-4/3" | "aspect-16/10" | "aspect-video" }) {
-  return (
-    <div className={`flex ${ratio} items-center justify-center p-6 text-center ${placeholderFill}`}>
-      <span className={noteClass}>{note}</span>
-    </div>
-  );
+/**
+ * A picture of a case by its name. The registry is generated from the folders of the cases
+ * (scripts/build-content.mjs), which already fails when a case names a picture that is not there.
+ */
+export function getCaseImage(id: string): StaticImageData {
+  const image = caseImages[id];
+  if (!image) throw new Error(`Unknown case image "${id}": it is not in src/assets/cases (run node scripts/build-content.mjs).`);
+  return image;
 }
 
 function CaseImage({ visual, locale, sizes, priority = false, whole = false }: { visual: Extract<CaseVisual, { kind: "image" }>; locale: AppLocale; sizes: string; priority?: boolean; /** Never cut: a piece is shown whole inside its box. */ whole?: boolean }) {
   return <PlainImage src={getCaseImage(visual.image)} alt={visual.alt[locale]} sizes={sizes} priority={priority} className={whole ? "size-full object-contain" : "size-full object-cover"} />;
 }
 
-/** Picture of a card in the index, 16:10 like the covers of round 5 whatever it is: an image, the mark of a brand case or a pending one. */
-export function CaseCover({ cover, locale }: { cover: CaseValue<CaseVisual>; locale: AppLocale }) {
-  if (isPendingRef(cover)) return <PendingBox note={pendingNote(cover, locale)} ratio="aspect-16/10" />;
+/** Picture of a card in the index, 16:10 like the covers of round 5 whatever it is: an image or the mark of a brand case. */
+export function CaseCover({ cover, locale }: { cover: CaseVisual; locale: AppLocale }) {
   if (cover.kind === "image") {
     return (
       <div className="aspect-16/10 overflow-hidden bg-[#22211f]">
@@ -45,8 +43,7 @@ export function CaseCover({ cover, locale }: { cover: CaseValue<CaseVisual>; loc
 }
 
 /** Main picture of a case page (16:9). The symbol of a brand case goes with its name, as in the mockup. */
-export function CaseHeroVisual({ hero, name, locale }: { hero: CaseValue<CaseVisual>; name: string; locale: AppLocale }) {
-  if (isPendingRef(hero)) return <PendingBox note={pendingNote(hero, locale)} ratio="aspect-video" />;
+export function CaseHeroVisual({ hero, name, locale }: { hero: CaseVisual; name: string; locale: AppLocale }) {
   if (hero.kind === "image") {
     return (
       <div className="aspect-video overflow-hidden bg-ink">
@@ -68,8 +65,6 @@ export function CaseHeroVisual({ hero, name, locale }: { hero: CaseValue<CaseVis
 /** One piece of the gallery (4:3). */
 export function CasePieceView({ piece, locale }: { piece: CasePiece; locale: AppLocale }) {
   switch (piece.kind) {
-    case "pending":
-      return <PendingBox note={pendingNote(piece.ref, locale)} ratio="aspect-4/3" />;
     case "image":
       return (
         // A piece is shown whole, whatever its shape: a screenshot, a page of a menu (1:2), a story (9:16).

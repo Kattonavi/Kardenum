@@ -10,7 +10,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getPageName } from "@/content/pages";
 import { isAppLocale } from "@/i18n/locales";
-import { clientLabel, lineNames, showCaseValue, visibleCases } from "@/lib/portfolio";
+import { clientLabel, lineNames, visibleCases } from "@/lib/portfolio";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { type LocalePageProps, breadcrumbTrail, entryPath } from "@/routes";
@@ -53,18 +53,18 @@ export default async function Page({ params }: LocalePageProps) {
 
             <ul className="reveal grid grid-cols-[repeat(auto-fill,minmax(min(21.25rem,100%),1fr))] gap-x-8 gap-y-12">
               {cases.map((item) => {
-                const year = showCaseValue(item.year, locale);
+                const year = item.year;
                 return (
                   <li key={item.id} className={filteredItemClass(item.lines)}>
                     <Link href={entryPath("/portafolio/[slug]", item.slug, locale)} className="group flex flex-col gap-3.5">
                       <CaseCover cover={item.cover} locale={locale} />
                       <div className="flex items-baseline justify-between gap-4 font-mono text-[0.6875rem] text-graphite uppercase">
                         <span className="tracking-[0.14em]">{item.label?.[locale] ?? lineNames(item.lines, locale)}</span>
-                        {/* A case shows what it has: a year that is still pending is left out. */}
-                        {year.status === "ready" ? <span className="tracking-[0.1em]">{year.value}</span> : null}
+                        {/* A case shows what it has: a year it does not have is left out. */}
+                        {year !== undefined ? <span className="tracking-[0.1em]">{year}</span> : null}
                       </div>
                       <h2 className="title-card group-hover:underline">{item.name[locale]}</h2>
-                      <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{[item.cardText[locale], clientLabel(item, texts)].filter((part) => part !== null).map((part) => `${part}.`).join(" ")}</p>
+                      <p className="text-[0.9375rem] leading-normal text-(--muted-text)">{[(item.cardText ?? item.summary)[locale], clientLabel(item, texts)].filter((part) => part !== null).map((part) => `${part}.`).join(" ")}</p>
                     </Link>
                   </li>
                 );

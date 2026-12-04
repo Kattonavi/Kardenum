@@ -47,3 +47,8 @@ next-env.d.ts
 
 # Lighthouse CI reports (the workflow keeps them as an artifact)
 /.lighthouseci/
+
+# Generated from src/content/published by scripts/build-content.mjs (spec 015): never versioned
+/src/content/cases/
+/src/components/portfolio/case-images.ts
+/src/components/portfolio/recent-covers.ts
