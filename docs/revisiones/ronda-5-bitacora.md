@@ -414,3 +414,30 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   prácticas 1,00 en las tres.
 - **Sin hacer:** el `verify-deploy` completo sigue sin lanzarse (cuesta minutos de Actions; obligatorio antes del
   lanzamiento). La decisión 37 y el pendiente 91 quedan cerrados.
+
+### Nueve casos: las piezas para redes por separado, sin Kardenum ni Kaelion (2026-12-04)
+
+- **Decisión del fundador** (spec 014, decisión 42): salen Kardenum y Kaelion; "Piezas para redes y campañas" se
+  divide en cuatro casos, uno por evento (Feria de pensiones, Día Mundial del Agua, Jornada de vacunación y
+  Concurso de debate), públicos, de Diseño, con la Universidad Pontificia Bolivariana como cliente, una pieza cada
+  uno y la etiqueta "Diseño · Pieza para redes". "Trabajo reciente" sigue con seis tarjetas; la sexta es ahora el
+  Día Mundial del Agua. El mensaje llegó completo: sin espacios por llenar.
+- **Portadas:** la pieza sola, centrada sobre el fondo oscuro de la tarjeta, en 16:10. El guion de portadas ganó
+  esa composición; las cuatro portadas que ya existían salen idénticas byte a byte al volver a correrlo.
+- **Decisiones propias:** las direcciones en inglés (`pension-fair`, `world-water-day`, `vaccination-day`,
+  `debate-contest`); "qué hicimos" queda pendiente junto con año, reto y resultado, porque nadie lo ha escrito; el
+  texto de la tarjeta del índice conserva "trabajo previo del equipo", el rótulo que el paquete les dio; solo la
+  tarjeta del Día Mundial del Agua viaja con el código del inicio; el índice del portafolio muestra la etiqueta de
+  la tarjeta cuando la tiene.
+- **Pruebas:** las que usaban Kardenum y Kaelion pasan a la plataforma de tiendas (aviso de Minecraft) y al menú
+  (sin aviso); ninguna se borró. El recorrido "de un caso al siguiente" va de Excel a la plataforma y al menú.
+- **En el árbol de trabajo:** build con 177 unitarias; humo `OK`; el inicio, 13.364 de 13.560 bytes (30 menos que
+  antes, con un caso más en el portafolio: la sexta tarjeta lleva menos texto). La altura reservada de "Trabajo
+  reciente" sigue por encima de la real en seis anchos y dos idiomas; en Diseño la sección de trabajos no reserva
+  altura. Las nueve portadas del índice y las dos imágenes de un caso de una pieza cargan en un navegador real.
+- **Para mirar:** en un caso de una sola pieza, la imagen principal y la única pieza muestran el mismo arte. No se
+  rediseñó la página; queda anotado para el fundador.
+- **Sin uso desde hoy:** la portada con el símbolo, las piezas de paleta y tipografía y las cajas de imagen
+  pendiente (pendiente 98). Pendiente 94, cerrado.
+- **Puerta de clon limpio de `a76e018`: en verde** (177 unitarias; el inicio, 13.368 de 13.560; humo 1725;
+  navegador 1527 passed, 73 skipped).
