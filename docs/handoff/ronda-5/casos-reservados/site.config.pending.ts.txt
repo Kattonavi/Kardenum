@@ -1,13 +1,10 @@
-// The pending data of the four reserved cases: these lines go back into `portfolioPending` (web/src/site.config.ts).
+// The pending data of the three cases that wait: these lines go back into `portfolioPending` (web/src/site.config.ts).
 
   // The cases of round 5 (docs/handoff/ronda-5/contenido/casos.md): what the founder has not confirmed yet.
   // Their pages leave out what is pending (a challenge, a result, a year); the launch check still counts it.
   "plataforma-minecraft.year": pendingIn("[Año]", "[Year]"),
   "plataforma-minecraft.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
   "plataforma-minecraft.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
-  "menu-restaurante.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
-  "menu-restaurante.work": pendingIn("[Qué hicimos: lo que se diseñó, en una lista]", "[What we did: what was designed, as a list]"),
-  "menu-restaurante.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
   "sistema-discord.year": pendingIn("[Año]", "[Year]"),
   "sistema-discord.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
   "sistema-discord.result": pendingIn("[Resultado del proyecto]", "[Project result]"),

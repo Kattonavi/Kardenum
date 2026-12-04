@@ -6,6 +6,12 @@ import almarioLista from "@/assets/cases/almario/almario-lista.webp";
 import almarioPortada from "@/assets/cases/almario/almario-portada.webp";
 import almarioPrincipal from "@/assets/cases/almario/almario-principal.webp";
 import almarioTemas from "@/assets/cases/almario/almario-temas.webp";
+import menuLaGranTaquiza1 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-1.webp";
+import menuLaGranTaquiza2 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-2.webp";
+import menuLaGranTaquiza3 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-3.webp";
+import menuLaGranTaquiza4 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-4.webp";
+import menuLaGranTaquiza5 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-5.webp";
+import menuLaGranTaquizaPortada from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-portada.webp";
 import sistemaExcelAuditoria from "@/assets/cases/sistema-excel/sistema-excel-auditoria.webp";
 import sistemaExcelCierreDeMes from "@/assets/cases/sistema-excel/sistema-excel-cierre-de-mes.webp";
 import sistemaExcelCierreDiario from "@/assets/cases/sistema-excel/sistema-excel-cierre-diario.webp";
@@ -24,7 +30,7 @@ import sistemaExcelPortada from "@/assets/cases/sistema-excel/sistema-excel-port
  *
  * "<case>-portada" is the cover of a card when it shows several pictures together: one file,
  * composed from the pictures beside it (the script is kept with the round 5 package:
- * docs/handoff/ronda-5/casos-reservados/compose-case-covers.mjs.txt).
+ * scripts/compose-case-covers.mjs).
  */
 export const caseImages: Readonly<Record<string, StaticImageData>> = {
   "almario-abrir": almarioAbrir,
@@ -34,6 +40,12 @@ export const caseImages: Readonly<Record<string, StaticImageData>> = {
   "almario-portada": almarioPortada,
   "almario-principal": almarioPrincipal,
   "almario-temas": almarioTemas,
+  "menu-la-gran-taquiza-1": menuLaGranTaquiza1,
+  "menu-la-gran-taquiza-2": menuLaGranTaquiza2,
+  "menu-la-gran-taquiza-3": menuLaGranTaquiza3,
+  "menu-la-gran-taquiza-4": menuLaGranTaquiza4,
+  "menu-la-gran-taquiza-5": menuLaGranTaquiza5,
+  "menu-la-gran-taquiza-portada": menuLaGranTaquizaPortada,
   "sistema-excel-auditoria": sistemaExcelAuditoria,
   "sistema-excel-cierre-de-mes": sistemaExcelCierreDeMes,
   "sistema-excel-cierre-diario": sistemaExcelCierreDiario,

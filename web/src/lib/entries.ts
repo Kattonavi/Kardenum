@@ -1,7 +1,7 @@
 import { portfolioCases } from "../content/cases";
 import { guides as guideRegistry } from "../content/guides";
 import type { GuideContent, PageMeta, PortfolioCase, ServiceLineId } from "../content/types";
-import type { Localized } from "../i18n/locales";
+import type { AppLocale, Localized } from "../i18n/locales";
 import { locales } from "../i18n/locales";
 import {
   type CollectionPathname,
@@ -116,6 +116,15 @@ export function entryLinks(cases: readonly PortfolioCase[] = portfolioCases, gui
     // Only the entries this build generates: a hidden one on the open site has no page to lead to.
     builtEntries(cases, guides).filter((entry) => isEntryGenerated(entry, env)).flatMap((entry) => locales.map((locale) => [entryLinkKey(locale, entry.slug[locale]), pathsOfEntry(entry)])),
   );
+}
+
+/**
+ * What a map by language and slug ("en/kardenum") holds for the pages in one language. A page
+ * only looks up the entry on screen, which is in its own language, and these maps travel in the
+ * document of every page: each one carries half of it (spec 014, decision 41).
+ */
+export function entriesIn<Value>(locale: AppLocale, map: Readonly<Record<string, Value>>): Readonly<Record<string, Value>> {
+  return Object.fromEntries(Object.entries(map).filter(([key]) => key.startsWith(`${locale}/`)));
 }
 
 /** Trademark notices of the entries this build generates, for the footer (spec 008). */

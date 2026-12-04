@@ -3,7 +3,7 @@ import { KardenumSymbol } from "@/components/brand/kardenum-symbol";
 import { AppLink } from "@/components/ui/app-link";
 import { getPageName } from "@/content/pages";
 import type { AppLocale } from "@/i18n/locales";
-import { entryNotices } from "@/lib/entries";
+import { entriesIn, entryNotices } from "@/lib/entries";
 import { type AppPathname, isListed } from "@/routes";
 import { Container } from "./container";
 import { FooterNotices } from "./footer-notices";
@@ -56,7 +56,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
           <span>© {YEAR} Kardenum</span>
         </div>
         {/* Only the entries this build generates, and only the ones with a notice, reach the browser. */}
-        <FooterNotices entries={entryNotices()} texts={{ excel: t("excelNotice"), minecraft: t("minecraftNotice"), discord: t("discordNotice") }} />
+        <FooterNotices entries={entriesIn(locale, entryNotices())} texts={{ excel: t("excelNotice"), minecraft: t("minecraftNotice"), discord: t("discordNotice") }} />
       </Container>
     </footer>
   );

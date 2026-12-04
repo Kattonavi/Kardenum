@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import almarioPrincipal from "@/assets/cases/almario/almario-principal.webp";
+import menuLaGranTaquizaPortada from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-portada.webp";
 import sistemaExcelPortada from "@/assets/cases/sistema-excel/sistema-excel-portada.webp";
 
 /**
@@ -11,4 +12,5 @@ import sistemaExcelPortada from "@/assets/cases/sistema-excel/sistema-excel-port
 export const recentCovers: Readonly<Record<string, StaticImageData>> = {
   "almario-principal": almarioPrincipal,
   "sistema-excel-portada": sistemaExcelPortada,
+  "menu-la-gran-taquiza-portada": menuLaGranTaquizaPortada,
 };

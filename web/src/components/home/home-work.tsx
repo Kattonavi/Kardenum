@@ -20,12 +20,25 @@ function coverOf(id: string) {
   return picture;
 }
 
+/**
+ * The height the section is given until it is drawn (band-later), by its number of cards: the
+ * tallest it gets in each range of widths, measured in both languages. It has to follow the
+ * cards: a guess shorter than the section leaves its last cards over the band after it, and the
+ * accessibility check reads them there. A number of cards that is not here stops the build.
+ */
+const BAND_SIZE: Readonly<Record<number, string>> = {
+  3: "[--band-size:138rem] sm:[--band-size:154rem] md:[--band-size:111rem] lg:[--band-size:95rem]",
+  6: "[--band-size:263rem] sm:[--band-size:292rem] md:[--band-size:206rem] lg:[--band-size:167rem]",
+};
+
 export function HomeWork({ locale }: { locale: AppLocale }) {
+  const bandSize = BAND_SIZE[recentWork.length];
+  if (!bandSize) throw new Error(`"Trabajo reciente" has ${recentWork.length} cards: measure the section at each width and add its height to BAND_SIZE (home-work.tsx).`);
   const last = recentWork.length - 1;
   const lastIsWide = last > 0 && (last - 1) % 2 === 0;
 
   return (
-    <section aria-labelledby="work-title" className="band-later band-jump surface-ink [--band-size:92rem] lg:[--band-size:76rem]">
+    <section aria-labelledby="work-title" className={`band-later band-jump surface-ink ${bandSize}`}>
       <Container className="flex flex-col gap-10 py-18 lg:gap-14 lg:py-30">
         <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-4">
           <div className="flex flex-col gap-4.5">

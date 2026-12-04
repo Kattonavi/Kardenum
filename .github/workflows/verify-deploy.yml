@@ -79,6 +79,10 @@ jobs:
           echo "The site did not answer 200 in five minutes (last status: $code)"
           exit 1
       - name: Smoke test (structure, technical SEO, security headers, hidden pages)
+        # The names the site must never serve (the owner of a reserved case): a secret of the repository,
+        # never written here. With a reserved case in the portfolio and no list, the smoke test fails.
+        env:
+          CONFIDENTIAL_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
         run: pnpm smoke "$SITE_UNDER_TEST" --expect="$SITE_EXPECTATION" --site-url=self
       # The home page, a line page and the questions page (web/lighthouse-paths.cjs), three runs
       # each, 95 or more. SEO is not measured here: while the site is closed its noindex fails it.
@@ -145,6 +149,10 @@ jobs:
           echo "The site did not answer 200 in five minutes (last status: $code)"
           exit 1
       - name: Smoke test (structure, technical SEO, security headers, hidden pages)
+        # The names the site must never serve (the owner of a reserved case): a secret of the repository,
+        # never written here. With a reserved case in the portfolio and no list, the smoke test fails.
+        env:
+          CONFIDENTIAL_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
         run: pnpm smoke "$SITE_UNDER_TEST" --expect="$SITE_EXPECTATION" --site-url=self
       - name: Browser tests (axe, keyboard, text at 200 %, 320 px, content policy)
         run: pnpm test:e2e

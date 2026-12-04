@@ -9,7 +9,7 @@ import { serviceLines } from "@/content/service-lines";
 import type { PortfolioCase, ServiceLineId, ShownCase } from "@/content/types";
 import { getPageMeta } from "@/content/pages";
 import { locales } from "@/i18n/locales";
-import { builtEntries, entryLinks, pathsOfEntry } from "@/lib/entries";
+import { builtEntries, entriesIn, entryLinks, pathsOfEntry } from "@/lib/entries";
 import {
   casePendingKeys,
   clientLabel,
@@ -123,7 +123,8 @@ test("RF-7: pending data of the published cases blocks the launch only with the 
 
 // Spec 014, RF-60 and RF-64: the cards of "Trabajo reciente" are the heads of published cases.
 test("every card of the recent work is a published case with a picture, and a reserved one never names its client", () => {
-  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel"]);
+  // The order of the package (docs/handoff/ronda-5/contenido/casos.md).
+  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel", "menu-la-gran-taquiza"]);
   for (const card of recentWork) {
     const item = visibleCases().find((candidate) => candidate.id === card.id);
     assert.ok(item, `${card.id} is a published case`);
@@ -175,6 +176,9 @@ test("entries: ES / EN of an entry lead to the same case in the other language, 
   const links = entryLinks(cases, [], closedSite);
   assert.deepEqual(links["es/uno"], { es: "/portafolio/uno", en: "/en/work/uno-en" });
   assert.deepEqual(links["en/uno-en"], links["es/uno"]);
+  // The pages in one language get the entries of that language only, with both addresses of each.
+  assert.deepEqual(entriesIn("en", links), { "en/uno-en": { es: "/portafolio/uno", en: "/en/work/uno-en" } });
+  assert.deepEqual(Object.keys(entriesIn("es", links)), ["es/uno"]);
   const [entry] = builtEntries(cases, []);
   assert.ok(entry);
   assert.deepEqual(pathsOfEntry(entry), { es: "/portafolio/uno", en: "/en/work/uno-en" });

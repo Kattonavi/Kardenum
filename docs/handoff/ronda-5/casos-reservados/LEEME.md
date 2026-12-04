@@ -1,39 +1,41 @@
-# Casos reservados de la ronda 5: escritos, sin publicar
+# Casos de la ronda 5 que esperan un dato del fundador
 
-Cuatro de los seis casos de `../contenido/casos.md` son de cliente reservado: la plataforma de tiendas para
-servidores de Minecraft, el menú para restaurante, el sistema de Discord y las piezas para redes. Están escritos
-(textos en los dos idiomas, imágenes convertidas y portadas compuestas como en la maqueta) y **no están en el sitio**.
+De los seis casos de `../contenido/casos.md` hay tres publicados: Almario, el sistema de Excel y el menú de
+La Gran Taquiza (público y con su cliente nombrado desde el 2026-12-04, por respuesta del fundador). Los otros tres
+están escritos, con sus imágenes convertidas y sus portadas compuestas, y **no están en el sitio**. Cada uno espera
+un dato concreto.
 
-## Por qué no se publicaron
+## Qué respondió el fundador (2026-12-04)
 
-La prueba de humo exige la lista de nombres que el sitio nunca debe servir (`CONFIDENTIAL_TERMS`) en cuanto el
-portafolio tiene un caso reservado o privado (`docs/specs/005-portafolio-y-casos.md`; `web/scripts/smoke.mjs`).
-Sin esa lista falla, y `verify-deploy` corre la prueba de humo sin ella. La lista son los nombres de los dueños de
-esos trabajos, que solo el fundador conoce y que no se versionan. Esa guarda no se debilita para pasar: se cumple.
+- **Menú:** público, con el cliente nombrado "La Gran Taquiza". Publicado.
+- **Piezas para redes:** público, con el cliente nombrado; la institución autorizó mostrarlas. **Falta el nombre de
+  la institución tal como debe aparecer:** en el mensaje llegó la plantilla sin llenar.
+- **Plataforma de Minecraft y sistema de Discord:** siguen reservados, sin nombrar al cliente; el dueño autorizó
+  mostrar el trabajo. **Falta el secreto `CONFIDENTIAL_TERMS`:** el mensaje decía que ya existía, y el repositorio no
+  tiene ningún secreto (comprobado con `gh api repos/Kattonavi/Kardenum/actions/secrets`: 0).
 
-## Qué falta para publicarlos (del fundador)
+## Qué falta, y de quién
 
-1. Los nombres que no deben aparecer (dueños de la plataforma, del sistema de Discord, la institución de las piezas
-   y, si no se va a nombrar, el restaurante), como secreto `CONFIDENTIAL_TERMS` del repositorio en GitHub, y pasar
-   ese secreto a los pasos de `pnpm smoke` de `.github/workflows/verify-deploy.yml`.
-2. Confirmar que cada dueño autorizó mostrar su trabajo. La página del portafolio dice "Cada proyecto aparece aquí
-   con permiso del cliente".
-3. Decidir si el menú lleva el nombre del restaurante. Aquí va como "Menú para restaurante" (un caso reservado no
-   nombra a su cliente en el nombre, la dirección, los textos alternativos ni los archivos); sus páginas, que son
-   la pieza, muestran el logo del restaurante. Las capturas de la plataforma muestran el nombre de un servidor.
+1. **El nombre de la institución de las piezas para redes.** Con él, `piezas-redes.ts.txt` pasa a
+   `visibilidad: "publico"` y `client: { kind: "named", name: "…" }`.
+2. **El secreto `CONFIDENTIAL_TERMS`** del repositorio (GitHub → Settings → Secrets and variables → Actions): los
+   nombres que el sitio nunca debe servir, separados por comas. Al menos el dueño de la plataforma y del sistema de
+   Discord, y el nombre del servidor que se ve en las capturas de la plataforma. `verify-deploy.yml` ya se lo pasa a
+   los dos pasos de `pnpm smoke`; mientras no exista, la prueba de humo falla en cuanto haya un caso reservado
+   (`docs/specs/005-portafolio-y-casos.md`). Esa guarda no se debilita para pasar: se cumple.
 
 ## Cómo se publican (unos minutos, con lo anterior resuelto)
 
-1. Los cuatro `*.ts.txt` de esta carpeta vuelven a `web/src/content/cases/` sin el `.txt`, y se listan en
-   `web/src/content/cases/index.ts` después de `sistemaExcelCase`.
-2. El contenido de `cards.ts.txt` vuelve a `web/src/content/cases/cards.ts`, y `recentWork` queda en el orden del
-   brief: Almario, Excel, plataforma, menú, Discord y piezas para redes.
+1. Los tres `*.ts.txt` de esta carpeta vuelven a `web/src/content/cases/` sin el `.txt`, y se listan en
+   `web/src/content/cases/index.ts` en el orden del brief: Almario, Excel, plataforma, menú, Discord y piezas.
+2. El contenido de `cards.ts.txt` vuelve a `web/src/content/cases/cards.ts`, y `recentWork` queda en ese orden.
 3. Las líneas de `site.config.pending.ts.txt` vuelven a `portfolioPending` en `web/src/site.config.ts`.
-4. Las imágenes: de `../piezas/<carpeta>/` a `web/src/assets/cases/<id>/` en WebP (las del menú, en la carpeta
-   `menu-restaurante` y con el nombre `menu-restaurante-N.webp`), más la portada compuesta de cada caso con `compose-case-covers.mjs.txt` (se corre
-   desde `web/`, renombrado a `.mjs`), y sus importaciones en `web/src/components/portfolio/case-images.ts`.
-5. `pnpm build` y `CONFIDENTIAL_TERMS="…" pnpm smoke <url> --expect=noindex`.
+4. Las imágenes: de `../piezas/<carpeta>/` a `web/src/assets/cases/<id>/` en WebP, más la portada compuesta de cada
+   caso con `web/scripts/compose-case-covers.mjs`, y sus importaciones en
+   `web/src/components/portfolio/case-images.ts` y `recent-covers.ts`.
+5. La altura que reserva "Trabajo reciente" para seis tarjetas ya está medida (`BAND_SIZE` en
+   `web/src/components/home/home-work.tsx`), y el documento del inicio cabe con las seis: 13.382 de 13.560 bytes
+   (spec 014, decisión 41).
+6. `pnpm build` y `CONFIDENTIAL_TERMS="…" pnpm smoke <url> --expect=noindex`.
 
-La tarjeta, la sección "Trabajo reciente" y "Trabajo de esta línea" ya los muestran solos: la primera tarjeta va a
-lo ancho, las siguientes en dos columnas y la última a lo ancho cuando las del medio llenan sus columnas, como en
-la maqueta (una, cuatro, una).
+Todo esto ya está hecho y probado en la rama local `feat/reserved-cases` (sin subir: el repositorio es público).

@@ -2,6 +2,7 @@ import type { PortfolioCase } from "../types";
 import { almarioCase } from "./almario";
 import { kaelionCase } from "./kaelion";
 import { kardenumCase } from "./kardenum";
+import { menuLaGranTaquizaCase } from "./menu-la-gran-taquiza";
 import { sistemaExcelCase } from "./sistema-excel";
 
 /**
@@ -10,4 +11,10 @@ import { sistemaExcelCase } from "./sistema-excel";
  * theirs. Adding a case is adding its file and listing it here. Private cases may be listed (they
  * count for nothing and are never generated: src/lib/portfolio.ts).
  */
-export const portfolioCases: readonly PortfolioCase[] = [almarioCase, sistemaExcelCase, kardenumCase, kaelionCase];
+export const portfolioCases: readonly PortfolioCase[] = [
+  almarioCase,
+  sistemaExcelCase,
+  menuLaGranTaquizaCase,
+  kardenumCase,
+  kaelionCase,
+];

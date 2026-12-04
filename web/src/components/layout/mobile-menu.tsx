@@ -9,14 +9,15 @@ import { buttonClass } from "@/components/ui/button";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
 import type { AppLocale } from "@/i18n/locales";
 import type { ContactChannel } from "@/lib/contact";
-import type { EntryLinks } from "@/routes";
+import type { AppPathname, EntryLinks } from "@/routes";
 import { useHydrated } from "@/lib/use-hydrated";
 import { LocaleSwitcher } from "./locale-switcher";
-import type { NavLine } from "./nav-data";
+import { getNavLines } from "./nav-data";
 
 type MobileMenuProps = {
   locale: AppLocale;
-  lines: NavLine[];
+  /** The sub-pages that are public (nav-data.ts). */
+  subpages: readonly AppPathname[];
   showPortfolio: boolean;
   /** id of the site footer: where the menu control leads while its script has not run. */
   footerId: string;
@@ -61,7 +62,7 @@ const itemClass =
  *
  * The dialog itself is always in the page, empty until it first opens.
  */
-export function MobileMenu({ locale, lines, showPortfolio, footerId, channels, languageNames, entries, labels }: MobileMenuProps) {
+export function MobileMenu({ locale, subpages, showPortfolio, footerId, channels, languageNames, entries, labels }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLAnchorElement>(null);
@@ -156,7 +157,7 @@ export function MobileMenu({ locale, lines, showPortfolio, footerId, channels, l
                 </button>
                 <div id={servicesId} hidden={!servicesOpen} className="border-b border-line pb-3">
                   <ul className="border-l-2 border-bronze">
-                    {lines.map((line) => (
+                    {getNavLines(locale, subpages).map((line) => (
                       <li key={line.href}>
                         <AppLink
                           href={line.href}

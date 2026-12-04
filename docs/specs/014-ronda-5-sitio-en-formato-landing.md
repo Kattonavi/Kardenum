@@ -322,6 +322,19 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     vertical, como en la maqueta de 390 px (el cuadro y la línea a la izquierda, el texto al lado), y de 1024 px en
     adelante las cuatro columnas con el cuadro y la línea encima. (c) La guarda de términos confidenciales de la
     prueba de humo lee también las hojas de estilo, donde viven las palabras de las escenas.
+41. **Sitio para las seis tarjetas en el documento del inicio** (2026-12-04, al publicar los casos que faltaban).
+    Con seis tarjetas el documento pesaba 14.124 bytes en gzip, 564 más que el tope de 13.560. No se recortó
+    contenido: se quitó lo que viajaba en todas las páginas sin que nadie lo viera. (a) `app/not-found.tsx` que no
+    dibuja nada: sin ese archivo Next manda en cada página su propia pantalla 404, con estilos en línea, y este
+    sitio nunca la muestra (una dirección desconocida recibe `global-not-found.tsx`, y ninguna página llama a
+    `notFound()`); 413 bytes. (b) Los dos menús arman las seis líneas en el navegador con los textos de
+    `src/content` (la misma regla de la decisión 34) y del servidor solo reciben qué subpáginas son públicas: los
+    flags de `site.config.ts` no viajan al navegador; 278 bytes. (c) Los mapas por idioma y slug de los casos
+    (direcciones para ES / EN y avisos del pie) llegan a cada página solo con las entradas de su idioma, que son
+    las únicas que consulta. Con los tres recortes, 13.382 bytes con seis tarjetas. (d) La altura que "Trabajo
+    reciente" reserva antes de dibujarse sigue al número de tarjetas (`BAND_SIZE` en `home-work.tsx`): con la de
+    dos tarjetas, las últimas quedaban sobre la banda siguiente y axe las leía ahí; un número de tarjetas sin
+    medir detiene el build.
 
 ## Fuera de alcance
 

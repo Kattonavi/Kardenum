@@ -1,4 +1,4 @@
-// The cards of the four reserved cases: they go back into web/src/content/cases/cards.ts (see LEEME.md).
+// The cards of the three cases that wait: they go back into web/src/content/cases/cards.ts (see LEEME.md).
 
 export const plataformaMinecraftCard = {
   id: "plataforma-minecraft",
@@ -10,18 +10,6 @@ export const plataformaMinecraftCard = {
     },
   lines: ["minecraft", "desarrollo"],
   cover: { kind: "image", image: "plataforma-minecraft-portada", alt: { es: "Página web de un servidor de Minecraft hecha con la plataforma y, encima, su panel de control con ventas y pedidos", en: "Website of a Minecraft server built with the platform and, over it, its control panel with sales and orders" } },
-} as const satisfies CaseCard;
-
-export const menuRestauranteCard = {
-  id: "menu-restaurante",
-  slug: { es: "menu-restaurante", en: "restaurant-menu" },
-  name: { es: "Menú para restaurante", en: "Restaurant menu" },
-  summary: {
-      es: "Menú de cinco páginas para restaurante: tacos, tortas, nachos, pizza y bebidas.",
-      en: "Five-page restaurant menu: tacos, tortas, nachos, pizza and drinks.",
-    },
-  lines: ["diseno"],
-  cover: { kind: "image", image: "menu-restaurante-portada", alt: { es: "Las cinco páginas del menú de un restaurante, una junto a otra: portada, tacos, tortas, nachos y pizza", en: "The five pages of a restaurant menu, side by side: cover, tacos, tortas, nachos and pizza" } },
 } as const satisfies CaseCard;
 
 export const sistemaDiscordCard = {

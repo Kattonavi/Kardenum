@@ -5,11 +5,15 @@ import { AppLink } from "@/components/ui/app-link";
 import { ArrowIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { usePathname } from "@/i18n/navigation";
 import { useHydrated } from "@/lib/use-hydrated";
-import type { NavLine } from "./nav-data";
+import type { AppLocale } from "@/i18n/locales";
+import type { AppPathname } from "@/routes";
+import { getNavLines } from "./nav-data";
 
 type ServicesMenuProps = {
+  locale: AppLocale;
   label: string;
-  lines: NavLine[];
+  /** The sub-pages that are public (nav-data.ts). */
+  subpages: readonly AppPathname[];
   allServicesLabel: string;
   unsureLabel: string;
 };
@@ -23,7 +27,7 @@ type ServicesMenuProps = {
  * opens (spec 012, decision 20: closed, they weighed on every page); without script the same
  * links are in the footer, and this control leads to the services page.
  */
-export function ServicesMenu({ label, lines, allServicesLabel, unsureLabel }: ServicesMenuProps) {
+export function ServicesMenu({ locale, label, subpages, allServicesLabel, unsureLabel }: ServicesMenuProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLAnchorElement>(null);
@@ -97,7 +101,7 @@ export function ServicesMenu({ label, lines, allServicesLabel, unsureLabel }: Se
         {open ? (
         <>
         <ul className="grid grid-cols-6">
-          {lines.map((line) => (
+          {getNavLines(locale, subpages).map((line) => (
             <li key={line.href} className="flex flex-col gap-2.5 border-r border-mist p-5 last:border-r-0">
               <span className="font-mono text-[0.6875rem] tracking-[0.1em] text-(--muted-text)">{line.numeral}</span>
               <AppLink

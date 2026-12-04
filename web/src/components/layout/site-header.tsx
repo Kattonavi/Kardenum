@@ -2,15 +2,15 @@ import { getTranslations } from "next-intl/server";
 import { KardenumSymbol } from "@/components/brand/kardenum-symbol";
 import { AppLink } from "@/components/ui/app-link";
 import { type AppLocale, otherLocale } from "@/i18n/locales";
+import { serviceLines } from "@/content/service-lines";
 import { contactChannels, quoteFormHref } from "@/lib/contact";
-import { builtEntries, entryLinks } from "@/lib/entries";
+import { builtEntries, entriesIn, entryLinks } from "@/lib/entries";
 import { entryLinkKey, isListed } from "@/routes";
 import { Container } from "./container";
 import { LanguageBar } from "./language-bar";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
-import { getNavLines } from "./nav-data";
 import { ServicesMenu } from "./services-menu";
 
 export const MAIN_CONTENT_ID = "contenido";
@@ -40,11 +40,12 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
     getTranslations({ locale, namespace: "ContactPage" }),
     getTranslations({ locale, namespace: "Footer" }),
   ]);
-  const lines = getNavLines(locale);
+  // The menus draw the lines themselves (nav-data.ts); from here they only learn which sub-pages are public.
+  const subpages = serviceLines.flatMap((line) => line.subpages.map((subpage) => subpage.pathname)).filter(isListed);
   const showPortfolio = isListed("/portafolio");
   const languageNames = { es: language("es"), en: language("en") };
   // Only entries that are built (published cases); private ones never get here.
-  const entries = entryLinks();
+  const entries = entriesIn(locale, entryLinks());
   const portfolioEntries = builtEntries()
     .filter((entry) => entry.collection === "/portafolio/[slug]")
     .map((entry) => entryLinkKey(locale, entry.slug[locale]));
@@ -77,7 +78,7 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
 
             <div className="flex items-center gap-2 @5xl:gap-5 @6xl:gap-7">
               <div className="hidden @5xl:block">
-                <ServicesMenu label={nav("services")} lines={lines} allServicesLabel={nav("allServices")} unsureLabel={nav("unsure")} />
+                <ServicesMenu locale={locale} label={nav("services")} subpages={subpages} allServicesLabel={nav("allServices")} unsureLabel={nav("unsure")} />
               </div>
               {showPortfolio ? (
                 <NavLink href="/portafolio" sectionEntries={portfolioEntries} className={`${navLinkClass} @max-5xl:hidden`}>
@@ -101,7 +102,7 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
               {/* The menu hides its own control in the full header; its dialog must never be inside a hidden element. */}
               <MobileMenu
                 locale={locale}
-                lines={lines}
+                subpages={subpages}
                 showPortfolio={showPortfolio}
                 footerId={footer("id")}
                   languageNames={languageNames}

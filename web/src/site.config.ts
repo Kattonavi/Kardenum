@@ -216,6 +216,11 @@ export const portfolioPending = {
   "kaelion.work": pendingIn("[Qué hicimos: lo que se construyó, en una lista]", "[What we did: what was built, as a list]"),
   "kaelion.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
   "kaelion.serverScreenshot": pendingIn("[Piezas: capturas del servidor en 4:3]", "[Pieces: server screenshots in 4:3]"),
+  // The cases of round 5 (docs/handoff/ronda-5/contenido/casos.md): what the founder has not confirmed yet.
+  // Their pages leave out what is pending (a challenge, a result, a year); the launch check still counts it.
+  "menu-la-gran-taquiza.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
+  "menu-la-gran-taquiza.work": pendingIn("[Qué hicimos: lo que se diseñó, en una lista]", "[What we did: what was designed, as a list]"),
+  "menu-la-gran-taquiza.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
 } as const satisfies Readonly<Record<string, PendingLocalized>>;
 
 export type PortfolioPendingKey = keyof typeof portfolioPending;
