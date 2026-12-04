@@ -112,6 +112,10 @@ test("the footer only learns of the entries this build generates", () => {
   const cases = {
     "es/sistema-excel": ["excel"],
     "en/excel-system": ["excel"],
+    "es/plataforma-minecraft": ["minecraft"],
+    "en/minecraft-store-platform": ["minecraft"],
+    "es/sistema-discord": ["discord"],
+    "en/discord-system": ["discord"],
     "es/kaelion": ["minecraft"],
     "en/kaelion": ["minecraft"],
   };

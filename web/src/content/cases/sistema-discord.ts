@@ -2,13 +2,14 @@ import type { PortfolioCase } from "../types";
 import { sistemaDiscordCard } from "./cards";
 
 /**
- * Reserved (docs/handoff/ronda-5/contenido/casos.md): what was built, without whose it is. The
- * challenge, the result and the year are pending in site.config.ts, and the page leaves them out.
+ * Public, under the name of its project (the founder's decision, 2026-12-04; spec 014, decision
+ * 37): Dracon may be shown, and the case has no client line. The challenge, the result and the
+ * year are pending in site.config.ts, and the page leaves them out.
  */
 export const sistemaDiscordCase: PortfolioCase = {
   ...sistemaDiscordCard,
-  visibilidad: "reservado",
-  client: { kind: "reserved" },
+  visibilidad: "publico",
+  client: { kind: "project" },
   cardText: {
       es: "Bienvenidas, tickets, anuncios y eventos en Discord",
       en: "Welcome messages, tickets, announcements and events on Discord",
@@ -44,12 +45,12 @@ export const sistemaDiscordCase: PortfolioCase = {
   // Provisional, like every title and description until the keywords are validated.
   meta: {
     title: {
-      es: "Sistema de Discord para comunidades de juego — Kardenum",
-      en: "Discord system for gaming communities — Kardenum",
+      es: "Dracon: sistema de Discord para comunidades — Kardenum",
+      en: "Dracon: Discord system for gaming communities — Kardenum",
     },
     description: {
-      es: "Caso del portafolio: bienvenidas con tarjeta gráfica, tickets de soporte, anuncios y eventos de juego en Discord. Cotiza el de tu comunidad.",
-      en: "Portfolio case: welcome messages with a graphic card, support tickets, announcements and game events on Discord. Get a quote for yours.",
+      es: "Caso del portafolio: el Discord de Dracon, con bienvenidas con tarjeta gráfica, tickets de soporte, anuncios y eventos de juego. Cotiza el tuyo.",
+      en: "Portfolio case: the Dracon Discord, with welcome cards, support tickets, announcements and game events. Get a quote for your community's.",
     },
   },
 };

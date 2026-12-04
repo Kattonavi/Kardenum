@@ -2,13 +2,15 @@ import type { PortfolioCase } from "../types";
 import { piezasRedesCard } from "./cards";
 
 /**
- * Reserved, and shown as earlier work of the team (docs/handoff/ronda-5/contenido/casos.md). Only
- * the four pieces of the package, which carry the watermark of the studio until the clean files arrive.
+ * Public, with its client named: the institution authorized showing the pieces (the founder,
+ * 2026-12-04; spec 014, decision 37). Shown as earlier work of the team, as the package says
+ * (docs/handoff/ronda-5/contenido/casos.md). Only the four pieces of the package, which carry the
+ * watermark of the studio until the clean files arrive.
  */
 export const piezasRedesCase: PortfolioCase = {
   ...piezasRedesCard,
-  visibilidad: "reservado",
-  client: { kind: "reserved" },
+  visibilidad: "publico",
+  client: { kind: "named", name: "Universidad Pontificia Bolivariana" },
   cardText: {
       es: "Piezas para campañas institucionales, trabajo previo del equipo",
       en: "Pieces for institutional campaigns, earlier work by the team",

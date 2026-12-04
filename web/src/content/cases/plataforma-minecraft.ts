@@ -2,13 +2,14 @@ import type { PortfolioCase } from "../types";
 import { plataformaMinecraftCard } from "./cards";
 
 /**
- * Reserved (docs/handoff/ronda-5/contenido/casos.md): what was built, without whose it is. The
- * challenge, the result and the year are pending in site.config.ts, and the page leaves them out.
+ * Public, under the name of its project (the founder's decision, 2026-12-04; spec 014, decision
+ * 37): Dracon may be shown, and the case has no client line. The challenge, the result and the
+ * year are pending in site.config.ts, and the page leaves them out.
  */
 export const plataformaMinecraftCase: PortfolioCase = {
   ...plataformaMinecraftCard,
-  visibilidad: "reservado",
-  client: { kind: "reserved" },
+  visibilidad: "publico",
+  client: { kind: "project" },
   cardText: {
       es: "Tienda, página web y panel para servidores de Minecraft",
       en: "Store, website and panel for Minecraft servers",
@@ -49,12 +50,12 @@ export const plataformaMinecraftCase: PortfolioCase = {
   // Provisional, like every title and description until the keywords are validated.
   meta: {
     title: {
-      es: "Plataforma de tiendas para Minecraft — Kardenum",
-      en: "Store platform for Minecraft servers — Kardenum",
+      es: "Dracon: plataforma de tiendas para Minecraft — Kardenum",
+      en: "Dracon: store platform for Minecraft servers — Kardenum",
     },
     description: {
-      es: "Caso del portafolio: tienda en línea, página web y panel de control para servidores de Minecraft, con entrega automática en el juego.",
-      en: "Portfolio case: online store, website and control panel for Minecraft servers, with automatic delivery of purchases inside the game.",
+      es: "Caso del portafolio: Dracon, tienda en línea, página web y panel de control para servidores de Minecraft, con entrega automática en el juego.",
+      en: "Portfolio case: Dracon, an online store, website and control panel for Minecraft servers, with automatic delivery of purchases in the game.",
     },
   },
 };

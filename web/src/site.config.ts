@@ -218,9 +218,19 @@ export const portfolioPending = {
   "kaelion.serverScreenshot": pendingIn("[Piezas: capturas del servidor en 4:3]", "[Pieces: server screenshots in 4:3]"),
   // The cases of round 5 (docs/handoff/ronda-5/contenido/casos.md): what the founder has not confirmed yet.
   // Their pages leave out what is pending (a challenge, a result, a year); the launch check still counts it.
+  "plataforma-minecraft.year": pendingIn("[Año]", "[Year]"),
+  "plataforma-minecraft.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
+  "plataforma-minecraft.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
   "menu-la-gran-taquiza.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
   "menu-la-gran-taquiza.work": pendingIn("[Qué hicimos: lo que se diseñó, en una lista]", "[What we did: what was designed, as a list]"),
   "menu-la-gran-taquiza.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
+  "sistema-discord.year": pendingIn("[Año]", "[Year]"),
+  "sistema-discord.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
+  "sistema-discord.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
+  "piezas-redes.year": pendingIn("[Año]", "[Year]"),
+  "piezas-redes.challenge": pendingIn("[El reto: qué problema había y para quién]", "[The challenge: what the problem was and for whom]"),
+  "piezas-redes.work": pendingIn("[Qué hicimos: lo que se diseñó, en una lista]", "[What we did: what was designed, as a list]"),
+  "piezas-redes.result": pendingIn("[Resultado del proyecto]", "[Project result]"),
 } as const satisfies Readonly<Record<string, PendingLocalized>>;
 
 export type PortfolioPendingKey = keyof typeof portfolioPending;

@@ -62,7 +62,8 @@ for (const locale of generated ? locales : []) {
       // The year when the case has it; a pending one is left out, with no note in its place.
       if (isPending(item.year)) await expect(card).not.toContainText(portfolioPending[item.year.pending].placeholder[locale]);
       else await expect(card).toContainText(String(item.year));
-      await expect(card).toContainText(`${item.cardText[locale]}. ${clientLabel(item, t)}.`);
+      const client = clientLabel(item, t);
+      await expect(card).toContainText(client === null ? `${item.cardText[locale]}.` : `${item.cardText[locale]}. ${client}.`);
     }
   });
 
@@ -116,8 +117,10 @@ for (const locale of generated ? locales : []) {
       // What is still pending (a year, a challenge, a list, a result) is left out: no heading and no bracketed note.
       const yearReady = !isPending(item.year);
       const facts = page.locator("main dl");
-      await expect(facts.locator("dt")).toHaveText(yearReady ? [t.lines, t.year, t.client] : [t.lines, t.client], { ignoreCase: true });
-      await expect(facts.locator("dd")).toHaveText([lineNames(item.lines, locale), ...(yearReady ? [String(item.year)] : []), clientLabel(item, t)]);
+      // A case that goes by its project alone (the two of Dracon) has no client line.
+      const client = clientLabel(item, t);
+      await expect(facts.locator("dt")).toHaveText([t.lines, ...(yearReady ? [t.year] : []), ...(client === null ? [] : [t.client])], { ignoreCase: true });
+      await expect(facts.locator("dd")).toHaveText([lineNames(item.lines, locale), ...(yearReady ? [String(item.year)] : []), ...(client === null ? [] : [client])]);
 
       const told = [
         ...(isPending(item.challenge) ? [] : [t.challenge]),

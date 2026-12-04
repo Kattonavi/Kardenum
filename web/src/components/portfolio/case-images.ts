@@ -12,6 +12,22 @@ import menuLaGranTaquiza3 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran
 import menuLaGranTaquiza4 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-4.webp";
 import menuLaGranTaquiza5 from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-5.webp";
 import menuLaGranTaquizaPortada from "@/assets/cases/menu-la-gran-taquiza/menu-la-gran-taquiza-portada.webp";
+import piezasRedesConcursoDebate from "@/assets/cases/piezas-redes/piezas-redes-concurso-debate.webp";
+import piezasRedesDiaDelAgua from "@/assets/cases/piezas-redes/piezas-redes-dia-del-agua.webp";
+import piezasRedesFeriaPensiones from "@/assets/cases/piezas-redes/piezas-redes-feria-pensiones.webp";
+import piezasRedesPortada from "@/assets/cases/piezas-redes/piezas-redes-portada.webp";
+import piezasRedesVacunacion from "@/assets/cases/piezas-redes/piezas-redes-vacunacion.webp";
+import plataformaMinecraftEditorWeb from "@/assets/cases/plataforma-minecraft/plataforma-minecraft-editor-web.webp";
+import plataformaMinecraftPanelInicio from "@/assets/cases/plataforma-minecraft/plataforma-minecraft-panel-inicio.webp";
+import plataformaMinecraftPortada from "@/assets/cases/plataforma-minecraft/plataforma-minecraft-portada.webp";
+import plataformaMinecraftProductos from "@/assets/cases/plataforma-minecraft/plataforma-minecraft-productos.webp";
+import plataformaMinecraftTiendaCatalogo from "@/assets/cases/plataforma-minecraft/plataforma-minecraft-tienda-catalogo.webp";
+import plataformaMinecraftWebServidor from "@/assets/cases/plataforma-minecraft/plataforma-minecraft-web-servidor.webp";
+import sistemaDiscordAnuncios from "@/assets/cases/sistema-discord/sistema-discord-anuncios.webp";
+import sistemaDiscordBienvenida from "@/assets/cases/sistema-discord/sistema-discord-bienvenida.webp";
+import sistemaDiscordCalendario from "@/assets/cases/sistema-discord/sistema-discord-calendario.webp";
+import sistemaDiscordPortada from "@/assets/cases/sistema-discord/sistema-discord-portada.webp";
+import sistemaDiscordTickets from "@/assets/cases/sistema-discord/sistema-discord-tickets.webp";
 import sistemaExcelAuditoria from "@/assets/cases/sistema-excel/sistema-excel-auditoria.webp";
 import sistemaExcelCierreDeMes from "@/assets/cases/sistema-excel/sistema-excel-cierre-de-mes.webp";
 import sistemaExcelCierreDiario from "@/assets/cases/sistema-excel/sistema-excel-cierre-diario.webp";
@@ -46,6 +62,22 @@ export const caseImages: Readonly<Record<string, StaticImageData>> = {
   "menu-la-gran-taquiza-4": menuLaGranTaquiza4,
   "menu-la-gran-taquiza-5": menuLaGranTaquiza5,
   "menu-la-gran-taquiza-portada": menuLaGranTaquizaPortada,
+  "piezas-redes-concurso-debate": piezasRedesConcursoDebate,
+  "piezas-redes-dia-del-agua": piezasRedesDiaDelAgua,
+  "piezas-redes-feria-pensiones": piezasRedesFeriaPensiones,
+  "piezas-redes-portada": piezasRedesPortada,
+  "piezas-redes-vacunacion": piezasRedesVacunacion,
+  "plataforma-minecraft-editor-web": plataformaMinecraftEditorWeb,
+  "plataforma-minecraft-panel-inicio": plataformaMinecraftPanelInicio,
+  "plataforma-minecraft-portada": plataformaMinecraftPortada,
+  "plataforma-minecraft-productos": plataformaMinecraftProductos,
+  "plataforma-minecraft-tienda-catalogo": plataformaMinecraftTiendaCatalogo,
+  "plataforma-minecraft-web-servidor": plataformaMinecraftWebServidor,
+  "sistema-discord-anuncios": sistemaDiscordAnuncios,
+  "sistema-discord-bienvenida": sistemaDiscordBienvenida,
+  "sistema-discord-calendario": sistemaDiscordCalendario,
+  "sistema-discord-portada": sistemaDiscordPortada,
+  "sistema-discord-tickets": sistemaDiscordTickets,
   "sistema-excel-auditoria": sistemaExcelAuditoria,
   "sistema-excel-cierre-de-mes": sistemaExcelCierreDeMes,
   "sistema-excel-cierre-diario": sistemaExcelCierreDiario,

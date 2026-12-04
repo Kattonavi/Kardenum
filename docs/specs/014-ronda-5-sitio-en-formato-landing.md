@@ -304,6 +304,18 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     esperan a que exista. `verify-deploy.yml` ya se lo pasa a los dos pasos de `pnpm smoke`. Los tres que esperan
     están completos y probados en la rama local `feat/reserved-cases` (seis tarjetas: build, humo y navegador), y
     sus fuentes siguen en `docs/handoff/ronda-5/casos-reservados/`. RF-60 y RF-64: tres casos de seis.
+    **Cierre (segunda respuesta del fundador, 2026-12-04):** (d) las piezas para redes son públicas con el cliente
+    nombrado "Universidad Pontificia Bolivariana". (e) "Dracon" es el nombre del proyecto y se puede mostrar: los
+    dos casos van como públicos, "Plataforma de tiendas de Dracon" y "Sistema de Discord de Dracon", con las
+    capturas como están. No se nombra a ningún cliente y no hay nombre que proteger, así que no van como
+    reservados ni necesitan `CONFIDENTIAL_TERMS`. (f) El fundador pidió esos dos casos "sin fila de cliente (o
+    como Proyecto propio si el modelo exige una)". Se eligió lo primero y el modelo ganó un tipo de cliente,
+    `{ kind: "project" }`: el caso va por el nombre de su proyecto y sus páginas no llevan línea de cliente. No
+    se rotulan "Proyecto propio" porque se hicieron para alguien, y la página no dice lo contrario. (g) Las
+    direcciones de esos dos casos se quedan como estaban (`/portafolio/plataforma-minecraft`,
+    `/portafolio/sistema-discord`): dicen qué es el trabajo. (h) El portafolio queda sin casos reservados; la
+    guarda de nombres y el paso del secreto en `verify-deploy.yml` se conservan para el primero que llegue.
+    **Decisión cerrada: los seis casos del brief están publicados.** RF-60 y RF-64, cumplidos.
 38. **Decisiones de la rebanada 7.** (a) El nombre de un caso va en los dos idiomas (`name` pasa a ser un par): un
     nombre que describe el trabajo se traduce; los nombres propios se repiten. (b) La tarjeta de un caso tiene su
     tipo (`CaseCard`) y las del inicio viven en `cases/cards.ts`: el inicio se dibuja en el navegador y con su

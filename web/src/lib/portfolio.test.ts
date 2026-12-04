@@ -71,6 +71,10 @@ test("RF-4: a reserved case has nowhere to put the client's name, and shows the 
   assert.ok(named);
   assert.equal(clientLabel(shown("publico", ["diseno"]), texts), "Cliente publico");
   assert.equal(clientLabel(portfolioCases.find((item) => item.id === "kardenum") as ShownCase, texts), "Proyecto propio");
+  // A case that goes by its project alone has no client line: not a name, not "own", not "reserved".
+  const byProject: ShownCase = { ...shown("proyecto", ["discord"]), visibilidad: "publico", client: { kind: "project" } };
+  assert.equal(clientLabel(byProject, texts), null);
+  assert.deepEqual(portfolioCases.filter((item) => item.visibilidad !== "privado" && item.client.kind === "project").map((item) => item.id), ["plataforma-minecraft", "sistema-discord"]);
 });
 
 test("RF-5: a private case is never published: no case, no entry, no address, no sitemap URL", () => {
@@ -124,7 +128,7 @@ test("RF-7: pending data of the published cases blocks the launch only with the 
 // Spec 014, RF-60 and RF-64: the cards of "Trabajo reciente" are the heads of published cases.
 test("every card of the recent work is a published case with a picture, and a reserved one never names its client", () => {
   // The order of the package (docs/handoff/ronda-5/contenido/casos.md).
-  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel", "menu-la-gran-taquiza"]);
+  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel", "plataforma-minecraft", "menu-la-gran-taquiza", "sistema-discord", "piezas-redes"]);
   for (const card of recentWork) {
     const item = visibleCases().find((candidate) => candidate.id === card.id);
     assert.ok(item, `${card.id} is a published case`);

@@ -175,7 +175,14 @@ export type CaseVisibility = "publico" | "reservado" | "privado";
 export type CaseClient =
   | { readonly kind: "named"; readonly name: string }
   | { readonly kind: "reserved" }
-  | { readonly kind: "own" };
+  | { readonly kind: "own" }
+  /**
+   * The case goes by the name of its project and says nothing about who it was made for: its
+   * pages have no client line (the founder's decision for the two cases of Dracon, 2026-12-04;
+   * spec 014, decision 37). Not "own": the studio made it for someone, and the page does not
+   * say otherwise.
+   */
+  | { readonly kind: "project" };
 
 /**
  * A value of a case that does not exist yet. Its bracketed note lives in site.config.ts
@@ -254,7 +261,7 @@ type CaseContent = CaseCard & {
 
 /**
  * A case of the portfolio, by what can be shown of it (plan-sitio-web.md §5):
- * - publico: the work and the client's name, or "Proyecto propio";
+ * - publico: the work and the client's name, "Proyecto propio", or the project alone, with no client line;
  * - reservado: the work without the name: the type has no field where a name could go;
  * - privado: only what the studio needs to count it. No content fits in it, and it is never generated.
  */

@@ -61,10 +61,12 @@ export default async function Page({ params }: EntryPageProps) {
   const next = nextCase(item);
   // A case shows what it has (round 5 brief): a year, a challenge, a list or a result that is still
   // pending is left out, not filled in. Pending pictures keep their box: the page is built around them.
+  const client = clientLabel(item, { ownProject: t("ownProject"), reservedClient: t("reservedClient") });
   const facts = [
     { term: t("lines"), value: lineNames(item.lines, locale) },
     ...(year.status === "ready" ? [{ term: t("year"), value: String(year.value) }] : []),
-    { term: t("client"), value: clientLabel(item, { ownProject: t("ownProject"), reservedClient: t("reservedClient") }) },
+    // A case that goes by its project alone has no client line.
+    ...(client === null ? [] : [{ term: t("client"), value: client }]),
   ];
   const told = challenge.status === "ready" || result.status === "ready";
 

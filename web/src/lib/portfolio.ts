@@ -72,9 +72,14 @@ export function findCase(locale: AppLocale, slug: string, cases: readonly Portfo
   return visibleCases(cases).find((item) => item.slug[locale] === slug);
 }
 
-/** Who the work was for, as the card and the case page say it (RF-4). A reserved case has no name to show. */
-export function clientLabel(item: ShownCase, texts: { readonly ownProject: string; readonly reservedClient: string }): string {
+/**
+ * Who the work was for, as the card and the case page say it (RF-4). A reserved case has no name
+ * to show; a case that goes by its project alone has no client line at all (null).
+ */
+export function clientLabel(item: ShownCase, texts: { readonly ownProject: string; readonly reservedClient: string }): string | null {
   switch (item.client.kind) {
+    case "project":
+      return null;
     case "named":
       return item.client.name;
     case "own":

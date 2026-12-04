@@ -3,6 +3,9 @@ import { almarioCase } from "./almario";
 import { kaelionCase } from "./kaelion";
 import { kardenumCase } from "./kardenum";
 import { menuLaGranTaquizaCase } from "./menu-la-gran-taquiza";
+import { piezasRedesCase } from "./piezas-redes";
+import { plataformaMinecraftCase } from "./plataforma-minecraft";
+import { sistemaDiscordCase } from "./sistema-discord";
 import { sistemaExcelCase } from "./sistema-excel";
 
 /**
@@ -14,7 +17,10 @@ import { sistemaExcelCase } from "./sistema-excel";
 export const portfolioCases: readonly PortfolioCase[] = [
   almarioCase,
   sistemaExcelCase,
+  plataformaMinecraftCase,
   menuLaGranTaquizaCase,
+  sistemaDiscordCase,
+  piezasRedesCase,
   kardenumCase,
   kaelionCase,
 ];
