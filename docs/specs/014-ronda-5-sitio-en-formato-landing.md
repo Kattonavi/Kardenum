@@ -314,6 +314,14 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     filas sobre Tinta, con la escena enmarcada a la izquierda (36 % de la fila en escritorio, encima en celular);
     las fichas son las del inicio, para que el visitante vea los mismos servicios en los dos sitios. (c) La frase
     de cada fila es la corta de la línea, la de todo el sitio, no la del inicio.
+40. **Decisiones de la rebanada 10, tras las revisiones del lote.** (a) En el inicio, el botón de una línea de
+    comunidad ("Cotizar por Discord") lleva a donde lleva la página de su línea: a Discord cuando exista la
+    invitación y, hasta entonces, a los canales del cierre de la misma página; antes llevaba al cotizador de
+    WhatsApp, que no es lo que el botón dice. RF-52 queda así para Minecraft y Discord; las otras cuatro líneas
+    siguen yendo al cotizador con su línea elegida. (b) "Cómo trabajamos" en celular es una línea de tiempo
+    vertical, como en la maqueta de 390 px (el cuadro y la línea a la izquierda, el texto al lado), y de 1024 px en
+    adelante las cuatro columnas con el cuadro y la línea encima. (c) La guarda de términos confidenciales de la
+    prueba de humo lee también las hojas de estilo, donde viven las palabras de las escenas.
 
 ## Fuera de alcance
 

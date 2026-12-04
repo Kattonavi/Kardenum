@@ -19,8 +19,10 @@ Detalle de cada rebanada: `docs/revisiones/ronda-5-bitacora.md`. Especificación
    `docs/handoff/ronda-5/casos-reservados/LEEME.md` (pendiente 91).
 2. **El repositorio es público y nombra al restaurante del caso reservado.** `gh repo view` dice
    `"visibility":"PUBLIC"`; `docs/PROYECTO.md` decía "privado". El nombre está en `contenido/casos.md`, en las dos
-   maquetas y en la historia de git desde la rebanada 1 (el paquete tal como lo dejaste). El sitio no lo sirve. Ya
-   lo quité del guion que agregué yo, pasé `piezas/` a `.gitignore` y corregí `PROYECTO.md`. Quitarlo de verdad es
+   maquetas y en la historia de git desde la rebanada 1 (el paquete tal como lo dejaste), y también lo puse yo: el
+   guion de portadas que agregué en la rebanada 7 lo llevaba en el nombre de una carpeta, de `2fa7d1c` a
+   `8d42368`, así que está en la historia pública por un commit mío. El sitio no lo sirve. Ya lo quité de ese
+   guion, pasé `piezas/` a `.gitignore` y corregí `PROYECTO.md`. Quitarlo de verdad es
    volver privado el repositorio o reescribir la historia: no hago ninguna de las dos sin ti (pendiente 97).
 3. **Almario salió publicado por la autoridad del brief y de tu orden de ejecutarlo.** Te pregunté al empezar si lo
    publicaba y no hubo respuesta; no tomé el silencio como permiso, tomé el brief, que lo pide como primer caso.
@@ -63,8 +65,9 @@ tocaron: el sitio sigue cerrado a buscadores.
   `/portafolio` 0,99 · 1,00 · 1,00; `/preguntas-frecuentes` 1,00 · 1,00 · 1,00. Con "Trabajo reciente" recién
   publicado (rebanada 7) el inicio dio 0,98. SEO no se mide con el sitio cerrado: su `noindex` lo reprueba.
 - **Documento del inicio:** 13.230 de 13.560 bytes en gzip (12.993 en inglés) en el clon; 13.270 en producción.
-- **Pruebas:** 177 unitarias; humo 1501 comprobaciones; navegador 1347 pasan y 73 se saltan (las de las guías y
-  las que solo aplican con un flag apagado), a 1280 y 390 px, con axe.
+- **Pruebas:** 177 unitarias; humo 1501 comprobaciones; navegador 1347 pasan y 73 se saltan, a 1280 y 390 px, con
+  axe. Las que se saltan declaran su motivo: son de un solo ancho (solo celular o solo escritorio), de las guías,
+  que siguen apagadas, o del otro estado de un flag. No conté cuántas hay de cada motivo.
 - **Términos confidenciales:** con los tres nombres que se ven en el paquete, `none of the 3 confidential terms is
   served (288 responses searched)`, ya buscando también en guiones y hojas de estilo.
 - **Revisiones del lote (cinco, en paralelo):** 0 Críticos y 1 Alto, aplicado. Código: apto con reservas. Seguridad,
@@ -91,7 +94,7 @@ escenas, la 404 ni los menús.
 
 ## Decisiones propias que conviene que conozcas
 
-Las 39 están en la spec. Las que cambian algo de fondo:
+Las 40 están en la spec. Las que cambian algo de fondo:
 
 - **34 · El cuerpo del inicio es un componente de cliente.** Next escribe cada componente de servidor dos veces en
   el documento; así el inicio nuevo pesaba 17.891 bytes contra el tope de 13.560, y de esta forma 12.705. Sin
@@ -108,6 +111,8 @@ Las 39 están en la spec. Las que cambian algo de fondo:
 - **36f · El pie ya no lista las líneas**; conserva los avisos de marca en sus páginas.
 - **19 · En inglés, "month-end closing"** donde el brief decía "monthly closing": la regla de textos del sitio no
   admite "monthly".
+- **40 · En el inicio, "Cotizar por Discord" lleva a Discord** (o a los canales del cierre mientras no haya
+  invitación), como en la página de su línea, y no al cotizador de WhatsApp. Salió de la revisión de código.
 
 Dos cosas que salieron mal y cómo quedaron: la rebanada 3 falló su `verify-deploy` porque la puerta local no
 compilaba con la misma dirección que Railway (corregido: la puerta compila igual); y una prueba intermitente
@@ -125,11 +130,18 @@ En `docs/BACKLOG.md`, pendientes 87 a 99. Los que pesan:
 - **93 (Alto) · Video y Discord sin caso.** Con el portafolio encendido el sitio no abre sin una pieza por línea.
 - **92 (Medio) · Margen del documento del inicio:** quedan 330 bytes y cada tarjeta nueva suma unos 150. Antes de
   publicar los cuatro casos hay que recortar la cabecera y el pie (unos 2.100 bytes de datos repetidos).
-- **87 (Medio) · Margen de la hoja de todas las páginas:** 13.033 bytes; quedan unos 600 hasta la primera ráfaga.
+- **87 (Medio) · Margen de la hoja de todas las páginas:** 13.116 bytes; quedan unos 500 hasta la primera ráfaga.
 - **95 (Medio) · Diferencias de pocos píxeles con las maquetas** y el proceso y las listas de las páginas de línea,
   que siguen con el lenguaje anterior.
 - **94 · Kardenum y Kaelion sin imagen;** 96 · texto del botón de cada línea; 90 · excepción en `CLAUDE.md`;
   88, 89, 98 y 99 · menores.
+
+## Punto de restauración
+
+Antes de empezar la ronda quedó el punto `20261203-120506-kardenum-ronda-5-rediseno-landing-en-die`. Desde
+`C:\Workspace`, tú decides: `py -3 scripts/punto-restauracion.py aceptar 20261203-120506-kardenum-ronda-5-rediseno-landing-en-die`
+si la ronda se queda, o `… restaurar <el mismo id>` para volver atrás en este equipo. Restaurar no deshace lo
+externo: los catorce commits ya están en `main` de GitHub y desplegados en Railway.
 
 ## Páginas para revisar a ojo
 
