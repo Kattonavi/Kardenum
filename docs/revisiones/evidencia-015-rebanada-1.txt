@@ -28,3 +28,9 @@ Rama feat/cases-as-data en 4997517.
 
 6. Navegador, suite completa con axe, a 1280 y 390 px, contra el build en local
    1527 passed, 73 skipped, 0 failed (3.7 min).
+
+7. En produccion (commit dd302eb, push 2026-12-04 18:00:26 UTC)
+   Despliegue de Railway: en curso 18:00:46, correcto 18:01:59.
+   verify-deploy, revision corta (corrida 47393362714): success, 18:02:01 a 18:07:34.
+   Ningun issue abierto por la verificacion. /portafolio/almario responde 200.
+   De push a verificado: unos 7 minutos.

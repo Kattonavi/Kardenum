@@ -1,6 +1,6 @@
 # 015 · Contenido publicado como datos y pieza de video
 
-**Estado:** aprobada por el fundador el 2026-12-04, con las decisiones de la sección "Decisiones del fundador". Rebanada 1 (casos como datos) construida y verificada en local el 2026-12-04: `docs/revisiones/evidencia-015-rebanada-1.txt`. **Fuente:** encargo del fundador del 4 de
+**Estado:** aprobada por el fundador el 2026-12-04, con las decisiones de la sección "Decisiones del fundador". Rebanada 1 (casos como datos) en producción y verificada el 2026-12-04 (`dd302eb`, `verify-deploy` en verde): `docs/revisiones/evidencia-015-rebanada-1.txt`. **Fuente:** encargo del fundador del 4 de
 diciembre de 2026 (ronda 6) y el código del sitio a esa fecha (`a76e018`, nueve casos publicados).
 **Modifica** de la spec 005: dónde viven los casos (de archivos de código a datos), cómo se llevan los datos que un
 caso no tiene (RF-7 de la 005, ver la decisión 6) y la lista de tipos de pieza (gana el video).
