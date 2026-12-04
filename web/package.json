@@ -3,15 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "lint": "eslint --max-warnings=0",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --import ./scripts/test-register.mjs --test \"src/**/*.test.ts\"",
-    "test:e2e": "playwright test",
-    "test:e2e:short": "playwright test e2e/home.spec.ts e2e/navigation.spec.ts e2e/contact.spec.ts e2e/faq.spec.ts e2e/fonts.spec.ts e2e/language.spec.ts e2e/layout.spec.ts e2e/security.spec.ts",
-    "build": "eslint --max-warnings=0 && next typegen && tsc --noEmit && node --import ./scripts/test-register.mjs --test \"src/**/*.test.ts\" && next build && node scripts/copy-standalone-assets.mjs",
+    "dev": "node scripts/build-content.mjs && next dev",
+    "lint": "node scripts/build-content.mjs && eslint --max-warnings=0",
+    "typecheck": "node scripts/build-content.mjs && next typegen && tsc --noEmit",
+    "test": "node scripts/build-content.mjs && node --import ./scripts/test-register.mjs --test \"src/**/*.test.ts\"",
+    "test:e2e": "node scripts/build-content.mjs && playwright test",
+    "test:e2e:short": "node scripts/build-content.mjs && playwright test e2e/home.spec.ts e2e/navigation.spec.ts e2e/contact.spec.ts e2e/faq.spec.ts e2e/fonts.spec.ts e2e/language.spec.ts e2e/layout.spec.ts e2e/security.spec.ts",
+    "build": "node scripts/build-content.mjs && eslint --max-warnings=0 && next typegen && tsc --noEmit && node --import ./scripts/test-register.mjs --test \"src/**/*.test.ts\" && next build && node scripts/copy-standalone-assets.mjs",
     "start": "node scripts/start.mjs",
-    "smoke": "node --import ./scripts/test-register.mjs scripts/smoke.mjs"
+    "smoke": "node scripts/build-content.mjs && node --import ./scripts/test-register.mjs scripts/smoke.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
@@ -31,6 +31,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "ajv": "8.20.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "eslint-plugin-jsx-a11y": "6.10.2",
