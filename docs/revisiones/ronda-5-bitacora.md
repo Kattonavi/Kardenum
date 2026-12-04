@@ -364,3 +364,12 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   como hasta hoy.
 - **Puerta de clon limpio de `34e730d` (el menú, los recortes y el workflow): en verde** (177 unitarias; el
   inicio, 12.768 de 13.560 con tres tarjetas; humo 1545; navegador 1383 passed, 73 skipped).
+- **Push de `34e730d` y `fcaa843`; `verify-deploy` corto en verde** (corrida 47343086087). En producción: el
+  inicio, 12.773 bytes; `/portafolio/menu-la-gran-taquiza` y `/en/work/la-gran-taquiza-menu`, 200; una dirección
+  desconocida, 404 con la página propia.
+- **Lighthouse sobre Railway, desde este equipo, con tres tarjetas en el inicio:** inicio 0,93 · 0,98 · 1,00
+  (mediana 0,98; LCP 1,40 s; CLS 0; TBT 38 ms), `/servicios/minecraft` 0,99, `/preguntas-frecuentes` 0,99;
+  accesibilidad y buenas prácticas 1,00 en las tres.
+- **Sin hacer, a propósito:** la plataforma de Minecraft, el sistema de Discord y las piezas para redes siguen
+  fuera del sitio hasta tener el secreto y el nombre de la institución (pendiente 91). La prueba de humo con la
+  lista real de nombres no se ha corrido: la lista no ha llegado.

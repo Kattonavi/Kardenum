@@ -14,7 +14,9 @@ Abriste el sitio y encontraste dos casos de seis; después respondiste lo pendie
 sección manda sobre los puntos 1, 2, 4 y 5 de la lista de abajo, que quedan como historia.
 
 - **Publicado: el menú de La Gran Taquiza**, público y con su cliente nombrado, como tercera tarjeta de "Trabajo
-  reciente". Van tres casos de seis.
+  reciente". Van tres casos de seis. Commit `34e730d`; puerta de clon limpio en verde (177 unitarias, humo 1545,
+  navegador 1383 passed); `verify-deploy` en verde (corrida 47343086087). Lighthouse del inicio sobre Railway,
+  desde este equipo: 0,98 de mediana (LCP 1,40 s).
 - **El inicio ya tiene sitio para las seis tarjetas.** Con seis pesaba 14.124 bytes de 13.560. Quité lo que viajaba
   en todas las páginas sin que nadie lo viera (decisión 41 de la spec): 13.382 con seis, sin recortar contenido.
 - **Faltan tres casos, y cada uno espera un dato tuyo. Están completos y probados en la rama local
