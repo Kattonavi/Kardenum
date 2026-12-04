@@ -30,6 +30,10 @@ abajo cuenta cómo se llegó a los seis.
   - "Qué hicimos" quedó pendiente junto con año, reto y resultado: nadie lo ha escrito y no lo inventé.
   - En el índice del portafolio, el texto de cada pieza conserva "trabajo previo del equipo", que es el rótulo que
     el paquete les daba. Si ya no aplica, quitarlo son cuatro líneas.
+  - El índice del portafolio también muestra la etiqueta "Diseño · Pieza para redes"; antes solo decía la línea.
+  - Las pruebas que usaban Kardenum y Kaelion no se borraron: ahora usan la plataforma de tiendas y el menú,
+    porque lo que comprueban sigue existiendo. Queda una dirección de ejemplo con "kardenum" en una prueba de
+    texto (`comparable-path.test.ts`); no afecta nada y se cambia con el próximo cambio del sitio.
 - **Para que lo mires:** en un caso de una sola pieza, la imagen principal y la pieza de abajo muestran el mismo
   arte (por ejemplo `/portafolio/dia-mundial-del-agua`). No rediseñé la página; si lo ves repetido, se resuelve
   dejando solo la imagen principal o solo la pieza.
