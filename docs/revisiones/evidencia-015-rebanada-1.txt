@@ -1,0 +1,30 @@
+Spec 015, rebanada 1: casos como datos, sin cambios visibles (RF-11)
+Fecha: 2026-12-04. Todo medido en local; ninguna corrida de GitHub Actions.
+
+Linea base: build de main antes del cambio (codigo de 81ec98d): 177 pruebas unitarias, exit 0.
+Rama feat/cases-as-data en 4997517.
+
+1. pnpm build (desde web/)
+   tests 186 / pass 186 / fail 0, exit 0.
+   Tabla de rutas: identica a la de la linea base (diff de 0 lineas). Unica linea con "f": Proxy (Middleware).
+
+2. Comparacion de builds (salida prerenderizada de cada ruta y archivos de imagen)
+   Se comparan .html, .rsc, .body y .meta de .next/server/app y todo .next/static/media, despues de
+   reemplazar por un marcador el id de build, los nombres con huella de scripts y estilos y los ids de
+   modulos de cliente.
+   Served files: 529 old, 529 new, 529 compared. Media: 48 old, 48 new.
+   RESULT: 0 differences
+   La herramienta se probo antes contra si misma: 0 diferencias con el mismo build, y detecta una palabra
+   cambiada en un HTML y una imagen que falta (2 diferencias).
+
+3. Clon limpio de la rama (pnpm install --frozen-lockfile + pnpm build, en otra carpeta)
+   tests 186 / pass 186 / fail 0, exit 0. Misma comparacion: RESULT: 0 differences.
+
+4. Lo que viaja con el codigo del inicio (RF-6)
+   Archivos de .next/static/chunks con texto de un caso que no esta en el inicio: 0.
+
+5. Prueba de humo contra el build en local (pnpm start + pnpm smoke --expect=noindex)
+   OK: all 1725 checks passed (noindex).
+
+6. Navegador, suite completa con axe, a 1280 y 390 px, contra el build en local
+   1527 passed, 73 skipped, 0 failed (3.7 min).
