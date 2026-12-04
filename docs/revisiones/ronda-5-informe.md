@@ -2,43 +2,39 @@
 
 **Encargo:** `docs/handoff/ronda-5/BRIEF-RONDA-5.md`, rebanada por rebanada, cada una con build en verde, push a
 `main` y `verify-deploy` en verde antes de empezar la siguiente. **Fecha:** 2026-12-03.
-**Resultado:** las diez rebanadas están en producción (`main` = `8d42368`), con una salvedad grande: de los seis casos
-del brief se publicaron dos.
+**Resultado:** las diez rebanadas están en producción. De los seis casos del brief se publicaron dos el 2026-12-03
+y los otros cuatro el 2026-12-04 (`main` = `bf4fb5d`): ver la actualización de abajo.
 
 Detalle de cada rebanada: `docs/revisiones/ronda-5-bitacora.md`. Especificación y decisiones:
 `docs/specs/014-ronda-5-sitio-en-formato-landing.md`. Revisiones del lote: `docs/revisiones/ronda-5-revisiones.md`.
 
-## Actualización del 2026-12-04: los casos que faltaban
+## Actualización del 2026-12-04: los seis casos están publicados
 
-Abriste el sitio y encontraste dos casos de seis; después respondiste lo pendiente de los cuatro reservados. Esta
+Abriste el sitio y encontraste dos casos de seis; ese mismo día respondiste lo que faltaba y quedaron los seis. Esta
 sección manda sobre los puntos 1, 2, 4 y 5 de la lista de abajo, que quedan como historia.
 
-- **Publicado: el menú de La Gran Taquiza**, público y con su cliente nombrado, como tercera tarjeta de "Trabajo
-  reciente". Van tres casos de seis. Commit `34e730d`; puerta de clon limpio en verde (177 unitarias, humo 1545,
-  navegador 1383 passed); `verify-deploy` en verde (corrida 47343086087). Lighthouse del inicio sobre Railway,
-  desde este equipo: 0,98 de mediana (LCP 1,40 s).
-- **El inicio ya tiene sitio para las seis tarjetas.** Con seis pesaba 14.124 bytes de 13.560. Quité lo que viajaba
-  en todas las páginas sin que nadie lo viera (decisión 41 de la spec): 13.382 con seis, sin recortar contenido.
-- **Faltan tres casos, y cada uno espera un dato tuyo. Están completos y probados en la rama local
-  `feat/reserved-cases`; con el dato, publicarlos es un commit.**
-  1. **Plataforma de Minecraft y sistema de Discord:** el secreto `CONFIDENTIAL_TERMS` no existe. Tu mensaje decía
-     que ya estaba creado; GitHub responde que el repositorio tiene 0 secretos. Se crea en GitHub → Settings →
-     Secrets and variables → Actions → New repository secret, con los nombres separados por comas (el dueño y el
-     nombre del servidor que se ve en las capturas de la plataforma). El workflow ya lo lee. Si prefieres, me
-     pasas los nombres y lo creo yo.
-  2. **Piezas para redes:** el nombre de la institución llegó como plantilla sin llenar
-     (`[NOMBRE DE LA UNIVERSIDAD COMO DEBE APARECER]`). No lo invento.
-  3. **El nombre de servidor que se ve en las capturas de la plataforma.** Aparece en letra grande, con su
-     dirección, en la página web y el panel de las capturas, y en la portada de la tarjeta. La guarda de nombres
-     busca texto, no imágenes. Si ese servidor es el cliente reservado, hay que cambiar esas capturas o tapar el
-     nombre antes de publicar; si es de demostración, sale como está.
-- **Probado con los seis:** build, prueba de humo completa con una lista de nombres y el inicio en 13.403 de 13.560
-  bytes. Lighthouse local del inicio con seis tarjetas, 0,95 a 0,96, igual que con tres en la misma máquina.
-- **El menú salió con el nombre del restaurante por tu mensaje del 2026-12-04.** Ese mensaje traía dos espacios sin
-  llenar y daba por creado un secreto que no existe; si la línea del menú tampoco era definitiva, devolverlo a
-  "Menú para restaurante" es un cambio pequeño.
+- **Los seis casos del brief están en producción**, en el orden del brief: Almario, sistema de Excel, plataforma de
+  tiendas de Dracon, menú de La Gran Taquiza, sistema de Discord de Dracon y piezas para redes. Decisión 37 y
+  pendiente 91, cerrados. Commit `bf4fb5d`; puerta de clon limpio en verde (177 unitarias, humo 1679, navegador 1491 passed); `verify-deploy` en verde
+  (corrida 47356806050). Lighthouse sobre Railway con las seis tarjetas, desde este equipo: inicio 0,98 de mediana (corridas 0,92 · 0,98 · 0,99; LCP 2,35 s), `/servicios/minecraft` 0,99 y `/preguntas-frecuentes` 0,99; accesibilidad y buenas prácticas, 1,00.
+- **Cómo quedó cada uno, según tus respuestas:** el menú y las piezas para redes, públicos con su cliente nombrado
+  (La Gran Taquiza; Universidad Pontificia Bolivariana). Los dos de Dracon, públicos por el nombre del proyecto, con
+  las capturas como están.
+- **Una decisión mía dentro de la tuya:** pediste los casos de Dracon "sin fila de cliente (o como Proyecto propio
+  si el modelo exige una)". Los dejé sin fila de cliente y le agregué al modelo ese tipo de caso. No los rotulé
+  "Proyecto propio" porque se hicieron para alguien, y la página del portafolio dice "Cada proyecto aparece aquí con
+  permiso del cliente". Las direcciones de esos dos casos no cambiaron (`/portafolio/plataforma-minecraft`,
+  `/portafolio/sistema-discord`); si las quieres con "dracon", es un cambio pequeño.
+- **No hizo falta el secreto `CONFIDENTIAL_TERMS`:** no quedó ningún caso reservado. El nombre para crearlo llegó
+  dos veces como plantilla sin llenar y no creé un secreto con ese texto. La guarda y el paso del secreto en el
+  workflow siguen ahí para el primer caso reservado que llegue.
+- **El inicio tiene sitio para las seis tarjetas.** Con seis pesaba 14.124 bytes de 13.560. Quité lo que viajaba en
+  todas las páginas sin que nadie lo viera (decisión 41 de la spec): 13.394 con las seis, sin recortar contenido.
+  Quedan 166 bytes; una séptima tarjeta vuelve a necesitar sitio (pendiente 92).
+- **Sigue faltando de tu lado:** piezas de Video, la única línea sin caso (pendiente 93; frena el lanzamiento); los
+  archivos sin marca de agua del menú y de las piezas para redes; y el año, el reto y el resultado de los casos
+  nuevos, que hoy sus páginas omiten.
 - **El punto 2 de abajo (el repositorio público nombra al restaurante) ya no es un problema:** el menú es público.
-  Queda la regla de no escribir en el repositorio ningún nombre de un caso reservado.
 
 ## Lo que necesita tu decisión
 

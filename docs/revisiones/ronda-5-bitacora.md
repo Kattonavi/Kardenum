@@ -406,3 +406,11 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - La carpeta `docs/handoff/ronda-5/casos-reservados/` se retira: lo que guardaba ya está en el sitio.
 - **Puerta de clon limpio de `bf4fb5d`: en verde** (177 unitarias; el inicio, 13.391 de 13.560 con seis tarjetas;
   humo 1679; navegador 1491 passed, 73 skipped).
+- **Push de `bf4fb5d` y `a4b7362`; `verify-deploy` corto en verde** (corrida 47356806050). En producción: el
+  inicio, 13.400 bytes; las páginas de los tres casos nuevos, 200 en los dos idiomas; la de las piezas nombra a la
+  universidad y la de la plataforma no lleva línea de cliente.
+- **Lighthouse sobre Railway con las seis tarjetas, desde este equipo:** inicio 0,92 · 0,98 · 0,99 (mediana 0,98;
+  LCP 2,35 s; CLS 0; TBT 41 ms), `/servicios/minecraft` 0,99, `/preguntas-frecuentes` 0,99; accesibilidad y buenas
+  prácticas 1,00 en las tres.
+- **Sin hacer:** el `verify-deploy` completo sigue sin lanzarse (cuesta minutos de Actions; obligatorio antes del
+  lanzamiento). La decisión 37 y el pendiente 91 quedan cerrados.
