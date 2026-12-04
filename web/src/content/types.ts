@@ -177,8 +177,7 @@ export type CaseClient =
   | { readonly kind: "own" }
   /**
    * The case goes by the name of its project and says nothing about who it was made for: its
-   * pages have no client line (the founder's decision for the two cases of Dracon, 2026-12-04;
-   * spec 014, decision 37). Not "own": the studio made it for someone, and the page does not
+   * pages have no client line (the founder's decision, 2026-12-04; spec 014, decision 37). Not "own": the studio made it for someone, and the page does not
    * say otherwise.
    */
   | { readonly kind: "project" };
@@ -216,7 +215,7 @@ export type CaseCard = {
   /** Internal id: the name of its data file (src/content/published/cases/<id>.json) and of the folder of its pictures. */
   readonly id: string;
   readonly slug: Localized<string>;
-  /** A proper name is the same in both languages ("Almario"); a name that describes the work is translated. */
+  /** A proper name is the same in both languages; a name that describes the work is translated. */
   readonly name: Localized<string>;
   /** The sentence under the name, on the card and on the case page. */
   readonly summary: Localized<string>;
