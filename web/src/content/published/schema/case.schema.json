@@ -31,7 +31,9 @@
     },
     "cardText": {
       "description": "What was done, for the card of the portfolio index. When it is missing, the card uses the summary.",
-      "$ref": "#/$defs/localized"
+      "$ref": "#/$defs/localized",
+      "type": "object",
+      "properties": { "es": { "type": "string", "maxLength": 80 }, "en": { "type": "string", "maxLength": 80 } }
     },
     "lines": {
       "description": "The service lines the case belongs to, first the main one.",
@@ -77,6 +79,7 @@
       "description": "What was done, as a list. Left out when it is not known.",
       "type": "array",
       "minItems": 1,
+      "maxItems": 8,
       "items": { "$ref": "#/$defs/localized" }
     },
     "result": {
