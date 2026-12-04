@@ -194,7 +194,7 @@ En `docs/BACKLOG.md`, pendientes 87 a 99. Los que pesan:
 - **87 (Medio) · Margen de la hoja de todas las páginas:** 13.116 bytes; quedan unos 500 hasta la primera ráfaga.
 - **95 (Medio) · Diferencias de pocos píxeles con las maquetas** y el proceso y las listas de las páginas de línea,
   que siguen con el lenguaje anterior.
-- **94 · Kardenum y Kaelion sin imagen;** 96 · texto del botón de cada línea; 90 · excepción en `CLAUDE.md`;
+- 96 · texto del botón de cada línea; 90 · excepción en `CLAUDE.md`;
   88, 89, 98 y 99 · menores.
 
 ## Punto de restauración
@@ -209,14 +209,16 @@ externo: los catorce commits ya están en `main` de GitHub y desplegados en Rail
 En `https://web-production-f1d7c246.up.railway.app`, en celular y en escritorio:
 
 1. **`/`**: la portada con su índice; las seis pantallas (los seis dibujos, en celular en su composición propia);
-   "Trabajo reciente" con dos tarjetas a lo ancho (con seis, la maqueta: una, cuatro, una); el proceso en celular.
+   "Trabajo reciente" con sus seis tarjetas, como en la maqueta (una, cuatro, una); el proceso en celular.
 2. **`/servicios`**: las seis filas. Es una lectura mía del brief; no tiene maqueta.
 3. **`/servicios/excel`** y **`/servicios/minecraft`**: la pantalla de línea, las bandas claro y oscuro, "Trabajo de
-   esta línea" (Excel la tiene; Minecraft no, porque Kaelion no tiene imagen).
+   esta línea" (las dos la tienen; Minecraft, con la plataforma de tiendas de Dracon). En **`/servicios/diseno`**,
+   seis tarjetas: Almario, el menú y las cuatro piezas para redes.
 4. **`/servicios/desarrollo/tiendas-online`**: una subpágina con el sistema nuevo. Tampoco tiene maqueta.
-5. **`/portafolio`**, **`/portafolio/almario`** y **`/portafolio/sistema-excel`**: son públicas por primera vez. En
-   Excel, la nota de datos de prueba.
-6. **`/portafolio/kaelion`**: solo tiene sus dos cajas pendientes. Es lo que hay de ese caso; tú decides si se queda
-   así mientras el sitio está cerrado.
+5. **`/portafolio`**, con sus nueve casos, **`/portafolio/almario`** y **`/portafolio/sistema-excel`**. En Excel, la
+   nota de datos de prueba.
+6. **`/portafolio/plataforma-minecraft`**: sin línea de cliente, con el nombre de Dracon. Y
+   **`/portafolio/dia-mundial-del-agua`**: un caso de una sola pieza, donde la imagen principal y la pieza muestran
+   el mismo arte.
 7. **`/en`** y **`/en/services`**: los textos en inglés del inicio son los del brief; los nombres de los casos en
    inglés son míos ("Inventory and closing system in Excel").
