@@ -131,8 +131,13 @@ for (const locale of generated ? locales : []) {
       ];
       const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
       expect(headings.map((heading) => heading.toLowerCase())).toEqual([...told, t.pieces, MESSAGES[locale].ContactCta.title].map((heading) => heading.toLowerCase()));
-      for (const value of [item.year, item.challenge, item.result, item.work]) {
-        if (isMissing(value)) await expect(page.getByRole("main")).not.toContainText(BRACKETED_NOTE);
+      // The case itself (its head and its body, not the closing band, whose channels have notes of their own).
+      if ([item.year, item.challenge, item.result, item.work].some(isMissing)) {
+        const caseBands = page.getByRole("main").locator(":scope > .surface-ink, :scope > .surface-stone");
+        const [head, body] = (await caseBands.allTextContents()).slice(0, 2);
+        expect(head && body, "the head and the body of the case").toBeTruthy();
+        expect(`${head} ${body}`).toContain(item.name[locale]);
+        expect(`${head} ${body}`).not.toMatch(BRACKETED_NOTE);
       }
       if (item.picturesNote) await expect(page.getByRole("region", { name: t.pieces }).getByText(item.picturesNote[locale], { exact: true })).toBeVisible();
       // One item per piece (a palette is a list of its own inside its piece).
