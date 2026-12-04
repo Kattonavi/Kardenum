@@ -1,6 +1,6 @@
 # 015 · Contenido publicado como datos y pieza de video
 
-**Estado:** borrador, espera la aprobación del fundador (2026-12-04). **Fuente:** encargo del fundador del 4 de
+**Estado:** aprobada por el fundador el 2026-12-04, con las decisiones de la sección "Decisiones del fundador". **Fuente:** encargo del fundador del 4 de
 diciembre de 2026 (ronda 6) y el código del sitio a esa fecha (`a76e018`, nueve casos publicados).
 **Modifica** de la spec 005: dónde viven los casos (de archivos de código a datos), cómo se llevan los datos que un
 caso no tiene (RF-7 de la 005, ver la decisión 6) y la lista de tipos de pieza (gana el video).
@@ -35,13 +35,13 @@ workflow `verify-deploy`.
 | RF-12 | Un caso de cliente reservado DEBE seguir sin tener dónde escribir el nombre del cliente, y su `id`, sus direcciones y los nombres de sus imágenes DEBEN seguir siendo genéricos (spec 005). La comprobación de términos confidenciales de la prueba de humo sigue igual. |
 | RF-13 | Un caso que no se puede mostrar NO DEBE existir como dato: los datos publicados solo contienen lo que es público. |
 
-### B · "Trabajo reciente" con un número variable de tarjetas (rebanada 2)
+### B · "Trabajo reciente" de tres a seis tarjetas (rebanada 2)
 
 | # | Requisito |
 |---|---|
-| RF-14 | "Trabajo reciente" DEBE admitir de una a seis tarjetas, con nombres y frases de cualquier largo dentro de los máximos del esquema, en los dos idiomas, sin que el build falle y sin que sus tarjetas queden sobre la banda siguiente a ningún ancho (320, 390, 768, 1024, 1280 y 1440 px). |
+| RF-14 | "Trabajo reciente" DEBE admitir de tres a seis tarjetas, con nombres y frases de cualquier largo dentro de los máximos del esquema, en los dos idiomas, sin que el build falle y sin que sus tarjetas queden sobre la banda siguiente a ningún ancho (320, 390, 768, 1024, 1280 y 1440 px). |
 | RF-15 | Con las seis tarjetas de hoy, la sección DEBE verse y medir lo mismo que antes de este cambio. |
-| RF-16 | CUANDO el índice no nombra ninguna tarjeta para el inicio, el build DEBE fallar: la sección no se publica vacía. |
+| RF-16 | CUANDO el índice nombra menos de tres tarjetas para el inicio, o más de seis, el build DEBE fallar y decirlo: la sección no está diseñada para una o dos. |
 
 ### C · Pieza de video (rebanada 3)
 
@@ -64,6 +64,7 @@ workflow `verify-deploy`.
 |---|---|
 | RF-27 | Una publicación DEBE ser un solo commit en `main` que toca únicamente `web/src/content/published/**` y `web/src/assets/cases/**`, con el mensaje `content: publish <id>`, `content: unpublish <id>` o `content: reorder`. |
 | RF-28 | Retirar un caso DEBE quitar su archivo de datos, su entrada en el índice y su carpeta de imágenes en el mismo commit; su dirección responde entonces el 404 de marca, como cualquier dirección que no existe (spec 005, RF-8). |
+| RF-31 | `main` NO DEBE admitir que se reescriba ni se borre su historia. Una publicación DEBE llegar en una rama temporal (`publish/*`), y `main` avanza a ese mismo commit solo cuando una comprobación obligatoria confirma que cumple RF-27: toca únicamente esas dos rutas, con archivos normales. La comprobación vive en el propio workflow, sin llamar a scripts del repositorio. **Se comprueba en laboratorio antes de construirla** que GitHub permite este flujo. |
 | RF-29 | Las imágenes que llegan DEBEN cumplir lo de hoy: WebP o AVIF, 2.400 px de ancho como máximo y 800 KB por archivo (`case-images.test.ts`). |
 | RF-30 | El paso de generación DEBE tratar los datos como datos: los escribe serializados, nunca intercalando un texto dentro de código. El `id` de un caso y el nombre de cada imagen DEBEN cumplir un formato fijo (minúsculas, cifras y guiones) antes de usarse en una ruta o en un `import`; lo que no lo cumple detiene el build. |
 
@@ -155,7 +156,8 @@ workflow `verify-deploy`.
 |---|---|---|---|
 | 0 | Laboratorio | Nada en el sitio | Un ejercicio fuera del repositorio demuestra la decisión 4 (módulos generados, Turbopack, pruebas en Node, mismas huellas de imagen) |
 | 1 | Casos como datos (RF-1 a RF-13) | Nada: el sitio es el mismo | `pnpm build` en verde; la comparación de builds (abajo) sin diferencias; humo y navegador completos en local; después del push, `verify-deploy` corto en verde |
-| 2 | "Trabajo reciente" de una a seis tarjetas (RF-14 a RF-16). Va antes de que el índice pueda cambiar de número de tarjetas | Nada con las seis de hoy | Medición en local a los seis anchos con una, dos, tres, cuatro, cinco y seis tarjetas de textos máximos, en los dos idiomas, sin solapes; con las seis de hoy, mismas medidas que antes |
+| 2 | "Trabajo reciente" de tres a seis tarjetas (RF-14 a RF-16). Va antes de que el índice pueda cambiar de número de tarjetas | Nada con las seis de hoy | Medición en local a los seis anchos con tres, cuatro, cinco y seis tarjetas de textos máximos, en los dos idiomas, sin solapes; con las seis de hoy, mismas medidas que antes |
+| 4 | Regla de publicación (RF-31) | Nada en el sitio | Probada primero en una copia privada del repositorio: una publicación válida avanza, una que toca otra ruta no. Después, activada en `main` por el fundador |
 | 3 | Pieza de video (RF-17 a RF-26) | Nada hasta que un caso lleve un video. Se comprueba con un caso de prueba que no se publica | Unitarias de la política, navegador (sin peticiones antes del clic, teclado, axe) y Lighthouse en local sobre el caso de prueba |
 
 **Comparación de builds (RF-11), en local, sin GitHub Actions.** Se construye el commit anterior y el nuevo en dos
@@ -175,13 +177,20 @@ es cero diferencias. La salida se guarda en `docs/revisiones/`.
 | RF-11 | la comparación de builds, guardada en `docs/revisiones/` |
 | RF-14 a RF-16 | medición en navegador en local (`e2e/home.spec.ts`, `accessibility.spec.ts`) |
 | RF-17 a RF-26 | `security-headers.test.ts`, `e2e/security.spec.ts`, una prueba de navegador nueva para el video, Lighthouse en local |
+| RF-31 | la prueba en la copia privada, guardada en `docs/revisiones/` |
 | RF-27 a RF-30 | unitarias del paso de generación (incluido un dato con comillas, saltos de línea y `${}` que debe salir como texto) y `case-images.test.ts` |
 
-## Dudas abiertas
+## Decisiones del fundador (2026-12-04)
 
-- Hallazgo 3: ¿las piezas de la galería siguen enteras o se recortan a 4:3?
-- Hallazgo 4: ¿qué texto lleva en el índice del portafolio un caso nuevo?
-- Hallazgo 6: ¿se retiran las notas pendientes de los casos y dejan de frenar el lanzamiento?
-- Hallazgo 7: ¿se acorta la frase del sistema de Excel o el máximo queda en 140?
-- Hallazgo 9: ¿quién crea el secreto `CONFIDENTIAL_TERMS` cuando se publique el primer caso reservado?
-- RF-16: ¿el inicio puede quedar con menos de seis tarjetas, y cuál es el mínimo?
+- **Piezas de la galería (hallazgo 3):** siguen enteras. No cambia nada en el sitio; una pieza que llega recortada se
+  muestra como llega.
+- **Texto del índice (hallazgo 4):** `cardText` pasa a ser opcional. Los nueve casos conservan el suyo; cuando falta,
+  el índice del portafolio usa la frase de la tarjeta (`summary`).
+- **Notas pendientes (hallazgo 6):** se retiran y dejan de frenar el lanzamiento. Año, reto y resultado son opcionales.
+- **Frase de la tarjeta (hallazgo 7):** máximo de 140 caracteres.
+- **Descripción (hallazgo 8):** entre 110 y 155 caracteres, en el esquema.
+- **`CONFIDENTIAL_TERMS` (hallazgo 9):** el fundador crea el secreto cuando se publique el primer caso reservado.
+- **"Trabajo reciente":** de tres a seis tarjetas. El sitio debe construir bien con cuatro y con cinco; no se diseña
+  para una o dos.
+- **Regla de publicación (RF-31):** aprobada. `verify-deploy` sigue sin tocarse; la comprobación es un workflow aparte
+  y corto.
