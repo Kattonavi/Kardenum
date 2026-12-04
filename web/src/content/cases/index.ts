@@ -1,18 +1,19 @@
 import type { PortfolioCase } from "../types";
 import { almarioCase } from "./almario";
-import { kaelionCase } from "./kaelion";
-import { kardenumCase } from "./kardenum";
+import { concursoDeDebateCase } from "./concurso-de-debate";
+import { diaMundialDelAguaCase } from "./dia-mundial-del-agua";
+import { feriaDePensionesCase } from "./feria-de-pensiones";
+import { jornadaDeVacunacionCase } from "./jornada-de-vacunacion";
 import { menuLaGranTaquizaCase } from "./menu-la-gran-taquiza";
-import { piezasRedesCase } from "./piezas-redes";
 import { plataformaMinecraftCase } from "./plataforma-minecraft";
 import { sistemaDiscordCase } from "./sistema-discord";
 import { sistemaExcelCase } from "./sistema-excel";
 
 /**
- * Every case of the portfolio, in the order of the index; "next project" follows it too: the ones
- * with pictures first, in the order of "Trabajo reciente" (cards.ts), then the two that wait for
- * theirs. Adding a case is adding its file and listing it here. Private cases may be listed (they
- * count for nothing and are never generated: src/lib/portfolio.ts).
+ * Every case of the portfolio, in the order of the index; "next project" follows it too: the six
+ * of "Trabajo reciente" in their order (cards.ts), then the other three social media pieces
+ * (spec 014, decision 42). Adding a case is adding its file and listing it here. Private cases
+ * may be listed (they count for nothing and are never generated: src/lib/portfolio.ts).
  */
 export const portfolioCases: readonly PortfolioCase[] = [
   almarioCase,
@@ -20,7 +21,8 @@ export const portfolioCases: readonly PortfolioCase[] = [
   plataformaMinecraftCase,
   menuLaGranTaquizaCase,
   sistemaDiscordCase,
-  piezasRedesCase,
-  kardenumCase,
-  kaelionCase,
+  diaMundialDelAguaCase,
+  feriaDePensionesCase,
+  jornadaDeVacunacionCase,
+  concursoDeDebateCase,
 ];

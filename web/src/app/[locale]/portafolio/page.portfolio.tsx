@@ -59,7 +59,7 @@ export default async function Page({ params }: LocalePageProps) {
                     <Link href={entryPath("/portafolio/[slug]", item.slug, locale)} className="group flex flex-col gap-3.5">
                       <CaseCover cover={item.cover} locale={locale} />
                       <div className="flex items-baseline justify-between gap-4 font-mono text-[0.6875rem] text-graphite uppercase">
-                        <span className="tracking-[0.14em]">{lineNames(item.lines, locale)}</span>
+                        <span className="tracking-[0.14em]">{item.label?.[locale] ?? lineNames(item.lines, locale)}</span>
                         {/* A case shows what it has: a year that is still pending is left out. */}
                         {year.status === "ready" ? <span className="tracking-[0.1em]">{year.value}</span> : null}
                       </div>

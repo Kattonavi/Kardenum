@@ -70,7 +70,7 @@ test("RF-4: a reserved case has nowhere to put the client's name, and shows the 
   };
   assert.ok(named);
   assert.equal(clientLabel(shown("publico", ["diseno"]), texts), "Cliente publico");
-  assert.equal(clientLabel(portfolioCases.find((item) => item.id === "kardenum") as ShownCase, texts), "Proyecto propio");
+  assert.equal(clientLabel(portfolioCases.find((item) => item.id === "almario") as ShownCase, texts), "Proyecto propio");
   // A case that goes by its project alone has no client line: not a name, not "own", not "reserved".
   const byProject: ShownCase = { ...shown("proyecto", ["discord"]), visibilidad: "publico", client: { kind: "project" } };
   assert.equal(clientLabel(byProject, texts), null);
@@ -115,12 +115,12 @@ test("RF-7: with the portfolio on, every line needs a published case before the 
 });
 
 test("RF-7: pending data of the published cases blocks the launch only with the portfolio on", () => {
-  const pending: ShownCase = { ...shown("p", allLines), year: { pending: "kaelion.year" }, pieces: [{ kind: "pending", ref: { pending: "kardenum.siteScreenshot" } }] };
-  assert.deepEqual(casePendingKeys(pending), ["kaelion.year", "kardenum.siteScreenshot"]);
+  const pending: ShownCase = { ...shown("p", allLines), year: { pending: "sistema-discord.year" }, pieces: [{ kind: "pending", ref: { pending: "menu-la-gran-taquiza.work" } }] };
+  assert.deepEqual(casePendingKeys(pending), ["sistema-discord.year", "menu-la-gran-taquiza.work"]);
   assert.deepEqual(portfolioLaunchBlockers(withPortfolio(false), [pending]), []);
   assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [pending]), [
-    "site.config.ts portfolio.kaelion.year is still pending",
-    "site.config.ts portfolio.kardenum.siteScreenshot is still pending",
+    "site.config.ts portfolio.sistema-discord.year is still pending",
+    "site.config.ts portfolio.menu-la-gran-taquiza.work is still pending",
   ]);
   assert.deepEqual(portfolioLaunchBlockers(withPortfolio(true), [shown("ready", allLines)]), []);
 });
@@ -128,7 +128,7 @@ test("RF-7: pending data of the published cases blocks the launch only with the 
 // Spec 014, RF-60 and RF-64: the cards of "Trabajo reciente" are the heads of published cases.
 test("every card of the recent work is a published case with a picture, and a reserved one never names its client", () => {
   // The order of the package (docs/handoff/ronda-5/contenido/casos.md).
-  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel", "plataforma-minecraft", "menu-la-gran-taquiza", "sistema-discord", "piezas-redes"]);
+  assert.deepEqual(recentWork.map((card) => card.id), ["almario", "sistema-excel", "plataforma-minecraft", "menu-la-gran-taquiza", "sistema-discord", "dia-mundial-del-agua"]);
   for (const card of recentWork) {
     const item = visibleCases().find((candidate) => candidate.id === card.id);
     assert.ok(item, `${card.id} is a published case`);

@@ -356,6 +356,20 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     reciente" reserva antes de dibujarse sigue al número de tarjetas (`BAND_SIZE` en `home-work.tsx`): con la de
     dos tarjetas, las últimas quedaban sobre la banda siguiente y axe las leía ahí; un número de tarjetas sin
     medir detiene el build.
+42. **Nueve casos: salen Kardenum y Kaelion, y las piezas para redes son cuatro casos** (decisión del fundador,
+    2026-12-04; manda sobre "los seis casos" de RF-60 y RF-64 y sobre la línea de `contenido/casos.md` que
+    conservaba Kardenum y Kaelion). (a) Kardenum y Kaelion dejan el portafolio, con sus datos pendientes. (b) El
+    caso "Piezas para redes y campañas" desaparece y cada pieza es un caso, porque fueron trabajos distintos:
+    Feria de pensiones, Día Mundial del Agua, Jornada de vacunación y Concurso de debate; públicos, de Diseño, con
+    el cliente nombrado "Universidad Pontificia Bolivariana", una sola pieza y la etiqueta "Diseño · Pieza para
+    redes". Su portada es la pieza centrada sobre el fondo oscuro de la tarjeta, en 16:10. Año, reto y resultado
+    quedan pendientes; "qué hicimos" también, porque nadie lo ha escrito. (c) "Trabajo reciente" sigue con seis
+    tarjetas (Almario, Excel, plataforma de Dracon, menú, sistema de Discord de Dracon y Día Mundial del Agua),
+    por el tope de peso del inicio; el portafolio lista los nueve en ese orden, con las otras tres piezas al
+    final, y "Trabajo de esta línea" de Diseño muestra los suyos. (d) Decisiones propias: las direcciones en
+    inglés (`pension-fair`, `world-water-day`, `vaccination-day`, `debate-contest`); el texto de la tarjeta del
+    índice conserva "trabajo previo del equipo", que es el rótulo que el paquete les dio y nadie retiró; solo la
+    tarjeta del Día Mundial del Agua viaja con el código del inicio.
 
 ## Fuera de alcance
 

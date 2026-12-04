@@ -18,8 +18,9 @@ const DISCORD_PAGES = ["/servicios/discord", "/servicios/discord/bots"] as const
 const EXCEL_PAGES = ["/servicios/excel"] as const;
 const OTHER_PAGES = ["/", "/servicios", "/servicios/desarrollo", "/servicios/desarrollo/tiendas-online", "/nosotros", "/contacto", "/portafolio", "/guias", "/legal/privacidad"] as const;
 const CASES = "/portafolio/[slug]";
-const kaelion = { es: "kaelion", en: "kaelion" };
-const kardenum = { es: "kardenum", en: "kardenum" };
+// A case about Minecraft (it carries the notice) and one that is not.
+const platform = { es: "plataforma-minecraft", en: "minecraft-store-platform" };
+const menu = { es: "menu-la-gran-taquiza", en: "la-gran-taquiza-menu" };
 // The cases have a page in this build (hidden on the open site they are a 404: see playwright.config.ts).
 const casesGenerated = isGenerated("/portafolio");
 
@@ -28,11 +29,11 @@ for (const locale of locales) {
   const closing = `#${MESSAGES[locale].ContactCta.id}`;
   const minecraftPaths = [
     ...MINECRAFT_PAGES.filter((pathname) => isGenerated(pathname)).map((pathname) => localizedPath(pathname, locale)),
-    ...(casesGenerated ? [entryPath(CASES, kaelion, locale)] : []),
+    ...(casesGenerated ? [entryPath(CASES, platform, locale)] : []),
   ];
   const otherPaths = [
     ...[...OTHER_PAGES, ...DISCORD_PAGES].filter((pathname) => isGenerated(pathname)).map((pathname) => localizedPath(pathname, locale)),
-    ...(casesGenerated ? [entryPath(CASES, kardenum, locale)] : []),
+    ...(casesGenerated ? [entryPath(CASES, menu, locale)] : []),
   ];
 
   for (const path of minecraftPaths) {
@@ -135,10 +136,13 @@ test("the notice comes and goes with the page, without reloading the document (R
 test("from a case to the next one, the notice follows the case on screen, without reloading the document (RF-4)", async ({ page }) => {
   test.skip(!casesGenerated, "the portfolio is hidden and this is an open site: the cases are a 404");
   const footer = page.getByRole("contentinfo");
-  const toKaelion = entryPath(CASES, kaelion, "es");
-  const toKardenum = entryPath(CASES, kardenum, "es");
+  // The case before the store platform in the order of the portfolio, which is not about Minecraft.
+  const platformCase = visibleCases().find((item) => item.id === "plataforma-minecraft") as ShownCase;
+  const before = visibleCases().find((item) => nextCase(item)?.id === platformCase.id) as ShownCase;
+  if (!before || before.lines.includes("minecraft")) throw new Error("the case before the store platform should be one that is not about Minecraft");
+  const toPlatform = entryPath(CASES, platform, "es");
 
-  await page.goto(toKardenum);
+  await page.goto(entryPath(CASES, before.slug, "es"));
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => {
     (window as unknown as { sameDocument?: boolean }).sameDocument = true;
@@ -150,13 +154,13 @@ test("from a case to the next one, the notice follows the case on screen, withou
   await expect(footer).not.toContainText(es.Footer.minecraftNotice);
 
   // "Siguiente proyecto" goes round the published cases.
-  await page.getByRole("main").locator(`a[href="${toKaelion}"]`).click();
-  await expect(page).toHaveURL(new RegExp(`${toKaelion}$`));
+  await page.getByRole("main").locator(`a[href="${toPlatform}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`${toPlatform}$`));
   await expect(footer).toContainText(es.Footer.minecraftNotice);
 
   // And on to the one after it, which is not about Minecraft: the notice leaves with the case.
-  const after = nextCase(visibleCases().find((item) => item.id === "kaelion") as ShownCase);
-  if (!after || after.lines.includes("minecraft")) throw new Error("the case after Kaelion should be one that is not about Minecraft");
+  const after = nextCase(platformCase);
+  if (!after || after.lines.includes("minecraft")) throw new Error("the case after the store platform should be one that is not about Minecraft");
   const toNext = entryPath(CASES, after.slug, "es");
   await page.getByRole("main").locator(`a[href="${toNext}"]`).click();
   await expect(page).toHaveURL(new RegExp(`${toNext}$`));

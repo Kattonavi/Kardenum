@@ -81,10 +81,10 @@ test("RF-3: the line of a sub-page is the same in the two places that name it", 
   for (const page of Object.values(subpages)) assert.deepEqual(linesOfPage(page.pathname), [page.line], page.pathname);
 });
 
-test("RF-1, RF-2: of the cases, Kaelion (Minecraft) carries the notice and Kardenum does not", () => {
+test("RF-1, RF-2: of the cases, the store platform (Minecraft) carries the notice and the menu does not", () => {
   const notices = Object.fromEntries(builtEntries().map((entry) => [entry.id, noticesOf(entry.lines)]));
-  assert.deepEqual(notices.kaelion, ["minecraft"]);
-  assert.deepEqual(notices.kardenum, []);
+  assert.deepEqual(notices["plataforma-minecraft"], ["minecraft"]);
+  assert.deepEqual(notices["menu-la-gran-taquiza"], []);
   // The entries carry the lines of their case, not a copy that could drift.
   for (const item of portfolioCases) {
     if (item.visibilidad !== "privado") assert.deepEqual(builtEntries().find((entry) => entry.id === item.id)?.lines, item.lines);
@@ -116,8 +116,6 @@ test("the footer only learns of the entries this build generates", () => {
     "en/minecraft-store-platform": ["minecraft"],
     "es/sistema-discord": ["discord"],
     "en/discord-system": ["discord"],
-    "es/kaelion": ["minecraft"],
-    "en/kaelion": ["minecraft"],
   };
   assert.deepEqual(entryNotices(openSite), cases);
   assert.deepEqual(entryNotices(closedSite), cases);
@@ -133,9 +131,9 @@ test("RF-4: the footer shows the notices of the page on screen: the entry when t
   assert.deepEqual(noticesOnScreen("/servicios/discord/bots", { locale: "es" }, entries), ["discord"]);
   assert.deepEqual(noticesOnScreen("/", { locale: "es" }, entries), []);
   assert.deepEqual(noticesOnScreen("/portafolio", { locale: "es" }, entries), []);
-  assert.deepEqual(noticesOnScreen("/portafolio/[slug]", { locale: "es", slug: "kaelion" }, entries), ["minecraft"]);
-  assert.deepEqual(noticesOnScreen("/portafolio/[slug]", { locale: "en", slug: "kaelion" }, entries), ["minecraft"]);
-  assert.deepEqual(noticesOnScreen("/portafolio/[slug]", { locale: "es", slug: "kardenum" }, entries), []);
+  assert.deepEqual(noticesOnScreen("/portafolio/[slug]", { locale: "es", slug: "plataforma-minecraft" }, entries), ["minecraft"]);
+  assert.deepEqual(noticesOnScreen("/portafolio/[slug]", { locale: "en", slug: "minecraft-store-platform" }, entries), ["minecraft"]);
+  assert.deepEqual(noticesOnScreen("/portafolio/[slug]", { locale: "es", slug: "menu-la-gran-taquiza" }, entries), []);
   // An address that only looks like the line, and no parameters at all (the 404).
   assert.deepEqual(noticesOnScreen("/servicios/minecraft-y-mas", { locale: "es" }, entries), []);
   assert.deepEqual(noticesOnScreen("/servicios/minecraft/otra", null, entries), []);

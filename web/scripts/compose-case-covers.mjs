@@ -1,5 +1,5 @@
 // The covers of the cases whose card shows several pictures together (round 5 mockups, "Trabajo
-// reciente"): two screenshots mounted one over the other, or the pages of a piece in a row, on the
+// reciente"): two screenshots mounted one over the other, the pages of a piece in a row, or one piece alone, on the
 // dark box of the card, 16:10. Each cover is one file, so a card is one picture for the page: the
 // home page shows six cards and its document has to fit in the first TCP flight.
 //
@@ -67,6 +67,13 @@ async function row(out, files, widths, gap, shift) {
   await write(out, layers);
 }
 
+/** One piece alone, centred, at a share of the height of the box. */
+async function centred(out, file, share) {
+  const { width, height } = await sharp(file).metadata();
+  const piece = await layer(file, (HEIGHT * share * width) / height, { blur: 20, drop: 20 });
+  await write(out, piece.place((WIDTH - piece.width) / 2, (HEIGHT - piece.height) / 2));
+}
+
 const [, , from, to] = process.argv;
 if (!from || !to) throw new Error("usage: node scripts/compose-case-covers.mjs <dir with the pictures> <out dir>");
 mkdirSync(to, { recursive: true });
@@ -76,10 +83,12 @@ await mounted(path.join(to, "sistema-excel-portada.webp"), picture("sistema-exce
 await mounted(path.join(to, "plataforma-minecraft-portada.webp"), picture("plataforma-minecraft", "plataforma-minecraft-web-servidor.webp"), picture("plataforma-minecraft", "plataforma-minecraft-panel-inicio.webp"), 0.36);
 await mounted(path.join(to, "sistema-discord-portada.webp"), picture("sistema-discord", "sistema-discord-bienvenida.webp"), picture("sistema-discord", "sistema-discord-tickets.webp"), 0.44);
 await row(path.join(to, "menu-la-gran-taquiza-portada.webp"), [1, 2, 3, 4, 5].map((page) => picture("menu-la-gran-taquiza", `menu-la-gran-taquiza-${page}.webp`)), [0.21, 0.21, 0.21, 0.21, 0.21], 0.02, 0.06);
-await row(
-  path.join(to, "piezas-redes-portada.webp"),
-  ["feria-pensiones", "dia-del-agua", "vacunacion", "concurso-debate"].map((name) => picture("piezas-redes", `piezas-redes-${name}.webp`)),
-  [0.276, 0.194, 0.276, 0.194],
-  0.015,
-  0.05,
-);
+// The four social media pieces are a case each (spec 014, decision 42): the piece alone, centred.
+for (const [id, file] of [
+  ["feria-de-pensiones", "piezas-redes-feria-pensiones.webp"],
+  ["dia-mundial-del-agua", "piezas-redes-dia-del-agua.webp"],
+  ["jornada-de-vacunacion", "piezas-redes-vacunacion.webp"],
+  ["concurso-de-debate", "piezas-redes-concurso-debate.webp"],
+]) {
+  await centred(path.join(to, `${id}-portada.webp`), picture(id, file), 0.84);
+}

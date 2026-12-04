@@ -6,8 +6,9 @@ import type { CaseCard, PictureCard } from "../types";
  * them in "Trabajo reciente" and draws itself in the browser: only this file travels with its
  * code, not the whole text of every case.
  *
- * The six cases of the package are here, all public (spec 014, decision 37): two of the studio,
- * two with their client named, and the two of Dracon, which go by the name of the project.
+ * The six cards of "Trabajo reciente" are here, all of public cases (spec 014, decisions 37 and
+ * 42): two of the studio, the two of Dracon, which go by the name of the project, and two with
+ * their client named. The portfolio has three cases more, whose heads live in their own files.
  */
 export const almarioCard = {
   id: "almario",
@@ -69,17 +70,17 @@ export const sistemaDiscordCard = {
   cover: { kind: "image", image: "sistema-discord-portada", alt: { es: "Configuración de la bienvenida con tarjeta gráfica en Discord y, encima, la de los tickets de soporte", en: "Setup of the welcome message with a graphic card on Discord and, over it, the setup of the support tickets" } },
 } as const satisfies CaseCard;
 
-export const piezasRedesCard = {
-  id: "piezas-redes",
-  slug: { es: "piezas-redes", en: "social-media-pieces" },
-  name: { es: "Piezas para redes y campañas", en: "Social media and campaign pieces" },
+export const diaMundialDelAguaCard = {
+  id: "dia-mundial-del-agua",
+  slug: { es: "dia-mundial-del-agua", en: "world-water-day" },
+  name: { es: "Día Mundial del Agua", en: "World Water Day" },
   summary: {
-      es: "Once piezas para campañas institucionales: eventos, charlas y fechas especiales, en formato de historia, publicación y horizontal.",
-      en: "Eleven pieces for institutional campaigns: events, talks and special dates, in story, post and landscape formats.",
-    },
+    es: "Historia para redes por el Día Mundial del Agua.",
+    en: "Social media story for World Water Day.",
+  },
   lines: ["diseno"],
-  label: { es: "Diseño · Piezas para redes", en: "Design · Social media pieces" },
-  cover: { kind: "image", image: "piezas-redes-portada", alt: { es: "Cuatro piezas para redes: una feria de pensiones, el Día Mundial del Agua, una campaña de vacunación y un concurso de debate", en: "Four social media pieces: a pension fair, World Water Day, a vaccination campaign and a debate contest" } },
+  label: { es: "Diseño · Pieza para redes", en: "Design · Social media piece" },
+  cover: { kind: "image", image: "dia-mundial-del-agua-portada", alt: { es: "La historia del Día Mundial del Agua, sobre fondo oscuro", en: "The World Water Day story, on a dark background" } },
 } as const satisfies CaseCard;
 
 /**
@@ -87,4 +88,4 @@ export const piezasRedesCard = {
  * first card is wide; so is the last one when the cards between them fill their two columns.
  * Every one of them is a published case (portfolio.test.ts).
  */
-export const recentWork: readonly PictureCard[] = [almarioCard, sistemaExcelCard, plataformaMinecraftCard, menuLaGranTaquizaCard, sistemaDiscordCard, piezasRedesCard];
+export const recentWork: readonly PictureCard[] = [almarioCard, sistemaExcelCard, plataformaMinecraftCard, menuLaGranTaquizaCard, sistemaDiscordCard, diaMundialDelAguaCard];
