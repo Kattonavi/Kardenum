@@ -3,10 +3,38 @@
 **Encargo:** `docs/handoff/ronda-5/BRIEF-RONDA-5.md`, rebanada por rebanada, cada una con build en verde, push a
 `main` y `verify-deploy` en verde antes de empezar la siguiente. **Fecha:** 2026-12-03.
 **Resultado:** las diez rebanadas están en producción. De los seis casos del brief se publicaron dos el 2026-12-03
-y los otros cuatro el 2026-12-04 (`main` = `bf4fb5d`): ver la actualización de abajo.
+y los otros cuatro el 2026-12-04; ese mismo día el portafolio pasó a nueve casos (`main` = `a76e018`): ver abajo.
 
 Detalle de cada rebanada: `docs/revisiones/ronda-5-bitacora.md`. Especificación y decisiones:
 `docs/specs/014-ronda-5-sitio-en-formato-landing.md`. Revisiones del lote: `docs/revisiones/ronda-5-revisiones.md`.
+
+## Estado de hoy (2026-12-04, tarde): nueve casos en el portafolio
+
+Después de publicar los seis casos pediste dos cambios, y están en producción. Esta sección es la vigente; la de
+abajo cuenta cómo se llegó a los seis.
+
+- **El portafolio tiene nueve casos**, en este orden: Almario, sistema de Excel, plataforma de tiendas de Dracon,
+  menú de La Gran Taquiza, sistema de Discord de Dracon, Día Mundial del Agua, Feria de pensiones, Jornada de
+  vacunación y Concurso de debate. Commit `a76e018`; puerta de clon limpio en verde (177 unitarias, humo 1725,
+  navegador 1527 passed); `verify-deploy` en verde (corrida 47364838923).
+- **Salieron Kardenum y Kaelion**, con sus datos pendientes. Sus direcciones dan el 404 del sitio.
+- **Las piezas para redes son cuatro casos**, uno por evento: públicos, de Diseño, con la Universidad Pontificia
+  Bolivariana como cliente, una pieza cada uno y la etiqueta "Diseño · Pieza para redes". La portada de cada uno es
+  su pieza centrada sobre fondo oscuro. La dirección del caso anterior (`/portafolio/piezas-redes`) ya no existe.
+- **"Trabajo reciente" sigue con seis tarjetas;** la sexta es el Día Mundial del Agua. El inicio pesa 13.372 bytes
+  en producción, de 13.560. "Trabajo de esta línea" en Diseño muestra seis: Almario, el menú y las cuatro piezas.
+- **Lighthouse sobre Railway, desde este equipo:** inicio 0,98 (corridas 0,98 · 0,98 · 0,99; LCP 2,32 s),
+  `/servicios/diseno` 0,99 de mediana y `/portafolio` 0,99; accesibilidad y buenas prácticas, 1,00 en las tres.
+- **Decisiones mías, por si quieres cambiarlas:**
+  - Las direcciones en inglés: `pension-fair`, `world-water-day`, `vaccination-day` y `debate-contest`.
+  - "Qué hicimos" quedó pendiente junto con año, reto y resultado: nadie lo ha escrito y no lo inventé.
+  - En el índice del portafolio, el texto de cada pieza conserva "trabajo previo del equipo", que es el rótulo que
+    el paquete les daba. Si ya no aplica, quitarlo son cuatro líneas.
+- **Para que lo mires:** en un caso de una sola pieza, la imagen principal y la pieza de abajo muestran el mismo
+  arte (por ejemplo `/portafolio/dia-mundial-del-agua`). No rediseñé la página; si lo ves repetido, se resuelve
+  dejando solo la imagen principal o solo la pieza.
+- **Sigue faltando de tu lado:** piezas de Video (única línea sin caso; frena el lanzamiento), los archivos sin
+  marca de agua, y año, reto, resultado y "qué hicimos" de los casos nuevos.
 
 ## Actualización del 2026-12-04: los seis casos están publicados
 
@@ -159,9 +187,10 @@ En `docs/BACKLOG.md`, pendientes 87 a 99. Los que pesan:
 - **91 · Cerrado el 2026-12-04:** los seis casos están publicados.
 - **97 (Bajo) · Repositorio público:** el nombre del restaurante ya no es problema; queda como regla para el primer
   caso reservado que llegue.
+- **94 · Cerrado el 2026-12-04:** Kardenum y Kaelion salieron del portafolio.
 - **93 (Alto) · Video sin caso.** Con el portafolio encendido el sitio no abre sin una pieza por línea.
-- **92 (Bajo) · Margen del documento del inicio:** resuelto para las seis tarjetas (13.394 de 13.560 bytes); una
-  séptima vuelve a necesitar sitio.
+- **92 (Bajo) · Margen del documento del inicio:** resuelto para las seis tarjetas (13.372 de 13.560 bytes en producción);
+  una séptima vuelve a necesitar sitio.
 - **87 (Medio) · Margen de la hoja de todas las páginas:** 13.116 bytes; quedan unos 500 hasta la primera ráfaga.
 - **95 (Medio) · Diferencias de pocos píxeles con las maquetas** y el proceso y las listas de las páginas de línea,
   que siguen con el lenguaje anterior.

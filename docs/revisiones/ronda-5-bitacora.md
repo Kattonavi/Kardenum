@@ -441,3 +441,9 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   pendiente (pendiente 98). Pendiente 94, cerrado.
 - **Puerta de clon limpio de `a76e018`: en verde** (177 unitarias; el inicio, 13.368 de 13.560; humo 1725;
   navegador 1527 passed, 73 skipped).
+- **Push de `a76e018` y `03c8da4`; `verify-deploy` corto en verde** (corrida 47364838923). En producción: el
+  inicio, 13.372 bytes; los cuatro casos nuevos, 200 en los dos idiomas; las direcciones de Kardenum, Kaelion y
+  el caso anterior de piezas, 404 con la página propia; el índice lista nueve casos.
+- **Lighthouse sobre Railway, desde este equipo:** inicio 0,98 · 0,98 · 0,99 (LCP 2,32 s), `/servicios/diseno`
+  0,99 · 0,99 · 1,00 (LCP 1,69 s) y `/portafolio` 0,98 · 0,99 · 0,99 (LCP 2,14 s); CLS 0 y accesibilidad y buenas
+  prácticas 1,00 en las tres.
