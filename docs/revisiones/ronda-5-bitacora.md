@@ -382,3 +382,27 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   grande el nombre y la dirección de un servidor, y la portada compuesta para la tarjeta lo hereda. Si ese nombre
   es el cliente reservado, ponerlo en la lista no lo quita de la imagen: hay que cambiar la captura o taparlo.
   Pregunta abierta al fundador antes de publicar ese caso.
+
+### Cierre de los casos: los seis publicados (2026-12-04)
+
+- **Respuestas del fundador:** la universidad aparece como "Universidad Pontificia Bolivariana"; "Dracon" es el
+  nombre del proyecto y se puede mostrar, con las capturas como están; el menú con el nombre del restaurante es
+  definitivo. El nombre para el secreto llegó otra vez como plantilla ("NOMBRE DE QUIEN ENCARGÓ DRACON"): no se
+  creó un secreto con ese texto, se preguntó, y el fundador decidió que los dos casos de Dracon van como
+  públicos por el nombre del proyecto, "sin fila de cliente (o como Proyecto propio si el modelo exige una)". No
+  queda ningún caso reservado ni nombre que proteger.
+- **Decisión propia dentro de la suya:** sin fila de cliente, no "Proyecto propio". El modelo ganó el tipo de
+  cliente `project` (spec 005, RF-4; spec 014, decisión 37 f): el caso va por el nombre de su proyecto, sin línea
+  de cliente en su página ni en su tarjeta del índice. Rotularlos como propios diría algo que no es: se hicieron
+  para alguien. Las direcciones de los dos casos no cambian.
+- **Publicados:** "Plataforma de tiendas de Dracon", "Sistema de Discord de Dracon" y "Piezas para redes y
+  campañas" (cliente: Universidad Pontificia Bolivariana). "Trabajo reciente" queda con las seis tarjetas en el
+  orden del brief: una a lo ancho, cuatro en dos columnas, una a lo ancho. Discord ya tiene caso; Video es la
+  única línea sin uno (pendiente 93).
+- **En el árbol de trabajo:** build con 177 unitarias; humo `OK` sin lista (ya no hay casos reservados); el
+  inicio, 13.394 de 13.560 bytes; la altura reservada de "Trabajo reciente" por encima de la real en seis anchos
+  y en los dos idiomas. A ojo: la página de la plataforma sin línea de cliente y con sus cinco capturas; el
+  índice con las ocho tarjetas y sus seis portadas cargadas.
+- La carpeta `docs/handoff/ronda-5/casos-reservados/` se retira: lo que guardaba ya está en el sitio.
+- **Puerta de clon limpio de `bf4fb5d`: en verde** (177 unitarias; el inicio, 13.391 de 13.560 con seis tarjetas;
+  humo 1679; navegador 1491 passed, 73 skipped).
