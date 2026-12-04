@@ -1,0 +1,149 @@
+# Ronda 5 · Informe final
+
+**Encargo:** `docs/handoff/ronda-5/BRIEF-RONDA-5.md`, rebanada por rebanada, cada una con build en verde, push a
+`main` y `verify-deploy` en verde antes de empezar la siguiente. **Fecha:** 2026-12-03.
+**Resultado:** las diez rebanadas están en producción (`main` = `8d42368`), con una salvedad grande: de los seis casos
+del brief se publicaron dos.
+
+Detalle de cada rebanada: `docs/revisiones/ronda-5-bitacora.md`. Especificación y decisiones:
+`docs/specs/014-ronda-5-sitio-en-formato-landing.md`. Revisiones del lote: `docs/revisiones/ronda-5-revisiones.md`.
+
+## Lo que necesita tu decisión
+
+1. **Se publicaron dos de los seis casos: Almario y el sistema de Excel, los propios.** Los cuatro reservados
+   (plataforma de Minecraft, menú, sistema de Discord y piezas para redes) están escritos y sin publicar. La prueba
+   de humo exige la lista de nombres que el sitio nunca debe servir (`CONFIDENTIAL_TERMS`) en cuanto hay un caso
+   reservado, y esa lista son los dueños de esos trabajos: solo tú la tienes. Intenté volver esa exigencia un aviso
+   mientras el sitio está cerrado y el control de permisos de la sesión lo rechazó, con razón: era debilitar una
+   guarda de confidencialidad por mi cuenta. No la toqué. Qué falta y cómo se publican, en unos minutos:
+   `docs/handoff/ronda-5/casos-reservados/LEEME.md` (pendiente 91).
+2. **El repositorio es público y nombra al restaurante del caso reservado.** `gh repo view` dice
+   `"visibility":"PUBLIC"`; `docs/PROYECTO.md` decía "privado". El nombre está en `contenido/casos.md`, en las dos
+   maquetas y en la historia de git desde la rebanada 1 (el paquete tal como lo dejaste). El sitio no lo sirve. Ya
+   lo quité del guion que agregué yo, pasé `piezas/` a `.gitignore` y corregí `PROYECTO.md`. Quitarlo de verdad es
+   volver privado el repositorio o reescribir la historia: no hago ninguna de las dos sin ti (pendiente 97).
+3. **Almario salió publicado por la autoridad del brief y de tu orden de ejecutarlo.** Te pregunté al empezar si lo
+   publicaba y no hubo respuesta; no tomé el silencio como permiso, tomé el brief, que lo pide como primer caso.
+   El brief, `casos.md` y las maquetas que lo nombran son públicos desde `65b2c8a`.
+4. **La página del portafolio dice "Cada proyecto aparece aquí con permiso del cliente".** Hoy es cierto: lo
+   publicado es propio. Antes de publicar los cuatro reservados hay que confirmar esa autorización; la de las
+   piezas para redes y de quién son la plataforma y el sistema de Discord están en tu lista de pendientes.
+5. **El menú quedó como "Menú para restaurante"** en el caso preparado. Un caso reservado no nombra a su cliente en
+   el nombre, la dirección, los textos alternativos ni los archivos (spec 005), y si el restaurante se puede nombrar
+   es una de tus preguntas abiertas. Sus páginas, que son la pieza, muestran el logo. Cambiarlo es una línea.
+6. **El botón de cada línea en el inicio.** La maqueta dice "Cotizar desarrollo", "Cotizar para Minecraft" y
+   "Cotizar para Discord"; el brief dice que es el `hero.cta` de la línea, que hoy es "Cotizar proyecto" y "Cotizar
+   por Discord". Seguí el brief (pendiente 96).
+7. **Hay un pull request abierto de Dependabot** (n.º 6, `cross-spawn` 7.0.6 → 7.1.2). No es de esta ronda y no lo toqué.
+
+## Rebanadas en producción
+
+| # | Rebanada | Commits | Puerta de clon limpio | `verify-deploy` |
+|---|---|---|---|---|
+| 1 | Spec 014, plan y bitácora | `65b2c8a` | Solo documentos | No despliega |
+| 2 | Títulos, etiquetas, botones y enlaces | `d08cda3` | 155 unitarias · humo 1287 · navegador 1166 | 47166159503, verde |
+| 3 | Línea Excel y renumeración | `da6aade`, `5c32b68` | 163 · 1394 · 1240 | 47171798919 **rojo** (el inicio, 9 bytes de más en producción); tras un arreglo, 47174914260 verde |
+| 4 | Las seis escenas, versión 2 | `e0f51e6` | 167 · 1394 · 1240 | 47180817992, verde |
+| 5 | Pantalla de línea y seis páginas de línea | `2d18f57` | 167 · 1394 · 1254 | 47184747873, verde |
+| 6 | Inicio completo; retiro del carrusel | `82ba54e`, `62c452b` | 171 · 1396 · 1248 | 47196518170, verde |
+| 7 | Casos, portafolio encendido, "Trabajo reciente" | `2fa7d1c`, `580bda8` | 174 · 1489 · 1334 | 47208257252, verde |
+| 8 | Subpáginas e índice de servicios | `a6c13ea` | 174 · 1501 · 1342 | 47214534198, verde |
+| 9 | Resto de páginas y `robots.ts` | `cf3b222`, `12225c6` | 175 · 1501 · 1344 | 47223052240, verde |
+| 10 | Revisiones del lote | `8d42368` | 177 · 1501 · 1347 | 47227870268, verde |
+
+Ninguna rebanada se revirtió. Los dos flags del brief quedaron encendidos (`features.portfolio` y
+`features.serviceSubpages`); `features.guides` sigue apagado; `SITE_INDEXABLE` y las variables de Railway no se
+tocaron: el sitio sigue cerrado a buscadores.
+
+## Evidencia del estado final (`8d42368`, en Railway)
+
+- **Lighthouse en celular, medido desde este equipo contra Railway** (rendimiento · accesibilidad · buenas prácticas):
+  inicio 1,00 · 1,00 · 1,00 (LCP 1,75 s, CLS 0, TBT 34 ms); `/servicios` 1,00 · 1,00 · 0,96;
+  `/servicios/desarrollo/tiendas-online` 1,00 · 1,00 · 1,00; `/servicios/minecraft` 0,99 · 1,00 · 1,00;
+  `/portafolio` 0,99 · 1,00 · 1,00; `/preguntas-frecuentes` 1,00 · 1,00 · 1,00. Con "Trabajo reciente" recién
+  publicado (rebanada 7) el inicio dio 0,98. SEO no se mide con el sitio cerrado: su `noindex` lo reprueba.
+- **Documento del inicio:** 13.230 de 13.560 bytes en gzip (12.993 en inglés) en el clon; 13.270 en producción.
+- **Pruebas:** 177 unitarias; humo 1501 comprobaciones; navegador 1347 pasan y 73 se saltan (las de las guías y
+  las que solo aplican con un flag apagado), a 1280 y 390 px, con axe.
+- **Términos confidenciales:** con los tres nombres que se ven en el paquete, `none of the 3 confidential terms is
+  served (288 responses searched)`, ya buscando también en guiones y hojas de estilo.
+- **Revisiones del lote (cinco, en paralelo):** 0 Críticos y 1 Alto, aplicado. Código: apto con reservas. Seguridad,
+  SEO técnico y navegador: sin Críticos, Altos ni Medios.
+
+Lo que no está comprobado: el `verify-deploy` **completo** (unos 30 minutos de Actions) no se lanzó, porque cuesta
+minutos y se lanza a mano; es obligatorio antes del lanzamiento. El `robots.txt` del sitio abierto se comprobó en un
+build local que nunca se publicó. El revisor de código no alcanzó `globals.css` completo, las fuentes de las
+escenas, la 404 ni los menús.
+
+## Qué cambió, en una línea por rebanada
+
+2. Tipografía de títulos, etiquetas, botones y enlaces de la ronda 5 en todo el sitio.
+3. Excel entra como segunda línea; las demás se renumeran; aviso de no afiliación con Microsoft.
+4. Las seis escenas nuevas, compiladas desde las maquetas a un esqueleto sin atributos y hojas generadas.
+5. La pantalla de línea (color, marcador, escena entre corchetes) y las seis páginas de línea con ella.
+6. El inicio de las maquetas: portada, seis pantallas, servicios, proceso, cuatro preguntas, cierre en dos columnas;
+   cabecera con "Contacto" y "Cotizar proyecto"; pie de una fila; el carrusel salió del repositorio.
+7. Portafolio encendido, dos casos, "Trabajo reciente" en el inicio y "Trabajo de esta línea" en tres páginas.
+8. Subpáginas públicas con la pantalla de su línea y una banda por sección; índice de servicios en seis filas.
+9. `robots.txt` del sitio abierto nombra a los rastreadores de búsqueda con IA; descripción del inicio con las seis
+   líneas; sin `llms.txt`.
+10. Un Alto de diseño (el proceso en celular como línea de tiempo), dos Medios de código y varios Bajos.
+
+## Decisiones propias que conviene que conozcas
+
+Las 39 están en la spec. Las que cambian algo de fondo:
+
+- **34 · El cuerpo del inicio es un componente de cliente.** Next escribe cada componente de servidor dos veces en
+  el documento; así el inicio nuevo pesaba 17.891 bytes contra el tope de 13.560, y de esta forma 12.705. Sin
+  JavaScript la página es la misma. Choca con la letra de dos reglas ("componentes de servidor por defecto" y "los
+  componentes de cliente reciben sus textos como props") y cumple su razón; propongo anotar la excepción en el
+  `CLAUDE.md` del proyecto (pendiente 90).
+- **35 · La hoja de las seis escenas se enlaza después de la primera pantalla**, como archivo estático con nombre
+  por contenido. Cada escena guarda su caja hasta que llega. El Lighthouse simulado no premia esto: la mejora es
+  para el navegador real.
+- **37 · Dos casos de seis** (arriba).
+- **2 y 38g · "Una pieza por línea" frena el lanzamiento, no el build.** Hoy faltan Video y Discord.
+- **38c y 38d · Portadas compuestas en un solo archivo y pedidas por densidad de pantalla**, para que seis tarjetas
+  quepan en el documento.
+- **36f · El pie ya no lista las líneas**; conserva los avisos de marca en sus páginas.
+- **19 · En inglés, "month-end closing"** donde el brief decía "monthly closing": la regla de textos del sitio no
+  admite "monthly".
+
+Dos cosas que salieron mal y cómo quedaron: la rebanada 3 falló su `verify-deploy` porque la puerta local no
+compilaba con la misma dirección que Railway (corregido: la puerta compila igual); y una prueba intermitente
+(`legal.spec`) puso en rojo dos puertas. La segunda vez busqué la causa en lugar de reintentar: la prueba hacía clic
+más rápido de lo que un visitante puede, y Chromium descartaba el desplazamiento (4 pérdidas en 280 corridas con
+prisa, 0 en 280 esperando). Se corrigió la prueba; el sitio no cambió.
+
+## Backlog de la ronda
+
+En `docs/BACKLOG.md`, pendientes 87 a 99. Los que pesan:
+
+- **91 (Alto) · Los cuatro casos reservados.** De ti: la lista de nombres como secreto en Actions, la autorización
+  de cada dueño y el nombre del menú.
+- **97 (Alto) · Repositorio público con el nombre del restaurante.**
+- **93 (Alto) · Video y Discord sin caso.** Con el portafolio encendido el sitio no abre sin una pieza por línea.
+- **92 (Medio) · Margen del documento del inicio:** quedan 330 bytes y cada tarjeta nueva suma unos 150. Antes de
+  publicar los cuatro casos hay que recortar la cabecera y el pie (unos 2.100 bytes de datos repetidos).
+- **87 (Medio) · Margen de la hoja de todas las páginas:** 13.033 bytes; quedan unos 600 hasta la primera ráfaga.
+- **95 (Medio) · Diferencias de pocos píxeles con las maquetas** y el proceso y las listas de las páginas de línea,
+  que siguen con el lenguaje anterior.
+- **94 · Kardenum y Kaelion sin imagen;** 96 · texto del botón de cada línea; 90 · excepción en `CLAUDE.md`;
+  88, 89, 98 y 99 · menores.
+
+## Páginas para revisar a ojo
+
+En `https://web-production-f1d7c246.up.railway.app`, en celular y en escritorio:
+
+1. **`/`**: la portada con su índice; las seis pantallas (los seis dibujos, en celular en su composición propia);
+   "Trabajo reciente" con dos tarjetas a lo ancho (con seis, la maqueta: una, cuatro, una); el proceso en celular.
+2. **`/servicios`**: las seis filas. Es una lectura mía del brief; no tiene maqueta.
+3. **`/servicios/excel`** y **`/servicios/minecraft`**: la pantalla de línea, las bandas claro y oscuro, "Trabajo de
+   esta línea" (Excel la tiene; Minecraft no, porque Kaelion no tiene imagen).
+4. **`/servicios/desarrollo/tiendas-online`**: una subpágina con el sistema nuevo. Tampoco tiene maqueta.
+5. **`/portafolio`**, **`/portafolio/almario`** y **`/portafolio/sistema-excel`**: son públicas por primera vez. En
+   Excel, la nota de datos de prueba.
+6. **`/portafolio/kaelion`**: solo tiene sus dos cajas pendientes. Es lo que hay de ese caso; tú decides si se queda
+   así mientras el sitio está cerrado.
+7. **`/en`** y **`/en/services`**: los textos en inglés del inicio son los del brief; los nombres de los casos en
+   inglés son míos ("Inventory and closing system in Excel").

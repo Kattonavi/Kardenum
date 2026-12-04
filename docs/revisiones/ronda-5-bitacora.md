@@ -16,7 +16,7 @@ Sesión del 2026-12-03. Encargo: `docs/handoff/ronda-5/BRIEF-RONDA-5.md`. Spec:
 | 7 | Casos, `features.portfolio` y "Trabajo reciente" | **en producción**, con dos casos de seis (decisión 37) | `2fa7d1c`, `580bda8` | 174 unitarias · el inicio, 13.082 de 13.560 bytes · humo 1489 · navegador 1334 passed | 47208257252: en verde, 5 min 40 s |
 | 8 | Subpáginas, `features.serviceSubpages` e índice de servicios | **en producción** | `a6c13ea` | 174 unitarias · el inicio, 13.218 de 13.560 bytes · humo 1501 · navegador 1342 passed | 47214534198: en verde, 5 min 31 s |
 | 9 | Resto de páginas y `robots.ts` | **en producción** | `cf3b222`, `12225c6` | 175 unitarias · el inicio, 13.225 de 13.560 bytes · humo 1501 · navegador 1344 passed | 47223052240: en verde, 5 min 31 s |
-| 10 | Revisiones del lote | pendiente | | | |
+| 10 | Revisiones del lote | **en producción** | `8d42368` | 177 unitarias · el inicio, 13.230 de 13.560 bytes · humo 1501 · navegador 1347 passed | 47227870268: en verde, 5 min 8 s |
 
 ## Entorno de este computador
 
@@ -328,3 +328,8 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
   paquete del fundador nombra al restaurante del caso reservado. Hecho: fuera del guion que agregué, `piezas/` a
   `.gitignore`, `PROYECTO.md` corregido. Pendiente 97, del fundador.
 - El revisor de código se cortó en su límite de turnos sin informe: se reanudó pidiéndole solo el informe.
+- **Puerta de clon limpio de `8d42368`: en verde** (177 unitarias; el inicio, 13.230 de 13.560; humo 1501; navegador
+  1347 passed, 73 skipped). **`verify-deploy` corto en verde** (corrida 47227870268).
+- **Lighthouse final sobre Railway, desde este equipo:** inicio 1,00 (LCP 1,75 s), `/servicios` 1,00 (buenas
+  prácticas 0,96), subpágina 1,00, `/servicios/minecraft` 0,99, `/portafolio` 0,99, `/preguntas-frecuentes` 1,00.
+- **Informe final:** `docs/revisiones/ronda-5-informe.md`.
