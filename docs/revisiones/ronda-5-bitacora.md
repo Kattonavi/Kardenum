@@ -333,3 +333,34 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Lighthouse final sobre Railway, desde este equipo:** inicio 1,00 (LCP 1,75 s), `/servicios` 1,00 (buenas
   prácticas 0,96), subpágina 1,00, `/servicios/minecraft` 0,99, `/portafolio` 0,99, `/preguntas-frecuentes` 1,00.
 - **Informe final:** `docs/revisiones/ronda-5-informe.md`.
+
+### Después de la ronda: los casos que faltaban (2026-12-04)
+
+- **Por qué:** el fundador abrió el sitio y encontró dos casos de seis. Después respondió lo pendiente de la
+  decisión 37: menú público y con su cliente nombrado; piezas para redes públicas y con cliente nombrado;
+  plataforma de Minecraft y sistema de Discord reservados, con autorización del dueño; el secreto
+  `CONFIDENTIAL_TERMS`, creado.
+- **Lo que no llegó:** el nombre de la institución de las piezas vino como plantilla sin llenar
+  (`[NOMBRE DE LA UNIVERSIDAD COMO DEBE APARECER]`), igual que la lista para la prueba local, y el repositorio no
+  tiene ningún secreto (`gh api repos/Kattonavi/Kardenum/actions/secrets` → `total_count: 0`; tampoco de entorno
+  ni de Dependabot). Un caso reservado sin esa lista deja `verify-deploy` en rojo, y un nombre no se inventa: se
+  publica lo que puede salir en verde y lo demás queda a un paso.
+- **Publicado: el menú de La Gran Taquiza** (`menu-la-gran-taquiza`, público, cliente nombrado, textos
+  alternativos del paquete), tercera tarjeta de "Trabajo reciente" y sección "Trabajo de esta línea" en Diseño.
+- **Sitio en el documento del inicio para las seis tarjetas** (decisión 41). Con seis pesaba 14.124 bytes de
+  13.560. Medido parte por parte (costo marginal en gzip de cada bloque del documento): la pantalla 404 que Next
+  manda con cada página, 413 bytes; las seis líneas del menú como dato del servidor, 278; los mapas de casos por
+  idioma, unos 50. Sin tocar contenido: 13.382 con seis tarjetas, 12.773 con tres.
+- **Fallo encontrado por las pruebas y corregido:** con seis tarjetas, axe marcaba contraste en la banda
+  siguiente a "Trabajo reciente" (cuatro pruebas, todas del inicio). Causa: la altura reservada de la sección era
+  la de dos tarjetas (92 y 76 rem) y con seis mide de 145 a 291 rem según el ancho. Ahora sigue al número de
+  tarjetas (`BAND_SIZE`), medida en nueve anchos y en los dos idiomas; la de tres se calculó desde las medidas de
+  seis y coincidió al décimo de rem con la real.
+- **Los tres casos que esperan** quedaron completos en la rama local `feat/reserved-cases` (sin subir: el
+  repositorio es público): build con 177 unitarias; humo, solo la falla esperada de la lista; navegador, 1487
+  passed y las 4 fallas de la altura reservada, ya corregida. A ojo: las seis tarjetas como en la maqueta (una,
+  cuatro, una) y las páginas del menú legibles en su caso.
+- **`verify-deploy.yml`** pasa el secreto `CONFIDENTIAL_TERMS` a los dos pasos de `pnpm smoke`. Vacío se comporta
+  como hasta hoy.
+- **Puerta de clon limpio de `34e730d` (el menú, los recortes y el workflow): en verde** (177 unitarias; el
+  inicio, 12.768 de 13.560 con tres tarjetas; humo 1545; navegador 1383 passed, 73 skipped).

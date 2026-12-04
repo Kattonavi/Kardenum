@@ -8,6 +8,27 @@ del brief se publicaron dos.
 Detalle de cada rebanada: `docs/revisiones/ronda-5-bitacora.md`. Especificación y decisiones:
 `docs/specs/014-ronda-5-sitio-en-formato-landing.md`. Revisiones del lote: `docs/revisiones/ronda-5-revisiones.md`.
 
+## Actualización del 2026-12-04: los casos que faltaban
+
+Abriste el sitio y encontraste dos casos de seis; después respondiste lo pendiente de los cuatro reservados. Esta
+sección manda sobre los puntos 1, 2, 4 y 5 de la lista de abajo, que quedan como historia.
+
+- **Publicado: el menú de La Gran Taquiza**, público y con su cliente nombrado, como tercera tarjeta de "Trabajo
+  reciente". Van tres casos de seis.
+- **El inicio ya tiene sitio para las seis tarjetas.** Con seis pesaba 14.124 bytes de 13.560. Quité lo que viajaba
+  en todas las páginas sin que nadie lo viera (decisión 41 de la spec): 13.382 con seis, sin recortar contenido.
+- **Faltan tres casos, y cada uno espera un dato tuyo. Están completos y probados en la rama local
+  `feat/reserved-cases`; con el dato, publicarlos es un commit.**
+  1. **Plataforma de Minecraft y sistema de Discord:** el secreto `CONFIDENTIAL_TERMS` no existe. Tu mensaje decía
+     que ya estaba creado; GitHub responde que el repositorio tiene 0 secretos. Se crea en GitHub → Settings →
+     Secrets and variables → Actions → New repository secret, con los nombres separados por comas (el dueño y el
+     nombre del servidor que se ve en las capturas de la plataforma). El workflow ya lo lee. Si prefieres, me
+     pasas los nombres y lo creo yo.
+  2. **Piezas para redes:** el nombre de la institución llegó como plantilla sin llenar
+     (`[NOMBRE DE LA UNIVERSIDAD COMO DEBE APARECER]`). No lo invento.
+- **El punto 2 de abajo (el repositorio público nombra al restaurante) ya no es un problema:** el menú es público.
+  Queda la regla de no escribir en el repositorio ningún nombre de un caso reservado.
+
 ## Lo que necesita tu decisión
 
 1. **Se publicaron dos de los seis casos: Almario y el sistema de Excel, los propios.** Los cuatro reservados

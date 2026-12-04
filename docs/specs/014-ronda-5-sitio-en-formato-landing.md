@@ -295,6 +295,15 @@ que el brief no lista. `features.guides` sigue apagado. El sitio sigue cerrado a
     nombra a su cliente en el nombre, la dirección, los textos alternativos ni los archivos (spec 005), y si el
     restaurante se puede nombrar es una de las preguntas abiertas del brief. RF-60 y RF-64 quedan cumplidos en
     parte: dos casos de seis, con la sección y la tarjeta hechas para los seis.
+    **Respuesta del fundador (2026-12-04):** (a) el menú es público y nombra a su cliente: vuelve a "Menú de La
+    Gran Taquiza", con el id `menu-la-gran-taquiza` y los textos alternativos del paquete; **publicado**, tercera
+    tarjeta de "Trabajo reciente". (b) Las piezas para redes son públicas, con el cliente nombrado y la
+    autorización de la institución; el nombre llegó como plantilla sin llenar, así que el caso espera ese dato.
+    (c) La plataforma de Minecraft y el sistema de Discord siguen reservados, con autorización del dueño; el
+    secreto `CONFIDENTIAL_TERMS` que el mensaje daba por creado no existe en el repositorio (0 secretos), así que
+    esperan a que exista. `verify-deploy.yml` ya se lo pasa a los dos pasos de `pnpm smoke`. Los tres que esperan
+    están completos y probados en la rama local `feat/reserved-cases` (seis tarjetas: build, humo y navegador), y
+    sus fuentes siguen en `docs/handoff/ronda-5/casos-reservados/`. RF-60 y RF-64: tres casos de seis.
 38. **Decisiones de la rebanada 7.** (a) El nombre de un caso va en los dos idiomas (`name` pasa a ser un par): un
     nombre que describe el trabajo se traduce; los nombres propios se repiten. (b) La tarjeta de un caso tiene su
     tipo (`CaseCard`) y las del inicio viven en `cases/cards.ts`: el inicio se dibuja en el navegador y con su
