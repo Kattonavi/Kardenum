@@ -373,3 +373,12 @@ Las doce primeras están en la spec 014. Las que sigan se anotan aquí con su re
 - **Sin hacer, a propósito:** la plataforma de Minecraft, el sistema de Discord y las piezas para redes siguen
   fuera del sitio hasta tener el secreto y el nombre de la institución (pendiente 91). La prueba de humo con la
   lista real de nombres no se ha corrido: la lista no ha llegado.
+- **Los seis casos sobre el nuevo `main`** (rama local `feat/reserved-cases`, `8104a21`): build con 177 unitarias;
+  humo completo en verde con una lista pasada solo por entorno, `none of the 2 confidential terms is served (312
+  responses searched)`; el inicio, 13.403 de 13.560 bytes. **Lighthouse local del inicio, cinco corridas, misma
+  máquina:** con seis tarjetas 0,95 · 0,95 · 0,95 · 0,95 · 0,96 (LCP 2,94 s); con tres, 0,95 · 0,95 · 0,96 · 0,96 ·
+  1,00 (LCP 2,87 s). En Railway este equipo mide de 2 a 5 puntos más que en local.
+- **Lo que la guarda de nombres no ve:** busca texto, no imágenes. Las capturas de la plataforma muestran en letra
+  grande el nombre y la dirección de un servidor, y la portada compuesta para la tarjeta lo hereda. Si ese nombre
+  es el cliente reservado, ponerlo en la lista no lo quita de la imagen: hay que cambiar la captura o taparlo.
+  Pregunta abierta al fundador antes de publicar ese caso.

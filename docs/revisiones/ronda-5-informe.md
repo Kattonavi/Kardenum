@@ -28,6 +28,15 @@ sección manda sobre los puntos 1, 2, 4 y 5 de la lista de abajo, que quedan com
      pasas los nombres y lo creo yo.
   2. **Piezas para redes:** el nombre de la institución llegó como plantilla sin llenar
      (`[NOMBRE DE LA UNIVERSIDAD COMO DEBE APARECER]`). No lo invento.
+  3. **El nombre de servidor que se ve en las capturas de la plataforma.** Aparece en letra grande, con su
+     dirección, en la página web y el panel de las capturas, y en la portada de la tarjeta. La guarda de nombres
+     busca texto, no imágenes. Si ese servidor es el cliente reservado, hay que cambiar esas capturas o tapar el
+     nombre antes de publicar; si es de demostración, sale como está.
+- **Probado con los seis:** build, prueba de humo completa con una lista de nombres y el inicio en 13.403 de 13.560
+  bytes. Lighthouse local del inicio con seis tarjetas, 0,95 a 0,96, igual que con tres en la misma máquina.
+- **El menú salió con el nombre del restaurante por tu mensaje del 2026-12-04.** Ese mensaje traía dos espacios sin
+  llenar y daba por creado un secreto que no existe; si la línea del menú tampoco era definitiva, devolverlo a
+  "Menú para restaurante" es un cambio pequeño.
 - **El punto 2 de abajo (el repositorio público nombra al restaurante) ya no es un problema:** el menú es público.
   Queda la regla de no escribir en el repositorio ningún nombre de un caso reservado.
 

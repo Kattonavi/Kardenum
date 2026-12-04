@@ -24,6 +24,11 @@ un dato concreto.
    los dos pasos de `pnpm smoke`; mientras no exista, la prueba de humo falla en cuanto haya un caso reservado
    (`docs/specs/005-portafolio-y-casos.md`). Esa guarda no se debilita para pasar: se cumple.
 
+3. **El nombre del servidor que se ve en las capturas de la plataforma.** La página web y el panel de las capturas
+   lo muestran en letra grande, con su dirección, y la portada de la tarjeta lo hereda. La guarda de nombres busca
+   texto, no imágenes: si ese servidor es el cliente reservado, la lista no lo protege y hay que cambiar esas
+   capturas o tapar el nombre. Si es un servidor de demostración, se publica como está.
+
 ## Cómo se publican (unos minutos, con lo anterior resuelto)
 
 1. Los tres `*.ts.txt` de esta carpeta vuelven a `web/src/content/cases/` sin el `.txt`, y se listan en
@@ -36,6 +41,7 @@ un dato concreto.
 5. La altura que reserva "Trabajo reciente" para seis tarjetas ya está medida (`BAND_SIZE` en
    `web/src/components/home/home-work.tsx`), y el documento del inicio cabe con las seis: 13.382 de 13.560 bytes
    (spec 014, decisión 41).
-6. `pnpm build` y `CONFIDENTIAL_TERMS="…" pnpm smoke <url> --expect=noindex`.
+6. `pnpm build` y `CONFIDENTIAL_TERMS="…" pnpm smoke <url> --expect=noindex`. La lista va solo por entorno, también
+   en la puerta de clon limpio: nunca en un archivo.
 
 Todo esto ya está hecho y probado en la rama local `feat/reserved-cases` (sin subir: el repositorio es público).
