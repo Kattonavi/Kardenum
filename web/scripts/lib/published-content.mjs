@@ -219,8 +219,9 @@ export function readPublished({ publishedDir = SITE.publishedDir, schemaDir = SI
     for (const id of home) if (!portfolio.includes(id)) problems.push(`index.json › home: "${id}" is not a case of index.json › portfolio`);
   }
 
-  // Addresses: two cases never share one in the same language.
-  const valid = [...cases.entries()].filter(([, data]) => data !== undefined);
+  // Addresses: two cases never share one in the same language; the later one in the portfolio is named.
+  const position = (id) => (portfolio.includes(id) ? portfolio.indexOf(id) : portfolio.length);
+  const valid = [...cases.entries()].filter(([, data]) => data !== undefined).sort(([a], [b]) => position(a) - position(b));
   for (const locale of LOCALES) {
     const owner = new Map();
     for (const [id, data] of valid) {
