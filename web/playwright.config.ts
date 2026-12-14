@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-// End-to-end checks against a running build (local `pnpm start` or the Railway URL):
-//   E2E_BASE_URL=https://web-production-f1d7c246.up.railway.app pnpm test:e2e
+// End-to-end checks against a running build (local `pnpm start` or the deployed site):
+//   E2E_BASE_URL=https://kardenum.com pnpm test:e2e
 // Two sizes, the ones the brief asks for: 1280 px (desktop) and 390 px (phone).
 const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:3000";
 // SITE_INDEXABLE must say how the server under test was built (unset or anything but "true": a
