@@ -30,8 +30,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The address under test. At launch: the domain, and SITE_EXPECTATION becomes "indexable".
-  SITE_UNDER_TEST: https://web-production-f1d7c246.up.railway.app
+  # The address under test: the domain, which is also the SITE_URL the service is built with, so
+  # --site-url=self expects canonical, hreflang, sitemap and JSON-LD on it.
+  # At launch: SITE_EXPECTATION becomes "indexable".
+  SITE_UNDER_TEST: https://kardenum.com
   SITE_EXPECTATION: noindex
   LHCI_VERSION: 0.15.1
   NEXT_TELEMETRY_DISABLED: "1"

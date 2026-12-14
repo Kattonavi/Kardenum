@@ -26,6 +26,10 @@ workflow no despliega, no revierte y no cambia nada**: Railway sigue desplegando
   espera al despliegue se bloquearía con él.
 - **Dirección bajo prueba:** escrita en el workflow (`SITE_UNDER_TEST`), junto con lo que se espera (`noindex`). El
   estado que publica Railway trae la dirección de su panel, no la del sitio. Al lanzar se cambian esas dos líneas.
+  **2026-12-14:** el dominio llegó antes que el lanzamiento. Desde el 12 de diciembre el servicio se compila con
+  `SITE_URL` = `https://kardenum.com`, así que la dirección bajo prueba pasa a ser el dominio (con la dirección de
+  Railway y `--site-url=self`, la prueba de humo fallaba en canonical, hreflang, `og:url` y `og:image`). Lo que se
+  espera sigue siendo `noindex`; al lanzar se cambia solo esa línea.
 - **Lighthouse CI** `@lhci/cli` 0.15.1 (Lighthouse 12.6.1; la 0.16 tiene menos de 30 días), fijada en el workflow y
   ejecutada con `npx`: no entra a `package.json`, para no cargar cada instalación ni cada build de Railway.
   Tres corridas por página; se juzga la corrida representativa.
